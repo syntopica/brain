@@ -18,6 +18,7 @@ def resolve_syntopica_paths(
         ("brain", "sources"),
         ("brain", "index"),
         ("brain", "ledger"),
+        ("brain", "shared"),
         ("clips", "archive"),
         ("atrium", "path"),
         ("conversations", "path"),

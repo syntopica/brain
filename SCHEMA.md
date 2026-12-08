@@ -147,9 +147,19 @@ the extension: `[[pages/decisions]]` for `pages/decisions.md`. Write that form.
 
 A bare `[[page-name]]` resolves too, when exactly one page has that filename;
 when several do, lint reports it unresolved and the qualified form is the fix.
-A bare name matching no page at all is ignored rather than reported, because
-citation markers like `[[S1]]` are written in this position in numbers and are
-not page links.
+A bare kebab-case name matching no page is reported unresolved as well. Any
+other bare name is ignored, because citation markers like `[[S1]]` are written
+in this position in numbers and are not page links, and so is `[[index]]` or
+any other name of a file beside the index.
+
+A brain that several instances mount - a clone of a shared repository inside the
+data directory - lists its page directories in `brain.pages` and its root in
+`brain.shared`. Page ids carry the mount path, which differs between instances,
+so its pages are linked by bare name from either side, and a filename must stay
+unique across every brain mounted together. Lint lists a link a shared page
+leaves unresolved apart from this instance's own (`unresolved in shared brain:`,
+JSON code `shared_link_unresolved`) and does not fail on it: it usually names a
+private page of whoever wrote it, and only that repository can change it.
 `brain graph` reads them: a link to a page that does not exist is reported as
 dangling, a page nothing links to is an orphan, and a cluster reachable from
 nothing else is reported as its own component. A new page that only the index

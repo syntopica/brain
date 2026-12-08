@@ -34,3 +34,4 @@ class SyntopicaConfig:
     screening_scope: str = ""
     desktop_roots: tuple[Path, ...] = ()
     state_paths: tuple[Path, ...] = ()
+    shared: tuple[Path, ...] = ()  # Roots of brains other instances also mount.

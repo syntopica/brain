@@ -1,6 +1,9 @@
 """The public lint command checks a synthetic wiki without changing it."""
 
+import json
 from pathlib import Path
+
+from pytest import CaptureFixture
 
 from tests.fixtures.make_data_directory import make_data_directory
 from tools.index.brain_lint import brain_lint
@@ -53,3 +56,34 @@ def test_lint_rejects_a_page_without_a_summary(tmp_path: Path) -> None:
         tmp_path, {"notes/a.md": "---\ntitle: A\ntype: note\nupdated: 2026-01-01\n---\n"}
     )
     assert brain_lint(load_syntopica_config(root, {})) == 1
+
+
+GOOD = "---\ntitle: A\ntype: note\nupdated: 2026-01-01\nsummary: A page.\n---\n"
+
+
+def _declare_shared(root: Path, shared: str) -> None:
+    path = root / "syntopica.config.json"
+    document = json.loads(path.read_text())
+    document["brain"]["shared"] = [shared]
+    path.write_text(json.dumps(document))
+
+
+def test_lint_rejects_a_bare_link_to_no_page(tmp_path: Path, capsys: CaptureFixture[str]) -> None:
+    root = make_data_directory(tmp_path, {"notes/a.md": GOOD + "[[absent]] cites [[S1]]\n"})
+    assert brain_lint(load_syntopica_config(root, {})) == 1
+    assert "dangling: notes/a -> [[absent]]" in capsys.readouterr().out
+
+
+def test_lint_lists_a_shared_page_link_apart_without_failing(
+    tmp_path: Path, capsys: CaptureFixture[str]
+) -> None:
+    root = make_data_directory(
+        tmp_path,
+        {"notes/a.md": GOOD + "[[b]]\n", "shared/team/notes/b.md": GOOD + "[[access-map]]\n"},
+    )
+    _declare_shared(root, "brain/shared/team")
+    assert brain_lint(load_syntopica_config(root, {})) == 0
+    assert capsys.readouterr().out.splitlines() == [
+        "unresolved in shared brain: shared/team/notes/b -> [[access-map]]",
+        "lint: 2 pages, 0 issues, 1 unresolved in shared pages",
+    ]

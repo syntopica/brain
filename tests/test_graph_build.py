@@ -141,6 +141,8 @@ def test_the_business_directory_defaults_to_the_business_type(
 def test_root_references_without_a_directory_are_not_links(
     build: ModuleType, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
+    _write(tmp_path, "index", "")
+    _write(tmp_path, "SCHEMA", "")
     _write(tmp_path, "topics/a", "see [[SCHEMA]] and [[index]] and [[topics/b]]\n")
     assert build.scan_pages(
         tmp_path,

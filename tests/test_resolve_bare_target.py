@@ -36,3 +36,12 @@ def test_the_scanner_links_a_bare_target_to_the_page_it_names(tmp_path: Path) ->
     config = load_syntopica_config(root, {})
     pages = scan_pages(config.index.parent, ordered_page_directories(config.pages))
     assert pages["notes/start"]["targets"] == ["notes/decisions"]
+
+
+def test_a_page_shaped_name_that_matches_no_page_stays_unresolved() -> None:
+    assert resolve_bare_target("access-map", {"decisions": ("pages/decisions",)}) == "access-map"
+
+
+def test_a_citation_placeholder_is_not_a_link() -> None:
+    assert resolve_bare_target("S<n>", {}) is None
+    assert resolve_bare_target("OWN", {}) is None

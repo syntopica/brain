@@ -47,11 +47,15 @@ def scan_pages(root: Path, directories: tuple[Path, ...]) -> dict[str, Page]:
     for page_id in pages:
         stem = page_id.rpartition("/")[2]
         by_basename[stem] = (*by_basename.get(stem, ()), page_id)
+    # `[[index]]` and `[[SCHEMA]]` name files beside the index, which are not pages.
+    root_files = {f.stem for f in root.glob("*.md")}
     for page in pages.values():
         resolved = []
         for target in page["targets"]:
             if "/" in target:
                 resolved.append(target)
+                continue
+            if target not in by_basename and target in root_files:
                 continue
             bare = resolve_bare_target(target, by_basename)
             if bare is not None:

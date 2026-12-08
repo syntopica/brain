@@ -7,6 +7,7 @@ from tools.graph.scan_pages import scan_pages
 from tools.index.index_stale import index_stale
 from tools.index.ordered_page_directories import ordered_page_directories
 from tools.index.page_convention_issues import page_convention_issues
+from tools.index.shared_page import shared_page
 from tools.index.syntopica_config import SyntopicaConfig
 
 SCHEMA_VERSION = 1
@@ -20,9 +21,15 @@ def lint_document(config: SyntopicaConfig) -> dict[str, Any]:
     """
     directories = ordered_page_directories(config.pages)
     pages = scan_pages(config.index.parent, directories)
-    issues = {(source, "dangling_link") for source, _ in dangling_links(pages)} | {
-        (page, code) for page, code, _ in page_convention_issues(config.index.parent, directories)
-    }
+    issues = {
+        (
+            source,
+            "shared_link_unresolved"
+            if shared_page(config.index.parent, pages[source], config.shared)
+            else "dangling_link",
+        )
+        for source, _ in dangling_links(pages)
+    } | {(page, code) for page, code, _ in page_convention_issues(config.index.parent, directories)}
     return {
         "schemaVersion": SCHEMA_VERSION,
         "pageCount": len(pages),

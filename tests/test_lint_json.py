@@ -67,3 +67,20 @@ def test_lint_rejects_any_other_argument(tmp_path: Path) -> None:
     data = make_data_directory(tmp_path)
     with pytest.raises(SystemExit):
         brain_cli(["--data", str(data), "lint", "--json", "--verbose"])
+
+
+def test_a_shared_page_link_has_its_own_code(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    data = make_data_directory(
+        tmp_path,
+        {"notes/a.md": GOOD + "[[absent]]\n", "shared/team/notes/b.md": GOOD + "[[absent]]\n"},
+    )
+    path = data / "syntopica.config.json"
+    document = json.loads(path.read_text())
+    document["brain"]["shared"] = ["brain/shared/team"]
+    path.write_text(json.dumps(document))
+    assert _lint(data, capsys)["issues"] == [
+        {"page": "notes/a", "code": "dangling_link"},
+        {"page": "shared/team/notes/b", "code": "shared_link_unresolved"},
+    ]

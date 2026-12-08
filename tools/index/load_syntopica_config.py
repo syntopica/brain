@@ -79,6 +79,7 @@ def load_syntopica_config(root: Path, environ: Mapping[str, str]) -> SyntopicaCo
         sources=paths[("brain", "sources")][0],
         index=paths[("brain", "index")][0],
         ledger=paths[("brain", "ledger")][0],
+        shared=paths[("brain", "shared")],
         archive=archive,
         inbox=next(iter(paths.get(("clips", "inbox"), ())), None),
         inbox_repository_url=cast(
