@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-2b984227-e058-4e60-abb7-1f06c6759a74",
+  "title": "Stop the credential-URL check rejecting prose in free-text settings",
+  "state": "pending",
+  "category": "general",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-08",
+  "created_by": "agent:claude",
+  "notes": [
+    "tools/index/validate_syntopica_urls.py:20-42 runs on every string. A newsletter.triageProfile or capture.screeningScope containing a URL with ? or #, or starting with an address and a colon, fails to load with a remote-URL error.",
+    "Evidence and smallest fix: docs/audits/review-2026-12-08.md, finding B1. Read-only review on 2026-12-08: nothing was run, so the first step is the test the finding names."
+  ],
+  "done_when": [
+    "A profile containing a URL with a query loads, and the credentialed-remote cases still fail."
+  ]
+}

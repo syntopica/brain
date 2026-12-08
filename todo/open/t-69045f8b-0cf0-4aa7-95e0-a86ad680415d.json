@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-69045f8b-0cf0-4aa7-95e0-a86ad680415d",
+  "title": "Reject assistant trailers and session URLs with a commit-msg hook",
+  "state": "pending",
+  "category": "general",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-08",
+  "created_by": "agent:claude",
+  "notes": [
+    "Commits 4062833 and 63919ad carry both, one day after the 2026-11-23 rewrite removed them. lefthook.yml has no commit-msg hook.",
+    "Evidence and smallest fix: docs/audits/review-2026-12-08.md, finding A3. Read-only review on 2026-12-08: nothing was run, so the first step is the test the finding names."
+  ],
+  "done_when": [
+    "A commit message carrying either form is refused locally."
+  ]
+}

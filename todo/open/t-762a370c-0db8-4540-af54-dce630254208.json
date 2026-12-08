@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-762a370c-0db8-4540-af54-dce630254208",
+  "title": "Make eval and find read pages the way graph and lint do, and handle boundary input",
+  "state": "pending",
+  "category": "general",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-08",
+  "created_by": "agent:claude",
+  "notes": [
+    "tools/eval/load_pages.py:12-14,44,46-48,63; tools/find/matching_section.py:33; tools/graph/build.py:26,93-97; tools/find/build.py:38; tools/eval/run.py:54-56; tools/eval/query_terms.py:7. Expect the eval baseline to move; tests/test_eval_baselines.py:163-177 pins one of these as a bug.",
+    "Evidence and smallest fix: docs/audits/review-2026-12-08.md, finding E2 to E5. Read-only review on 2026-12-08: nothing was run, so the first step is the test the finding names."
+  ],
+  "done_when": [
+    "The edge set eval scores equals the one scan_pages returns for a fixture instance, and find --limit 0 is an error."
+  ]
+}

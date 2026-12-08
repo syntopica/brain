@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-0752b1f1-9669-4a0a-82fb-2dc5babfa6c9",
+  "title": "Resolve git on the caller's PATH for inspection and stop validating repository roots twice in doctor",
+  "state": "pending",
+  "category": "general",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-08",
+  "created_by": "agent:claude",
+  "notes": [
+    "run_syntopica_git.py:22 uses PATH=os.defpath while doctor_executables.py:22 uses the caller's PATH; exit 128 from a dropped safe.directory is reported as not a worktree root; a load spawns 15 to 25 git processes with a hard 5 s limit each, and doctor_repositories.py:13-15 repeats the root validation.",
+    "Evidence and smallest fix: docs/audits/review-2026-12-08.md, finding B6. Read-only review on 2026-12-08: nothing was run, so the first step is the test the finding names."
+  ],
+  "done_when": [
+    "Inspection works with git outside /bin:/usr/bin, and doctor spawns no second root validation."
+  ]
+}

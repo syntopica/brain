@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-42e389f9-0f3a-437c-9fe9-695c7901a131",
+  "title": "Decide whether to rewrite published history that carries instance data in backlog notes and assistant trailers",
+  "state": "pending",
+  "category": "general",
+  "type": "bug",
+  "priority": "high",
+  "kind": "decision",
+  "created": "2026-12-08",
+  "created_by": "agent:claude",
+  "notes": [
+    "Three closed backlog files carry a private organisation name, a client project page id and a machine nickname; two commits on main carry an assistant co-author trailer and a session URL. All are on origin/main, and earlier revisions under todo/open carry the same text, so rewording the files does not remove the values from history. Options: rewrite main and force-push as on 2026-11-23, or accept the published history and reword HEAD only.",
+    "Evidence and smallest fix: docs/audits/review-2026-12-08.md, finding A1 and A3. Read-only review on 2026-12-08: nothing was run, so the first step is the test the finding names."
+  ],
+  "done_when": [
+    "The owner has chosen and the choice is recorded here."
+  ]
+}

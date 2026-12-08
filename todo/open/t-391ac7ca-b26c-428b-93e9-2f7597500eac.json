@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-391ac7ca-b26c-428b-93e9-2f7597500eac",
+  "title": "Clean up index, lint and launcher messages: missing index under --check, stale-index hint, summary unquoting, stale lint comment, shared root over own pages, missing uv",
+  "state": "pending",
+  "category": "index",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-08",
+  "created_by": "agent:claude",
+  "notes": [
+    "build.py:35 and :38-41; page_document.py:34 against summary_of.py:22-25; page_convention_issues.py:49-56; validate_shared_roots.py:15; bin/brain:14-16.",
+    "Evidence and smallest fix: docs/audits/review-2026-12-08.md, finding D4 to D7 and D9. Read-only review on 2026-12-08: nothing was run, so the first step is the test the finding names."
+  ],
+  "done_when": [
+    "One test per case passes; tests/test_index_build.py:249-262 no longer records the raise as a defect."
+  ]
+}

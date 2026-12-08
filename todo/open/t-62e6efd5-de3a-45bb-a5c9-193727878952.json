@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-62e6efd5-de3a-45bb-a5c9-193727878952",
+  "title": "Remove the hard-coded section names from index ordering and graph type defaults, or change the SCHEMA sentence",
+  "state": "pending",
+  "category": "index",
+  "type": "bug",
+  "priority": "low",
+  "kind": "decision",
+  "created": "2026-12-08",
+  "created_by": "agent:claude",
+  "notes": [
+    "ordered_page_directories.py:8 and tools/graph/directory_type.py:3-8 name five sections; SCHEMA.md:19-20 says nothing in the engine assumes a name. scan_pages.py:27 also passes a relative path where directory_type expects a name.",
+    "Evidence and smallest fix: docs/audits/review-2026-12-08.md, finding D3. Read-only review on 2026-12-08: nothing was run, so the first step is the test the finding names."
+  ],
+  "done_when": [
+    "The literals are gone or declared in the schema, or SCHEMA.md states the ordering preference."
+  ]
+}

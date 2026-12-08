@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-2e0408d0-daa2-44c6-b606-3f850eb0db6c",
+  "title": "Reword the three closed backlog notes that name a private organisation, a client project and a machine",
+  "state": "pending",
+  "category": "general",
+  "type": "bug",
+  "priority": "high",
+  "kind": "task",
+  "created": "2026-12-08",
+  "created_by": "agent:claude",
+  "notes": [
+    "todo/closed t-b73558a2 line 13, t-c10a6dbd line 13, t-d87dc210 lines 11 and 13. Replace with neutral text through tadu set, never by hand. Does not depend on the history decision.",
+    "Evidence and smallest fix: docs/audits/review-2026-12-08.md, finding A1. Read-only review on 2026-12-08: nothing was run, so the first step is the test the finding names."
+  ],
+  "done_when": [
+    "git grep for the organisation, project and nickname tokens finds nothing in the tracked tree."
+  ]
+}

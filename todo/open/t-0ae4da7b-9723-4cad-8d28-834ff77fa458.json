@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-0ae4da7b-9723-4cad-8d28-834ff77fa458",
+  "title": "Report an unreadable page as a lint issue instead of a traceback",
+  "state": "pending",
+  "category": "index",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-08",
+  "created_by": "agent:claude",
+  "notes": [
+    "scan_pages.py:30, summary_of.py:15 and page_convention_issues.py:34 read strict UTF-8 over glob results; a non-UTF-8 page, a directory named x.md or a dangling link stops index, lint and graph. A byte-order mark is misdiagnosed as unclosed frontmatter. Same design as the link scanning task.",
+    "Evidence and smallest fix: docs/audits/review-2026-12-08.md, finding D2 and D8. Read-only review on 2026-12-08: nothing was run, so the first step is the test the finding names."
+  ],
+  "done_when": [
+    "A Latin-1 page yields a page_unreadable issue and the other pages are still processed."
+  ]
+}

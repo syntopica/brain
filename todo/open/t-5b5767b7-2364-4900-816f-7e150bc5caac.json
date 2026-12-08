@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-5b5767b7-2364-4900-816f-7e150bc5caac",
+  "title": "Fix wikilink scanning: unclosed link, table-escaped pipe, tilde and long fences, stray backtick",
+  "state": "pending",
+  "category": "index",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-08",
+  "created_by": "agent:claude",
+  "notes": [
+    "tools/graph/scan_pages.py:14 and :35. An unclosed [[ swallows the next link, the table form with an escaped pipe yields a target ending in a backslash, tilde and four-backtick fences are not stripped, and one stray backtick deletes links across paragraphs. Lint reports false dangling links and orphans and misses real ones. Design: docs/designs/2026-12-08-one-page-reader.md.",
+    "Evidence and smallest fix: docs/audits/review-2026-12-08.md, finding D1. Read-only review on 2026-12-08: nothing was run, so the first step is the test the finding names."
+  ],
+  "done_when": [
+    "The table-driven link test in the design passes."
+  ]
+}
