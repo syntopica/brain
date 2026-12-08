@@ -45,3 +45,9 @@ def test_a_page_shaped_name_that_matches_no_page_stays_unresolved() -> None:
 def test_a_citation_placeholder_is_not_a_link() -> None:
     assert resolve_bare_target("S<n>", {}) is None
     assert resolve_bare_target("OWN", {}) is None
+
+
+def test_an_unclosed_link_is_text(tmp_path: Path) -> None:
+    (tmp_path / "topics").mkdir()
+    (tmp_path / "topics/a.md").write_text("[[topics/c]] then a stray [[incomplete\n")
+    assert scan_pages(tmp_path, (tmp_path / "topics",))["topics/a"]["targets"] == ["topics/c"]

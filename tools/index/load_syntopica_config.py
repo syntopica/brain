@@ -18,6 +18,7 @@ from tools.index.syntopica_config import SyntopicaConfig
 from tools.index.syntopica_config_schema import SYNTOPICA_CONFIG_SCHEMA
 from tools.index.syntopica_schema_defaults import syntopica_schema_defaults
 from tools.index.syntopica_value_origins import syntopica_value_origins
+from tools.index.validate_shared_roots import validate_shared_roots
 from tools.index.validate_syntopica_git_roots import validate_syntopica_git_roots
 from tools.index.validate_syntopica_schema import validate_syntopica_schema
 from tools.index.validate_syntopica_urls import validate_syntopica_urls
@@ -59,6 +60,7 @@ def load_syntopica_config(root: Path, environ: Mapping[str, str]) -> SyntopicaCo
         if paths[("engines", name, "path")]
     )
     validate_syntopica_git_roots(root, archive, declared)
+    validate_shared_roots(paths[("brain", "shared")], paths[("brain", "index")][0])
     capture = cast(Mapping[str, object], document["capture"])
     browser = cast(Mapping[str, object], document["browser"])
     browser_origin = (

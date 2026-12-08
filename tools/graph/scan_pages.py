@@ -10,7 +10,8 @@ from tools.graph.page import Page
 from tools.graph.parse_frontmatter import parse_frontmatter
 from tools.graph.resolve_bare_target import resolve_bare_target
 
-LINK = re.compile(r"\[\[([^\]|#]+)")
+# Only a closed `[[...]]` is a link; a stray `[[` is text.
+LINK = re.compile(r"\[\[([^\]|#]+)(?:[|#][^\]]*)?\]\]")
 
 FENCE = len("---")
 

@@ -3,10 +3,12 @@
 import json
 from pathlib import Path
 
+import pytest
 from pytest import CaptureFixture
 
 from tests.fixtures.make_data_directory import make_data_directory
 from tools.index.brain_lint import brain_lint
+from tools.index.invalid_syntopica_config_error import InvalidSyntopicaConfigError
 from tools.index.load_syntopica_config import load_syntopica_config
 
 
@@ -87,3 +89,10 @@ def test_lint_lists_a_shared_page_link_apart_without_failing(
         "unresolved in shared brain: shared/team/notes/b -> [[access-map]]",
         "lint: 2 pages, 0 issues, 1 unresolved in shared pages",
     ]
+
+
+def test_a_shared_root_cannot_contain_the_instance_index(tmp_path: Path) -> None:
+    root = make_data_directory(tmp_path, {"notes/a.md": GOOD + "[[absent]]\n"})
+    _declare_shared(root, ".")
+    with pytest.raises(InvalidSyntopicaConfigError, match=r"brain\.shared"):
+        load_syntopica_config(root, {})
