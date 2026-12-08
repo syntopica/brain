@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-b73558a2-42f7-4c2a-b9bc-c56e74ddc7c6",
   "title": "Report a bare [[name]] link that matches no page: lint and graph count it as neither resolved nor dangling",
-  "state": "pending",
+  "state": "done",
   "category": "general",
   "type": "bug",
   "priority": "normal",
@@ -14,5 +14,10 @@
   ],
   "done_when": [
     "lint lists an unresolved bare link, in a way an instance mounting a shared brain can tell from a link broken inside its own pages."
+  ],
+  "closed": "2026-12-08",
+  "result": "Report a bare [[name]] link that matches no page: lint and graph count it as neither resolved nor dangling",
+  "evidence": [
+    "6c6a524: kebab-case bare links matching no page are reported; lint lists shared-page ones as 'unresolved in shared brain' (JSON shared_link_unresolved), own ones as dangling; tests in test_brain_lint.py and test_lint_json.py; gate green"
   ]
 }

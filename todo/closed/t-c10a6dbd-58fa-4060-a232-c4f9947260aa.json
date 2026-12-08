@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-c10a6dbd-58fa-4060-a232-c4f9947260aa",
   "title": "Decide how a shared brain is declared so its page ids do not depend on where each instance mounts it",
-  "state": "pending",
+  "state": "done",
   "category": "general",
   "type": "decision",
   "priority": "normal",
@@ -11,5 +11,10 @@
   "created_by": "agent:claude",
   "notes": [
     "Page ids carry the path from the index directory, so the same page is projects/vibra-dmx in one instance and shared/vibra/projects/vibra-dmx in another, and a [[folder/name]] link resolves in one and dangles in the next. The 2026-11-24 trial worked around it with bare [[name]] links in both the shared repository and the 21 pages of the MBP wiki that link into it, which only holds while filenames stay unique across every mounted brain."
+  ],
+  "closed": "2026-12-08",
+  "result": "Decide how a shared brain is declared so its page ids do not depend on where each instance mounts it",
+  "evidence": [
+    "6c6a524: decided - page ids keep the mount path; a shared brain is declared by its root in brain.shared, its pages are linked by bare name with filenames unique across mounted brains (ambiguous names are already reported); documented in SCHEMA.md Links"
   ]
 }
