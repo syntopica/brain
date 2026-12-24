@@ -85,11 +85,11 @@ def main(argv: list[str] | None = None) -> int:
 
     if not args.no_html:
         template = (Path(__file__).resolve().parent / "viewer.html").read_text(encoding="utf-8")
+        # The data sits inside a <script> element, where a title carrying
+        # `</script>` would end the block and turn the rest into markup.
+        payload = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
         output.parent.mkdir(parents=True, exist_ok=True)
-        output.write_text(
-            template.replace("/*__DATA__*/", json.dumps(data, ensure_ascii=False)),
-            encoding="utf-8",
-        )
+        output.write_text(template.replace("/*__DATA__*/", payload), encoding="utf-8")
     indexed = {
         t.strip()
         for t in LINK.findall(config.index.read_text(encoding="utf-8"))

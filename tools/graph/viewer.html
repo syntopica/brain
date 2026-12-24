@@ -263,23 +263,38 @@
       });
 
       const side = document.getElementById('side');
+      // Titles, ids and types come from page files, so they reach the DOM only
+      // as text. A title is not trusted markup: a page can be a clipped article.
+      function el(tag, text, className){
+        const node = document.createElement(tag);
+        node.textContent = text; if (className) node.className = className;
+        return node;
+      }
+      function pageLinks(ids, none){
+        if (!ids.length) return [none];
+        return ids.map(id => { const a = el('a', id); a.addEventListener('click', () => select(byId[id])); return a; });
+      }
       function select(n){
         selected = n; side.style.display = 'block';
-        const links = to => `<a onclick="select(byId['${to}'])">${to}</a>`;
         const inbound = edges.filter(([s,t]) => t===n).map(([s]) => s.id);
         const outbound = edges.filter(([s]) => s===n).map(([,t]) => t.id);
-        side.innerHTML = `<h2>${n.title}</h2>
-          <div class="meta">${n.id} · ${n.type}${n.updated ? ' · updated '+n.updated : ''}</div>
-          <h3>linked from (${inbound.length})</h3>${inbound.map(links).join('') || '<span class="orphan-note">orphan — nothing links here</span>'}
-          <h3>links to (${outbound.length})</h3>${outbound.map(links).join('') || '—'}`;
+        side.replaceChildren(
+          el('h2', n.title),
+          el('div', `${n.id} · ${n.type}${n.updated ? ' · updated '+n.updated : ''}`, 'meta'),
+          el('h3', `linked from (${inbound.length})`),
+          ...pageLinks(inbound, el('span', 'orphan — nothing links here', 'orphan-note')),
+          el('h3', `links to (${outbound.length})`),
+          ...pageLinks(outbound, '—'));
       }
-      window.select = select; window.byId = byId;
 
       document.getElementById('q').addEventListener('input', e => { filter = e.target.value.trim().toLowerCase(); });
       document.getElementById('stats').textContent =
         `${DATA.nodes.length} pages · ${DATA.edges.length} links · ${DATA.orphans.length} orphans · ${DATA.dangling.length} dangling`;
-      document.getElementById('legend').innerHTML = Object.entries(COLORS)
-        .map(([t,c]) => `<span><span class="sw" style="background:${c}"></span>${t}</span>`).join('');
+      document.getElementById('legend').append(...Object.entries(COLORS).map(([t,c]) => {
+        const swatch = el('span', '', 'sw'); swatch.style.background = c;
+        const entry = el('span', ''); entry.append(swatch, t);
+        return entry;
+      }));
 
       (function loop(){ step(); draw(); requestAnimationFrame(loop); })();
     </script>

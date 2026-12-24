@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-a19c1d5a-39a6-4ab2-b2b1-cacb94df7cc9",
   "title": "Escape page-derived text in graph.html so a title cannot run script",
-  "state": "in_progress",
+  "state": "done",
   "category": "general",
   "type": "bug",
   "priority": "high",
@@ -19,5 +19,10 @@
   ],
   "done_when": [
     "A page titled with a closing script tag leaves no raw closing tag inside the data block, and the sidebar is built with textContent."
+  ],
+  "closed": "2026-12-24",
+  "result": "Escape page-derived text in graph.html so a title cannot run script",
+  "evidence": [
+    "graph data escapes < as \\u003c and the sidebar and legend build DOM nodes with textContent; tests/test_graph_html_escaping.py fails on the old code and passes now; codeality-py gate green"
   ]
 }
