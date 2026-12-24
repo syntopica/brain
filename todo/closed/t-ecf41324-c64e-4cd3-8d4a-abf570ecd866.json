@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-ecf41324-c64e-4cd3-8d4a-abf570ecd866",
   "title": "Say that a question of common words only has nothing to search",
-  "state": "in_progress",
+  "state": "done",
   "category": "general",
   "type": "bug",
   "priority": "low",
@@ -18,5 +18,10 @@
   ],
   "done_when": [
     "The message says the question holds no word to search."
+  ],
+  "closed": "2026-12-24",
+  "result": "Say that a question of common words only has nothing to search",
+  "evidence": [
+    "Fixed in f2c462a: tests/test_find.py."
   ]
 }

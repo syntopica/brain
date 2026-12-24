@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-f7303672-3230-4a9e-9f8d-db7d4e209488",
   "title": "Do not overwrite a page when the configured index names one",
-  "state": "in_progress",
+  "state": "done",
   "category": "index",
   "type": "bug",
   "priority": "high",
@@ -18,5 +18,10 @@
   ],
   "done_when": [
     "brain index refuses a target that opens with frontmatter, which the map never has, and leaves it untouched."
+  ],
+  "closed": "2026-12-24",
+  "result": "Do not overwrite a page when the configured index names one",
+  "evidence": [
+    "Fixed in f2c462a: tests/test_page_directories.py. A hand-written index without frontmatter cannot be told from a placeholder and is still replaced."
   ]
 }
