@@ -1,0 +1,21 @@
+{
+  "tadu": 2,
+  "id": "t-a4367efa-ee2c-4c38-bd26-93ca3a66aad6",
+  "title": "Update the status line of the design documents that are already built",
+  "state": "pending",
+  "category": "index",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:reviewer",
+  "notes": [
+    "Location: docs/designs/2026-12-08-always-on-instance-data-guard.md:3, docs/designs/2026-12-08-doctor-for-a-brain-only-instance.md:3 and docs/designs/2026-12-08-one-page-reader.md:3 say \"Status: proposed\"; docs/superpowers/specs/2026-08-04-wiki-eval-design.md:3 says \"nothing built\".",
+    "Checked on 2026-12-24: the structural guard and the commit message scan are in tests/, page_files, read_page_text, split_frontmatter, unquoted and link_targets are in tools/index, doctor checks the data repository and limits --skip, and Tier 1 of the eval is tools/eval. A person or an agent that opens one of these files is told that finished work is still to do.",
+    "One part was not built as written: the schema has no x-requires-engine annotation.",
+    "Smallest next step: change the four status lines to built, with the date, and name the part that was not built, as the two 2026-08-03 specs do."
+  ],
+  "done_when": [
+    "No design document calls work proposed or unbuilt when it is in the tree, and the part left out is named."
+  ]
+}

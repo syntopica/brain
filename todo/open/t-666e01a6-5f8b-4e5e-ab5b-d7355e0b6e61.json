@@ -1,7 +1,7 @@
 {
   "tadu": 2,
   "id": "t-666e01a6-5f8b-4e5e-ab5b-d7355e0b6e61",
-  "title": "Accept an SSH remote whose login name is not git",
+  "title": "Accept a Git remote whose SSH login name is not git",
   "state": "pending",
   "category": "index",
   "type": "bug",
@@ -10,12 +10,12 @@
   "created": "2026-12-24",
   "created_by": "agent:reviewer",
   "notes": [
-    "Location: tools/index/validate_syntopica_url.py:18-20 and :32. Any user name but `git` is refused, in the ssh:// form and in the short form.",
-    "Reproduced on 2026-12-24: a data repository with the remote `alice@server:wiki.git`, usual for a self-hosted repository, makes index, lint, graph, find and page exit 1 with \"Remote URL must not contain authentication material\". An SSH login name is not a secret; the key or password never appears in the URL. A user name in an https URL can be a token, so that refusal is right.",
-    "No test states that the refusal of an SSH login name is wanted: the rows in the tests cover https names, passwords and queries.",
-    "Smallest next step: accept any user name without a password for the ssh scheme and the short form, and add both rows."
+    "Location: tools/index/validate_syntopica_git_remotes.py:30 and :40, through tools/index/validate_syntopica_url.py:18-20 and :32. Any user name but `git` is refused, in the ssh:// form and in the short form.",
+    "Reproduced on 2026-12-24: a data repository with the remote `alice@server:wiki.git`, usual for a self-hosted repository, makes index, lint, graph, find and page exit 1 with \"Remote URL must not contain authentication material\". An SSH login name is not a secret, and the user cannot change it. A user name in an https URL can be a token, so that refusal is right.",
+    "For settings the refusal is wanted: tests/test_configured_prose.py holds the short form with another login as a value that must be refused. No test covers the case of a Git remote, which shares the function.",
+    "Smallest next step: decide whether the rule for settings applies to remotes. If it does not, accept an SSH user name without a password in the remote check only and add both rows; if it does, name the remote rule in the README and in the message."
   ],
   "done_when": [
-    "Both SSH forms with a login name load, and an https URL with a user name is still refused."
+    "A data repository whose remote has another SSH login name loads, and the same value in a setting is still refused."
   ]
 }

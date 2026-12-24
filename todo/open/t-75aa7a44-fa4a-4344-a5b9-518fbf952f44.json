@@ -12,7 +12,8 @@
     "Location: tools/index/folded_value.py:28-35. The text after the key is taken whole, and a blank line ends the value because `\"\"[:1].isspace()` is false.",
     "Reproduced on 2026-12-24. The SCHEMA.md:34 template line `updated: <date> # an absolute date, never \"today\"` is returned with its comment by `brain page --json`. `type: note # one of` becomes a type of its own in the graph, which removes the same-type weight and the colour. `summary: 'Quoted summary' # one line` is written to the index with its quotes and the comment. A `|` summary of two paragraphs keeps only the first.",
     "Lint reports none of it, because the value is not empty.",
-    "Smallest next step: drop ` #...` outside quotes from a plain or quoted scalar (not from a block scalar), and continue over blank lines while a block scalar is open. A `#` with no space before it is content."
+    "Smallest next step: drop ` #...` outside quotes from a plain or quoted scalar (not from a block scalar), and continue over blank lines while a block scalar is open. A `#` with no space before it is content.",
+    "tests/test_index_build.py:89 (test_a_blank_line_truncates_a_folded_summary) records the blank-line cut as a known defect for a quoted summary and asserts today's result. A fix that also covers quoted values has to change that assertion; one limited to block scalars leaves it alone."
   ],
   "done_when": [
     "Each of the four examples reads as its YAML value, and `title: C# notes` is unchanged."
