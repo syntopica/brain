@@ -1,5 +1,6 @@
 """Turn link targets as written into the page ids they mean."""
 
+import os
 from collections.abc import Iterable, Mapping
 from pathlib import Path
 
@@ -18,8 +19,9 @@ def resolved_targets(
         bare = resolve_bare_target(target, by_basename)
         if bare is None:
             continue
-        # `[[index]]` names a file beside the index, which is not a page.
-        if target not in by_basename and (root / f"{target}.md").is_file():
+        # `[[index]]` names a file beside the index, which is not a page. os.path
+        # because `Path.is_file` raises on a name too long to exist.
+        if target not in by_basename and os.path.isfile(root / f"{target}.md"):
             continue
         resolved.append(bare)
     return resolved

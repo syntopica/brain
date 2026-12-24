@@ -5,6 +5,7 @@ import re
 from pathlib import Path
 
 from tools.graph.parse_frontmatter import parse_frontmatter
+from tools.index.misnamed_pages import misnamed_pages
 from tools.index.page_files import page_files
 from tools.index.read_page_text import read_page_text
 from tools.index.split_frontmatter import split_frontmatter
@@ -27,6 +28,9 @@ def page_convention_issues(root: Path, directories: tuple[Path, ...]) -> list[tu
     """
     issues: list[tuple[str, str, str]] = []
     for directory in directories:
+        for name in misnamed_pages(directory):
+            page = (Path(os.path.relpath(directory, root)) / name).as_posix()
+            issues.append((page, "filename_not_utf8", f"filename: {page} is not UTF-8"))
         for path in page_files(directory):
             page = Path(os.path.relpath(path, root)).with_suffix("").as_posix()
             if not KEBAB_CASE.match(path.stem):

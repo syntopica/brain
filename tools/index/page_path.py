@@ -22,7 +22,8 @@ def page_path(page_id: str, root: Path, directories: tuple[Path, ...]) -> Path |
         if Path(os.path.relpath(directory, root)).as_posix() != directory_id:
             continue
         path = directory / f"{stem}.md"
-        if not path.is_file() or not path.resolve().is_relative_to(directory.resolve()):
+        # os.path, not Path: `Path.is_file` raises on a name too long to exist.
+        if not os.path.isfile(path) or not path.resolve().is_relative_to(directory.resolve()):
             return None
         return path
     return None

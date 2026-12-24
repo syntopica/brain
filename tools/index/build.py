@@ -39,7 +39,9 @@ def main(argv: list[str] | None = None) -> int:
         print("index.md is out of date; run brain index", file=sys.stderr)
         return 1
     config.index.parent.mkdir(parents=True, exist_ok=True)
-    config.index.write_text(text, encoding="utf-8")
+    # Encoded before the file is opened, so text that cannot be encoded leaves
+    # the committed index as it was instead of empty.
+    config.index.write_bytes(text.encode("utf-8"))
     # Counted in the text, so a page left out as unreadable is not claimed.
     listed = text.count("\n- [[")
     print(f"index.md: {listed} pages")

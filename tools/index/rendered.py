@@ -4,6 +4,7 @@ import os
 import sys
 from pathlib import Path
 
+from tools.index.misnamed_pages import misnamed_pages
 from tools.index.page_files import page_files
 from tools.index.summary_of import summary_of
 
@@ -35,6 +36,8 @@ def rendered(root: Path, directories: tuple[Path, ...], inbox: Path | None = Non
         heading = directory.name.title()
         out.append(f"## {heading}\n")
         lines = []
+        for name in misnamed_pages(directory):
+            print(f"file name is not UTF-8, left out: {name}", file=sys.stderr)
         for f in page_files(directory):
             page = Path(os.path.relpath(f, root)).with_suffix("").as_posix()
             summary = summary_of(f)

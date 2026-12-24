@@ -90,7 +90,7 @@ def main(argv: list[str] | None = None) -> int:
         # `</script>` would end the block and turn the rest into markup.
         payload = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
         output.parent.mkdir(parents=True, exist_ok=True)
-        output.write_text(template.replace("/*__DATA__*/", payload), encoding="utf-8")
+        output.write_bytes(template.replace("/*__DATA__*/", payload).encode("utf-8"))
     # An index that is missing or unreadable lists nothing, and every page says so.
     listed = link_targets(read_page_text(config.index) or "")
     indexed = set(resolved_targets(listed, pages_by_basename(pages), config.index.parent))
