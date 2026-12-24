@@ -1,0 +1,27 @@
+{
+  "tadu": 2,
+  "id": "t-3fc14921-0849-4a60-b7d7-af74c0400710",
+  "title": "Recognise a code fence opened on a list marker or inside a quote",
+  "state": "done",
+  "category": "general",
+  "type": "bug",
+  "priority": "high",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:cloud",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud"
+  ],
+  "notes": [
+    "next_fence.py sees no opening in '1. ```bash', then takes the closing fence for an opening, so every later link of the page is dropped: lint misses dangling links and graph reports false orphans. In a block quote the fence is not seen and quoted links count. Reproduced on 2026-12-24."
+  ],
+  "done_when": [
+    "Links after such a block are read and links inside it are not."
+  ],
+  "closed": "2026-12-24",
+  "result": "Recognise a code fence opened on a list marker or inside a quote",
+  "evidence": [
+    "Fixed in 3c02b90: six rows in tests/test_link_targets.py; compared with a CommonMark parser on 30,000 random pages."
+  ]
+}
