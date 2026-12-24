@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-cfa50a3a-841e-4755-86f2-c07cab97bde3",
   "title": "Search accented and non-Latin words whole in brain find and eval",
-  "state": "in_progress",
+  "state": "done",
   "category": "general",
   "type": "bug",
   "priority": "normal",
@@ -17,5 +17,10 @@
   ],
   "done_when": [
     "Accented, Cyrillic and CJK words come back whole, composed and decomposed text match each other, and ASCII questions give the same terms as before."
+  ],
+  "closed": "2026-12-24",
+  "result": "Search accented and non-Latin words whole in brain find and eval",
+  "evidence": [
+    "tools/eval/query_terms.py and load_pages.py; tests/test_query_terms_unicode.py has 14 cases that fail on the previous code and pass now, run through brain find; ASCII terms compared equal over 300,000 random strings; full gate exit 0. Known limit, noted in the code: Devanagari and Thai are still cut at vowel marks."
   ]
 }
