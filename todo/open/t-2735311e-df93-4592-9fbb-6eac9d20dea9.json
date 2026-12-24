@@ -1,0 +1,18 @@
+{
+  "tadu": 2,
+  "id": "t-2735311e-df93-4592-9fbb-6eac9d20dea9",
+  "title": "Open a repository whose own Git configuration names a home path",
+  "state": "pending",
+  "category": "config",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:cloud",
+  "notes": [
+    "run_syntopica_git.py drops HOME, so Git stops on a tilde in core.excludesFile, core.hooksPath or include.path of the repository, and every command reports that it must be a Git worktree root. Reproduced on 2026-12-24 with Git 2.43."
+  ],
+  "done_when": [
+    "Such a repository loads, and the global configuration is still not read."
+  ]
+}

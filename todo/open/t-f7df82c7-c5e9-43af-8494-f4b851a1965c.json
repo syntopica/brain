@@ -1,0 +1,18 @@
+{
+  "tadu": 2,
+  "id": "t-f7df82c7-c5e9-43af-8494-f4b851a1965c",
+  "title": "Keep the index out of the pages when it lives in a page directory",
+  "state": "pending",
+  "category": "index",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:cloud",
+  "notes": [
+    "With pages set to the directory holding index.md, the second brain index lists the index as a page without a summary, and lint fails for ever. Reproduced on 2026-12-24 for a dot directory and for an index inside pages."
+  ],
+  "done_when": [
+    "The configured index is never scanned, listed or linted as a page, and both id forms agree."
+  ]
+}

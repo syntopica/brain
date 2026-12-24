@@ -1,0 +1,18 @@
+{
+  "tadu": 2,
+  "id": "t-e6dc9e77-ff0e-43d8-b9a0-657a8569e73d",
+  "title": "Report a configured page directory that is missing instead of counting zero pages",
+  "state": "pending",
+  "category": "index",
+  "type": "bug",
+  "priority": "high",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:cloud",
+  "notes": [
+    "With the page directory gone, as when a shared brain is not mounted, brain index rewrites the index without its pages and exits 0, then lint reports 0 pages, 0 issues. Reproduced on 2026-12-24."
+  ],
+  "done_when": [
+    "index, graph and find name the directory on stderr, and lint fails on it in both outputs."
+  ]
+}

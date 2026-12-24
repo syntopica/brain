@@ -1,0 +1,18 @@
+{
+  "tadu": 2,
+  "id": "t-d18a607e-1c6b-4ab2-aa51-f8440fef78a0",
+  "title": "Decide whether lint should reject an updated value that is not a date",
+  "state": "pending",
+  "category": "index",
+  "type": "question",
+  "priority": "normal",
+  "kind": "decision",
+  "created": "2026-12-24",
+  "created_by": "agent:cloud",
+  "notes": [
+    "SCHEMA.md asks for YYYY-MM-DD and never the word today; lint checks only that the field is present. Enforcing it would make existing instances fail lint, so the cloud worker left it to the owner on 2026-12-24. Recommendation: enforce it, after one release that lists the pages without failing."
+  ],
+  "done_when": [
+    "The owner has chosen and the choice is recorded here."
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "tadu": 2,
+  "id": "t-efdd03ce-a863-42e0-84ba-e28fbc09f38d",
+  "title": "Refuse a configuration written for a newer schema version",
+  "state": "pending",
+  "category": "config",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:cloud",
+  "notes": [
+    "The schema gives schemaVersion a minimum and no maximum, so version 9 loads and doctor passes, although this engine reads version 1 only."
+  ],
+  "done_when": [
+    "Any other version is refused with a message that names the setting."
+  ]
+}

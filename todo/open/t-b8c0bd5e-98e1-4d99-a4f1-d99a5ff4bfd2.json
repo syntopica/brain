@@ -1,0 +1,18 @@
+{
+  "tadu": 2,
+  "id": "t-b8c0bd5e-98e1-4d99-a4f1-d99a5ff4bfd2",
+  "title": "Join a folded frontmatter value across a blank line",
+  "state": "pending",
+  "category": "index",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:cloud",
+  "notes": [
+    "folded_value.py stops at an empty line, so a block summary of two paragraphs loses the second with no message. A test records it as a known defect."
+  ],
+  "done_when": [
+    "The value continues over blank lines up to the next key."
+  ]
+}

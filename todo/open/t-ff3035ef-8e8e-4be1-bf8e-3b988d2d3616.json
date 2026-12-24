@@ -1,0 +1,18 @@
+{
+  "tadu": 2,
+  "id": "t-ff3035ef-8e8e-4be1-bf8e-3b988d2d3616",
+  "title": "Answer page not found for an id or link longer than a file name can be",
+  "state": "pending",
+  "category": "index",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:cloud",
+  "notes": [
+    "Path.is_file raises ENAMETOOLONG, so brain page with a 300-character stem prints a traceback instead of an error document, and one such bare link stops lint, graph and index checks. page_path.py and resolved_targets.py."
+  ],
+  "done_when": [
+    "Both cases give the documented result with no traceback."
+  ]
+}

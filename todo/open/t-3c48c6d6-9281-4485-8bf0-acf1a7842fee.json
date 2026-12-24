@@ -1,0 +1,18 @@
+{
+  "tadu": 2,
+  "id": "t-3c48c6d6-9281-4485-8bf0-acf1a7842fee",
+  "title": "Make doctor fail a configured path of the wrong kind",
+  "state": "pending",
+  "category": "doctor",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:cloud",
+  "notes": [
+    "doctor_paths.py asks only whether a path exists: with a file where a page directory belongs and a directory where the index belongs it passes, and brain index then stops with a traceback. Reproduced on 2026-12-24."
+  ],
+  "done_when": [
+    "doctor names the path and what it should be, and brain index says so without a traceback."
+  ]
+}
