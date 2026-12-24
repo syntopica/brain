@@ -5,8 +5,9 @@
   "additionalProperties": false,
   "properties": {
     "schemaVersion": {
+      "description": "The version of this contract the file was written for. An engine refuses a version it does not read.",
       "type": "integer",
-      "minimum": 1
+      "enum": [1]
     },
     "instanceId": {
       "type": "string",

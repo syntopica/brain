@@ -9,6 +9,7 @@ from unittest.mock import patch
 import pytest
 
 from tests.fixtures.make_data_directory import make_data_directory
+from tests.syntopica_git import syntopica_git
 from tools.index.invalid_syntopica_config_error import InvalidSyntopicaConfigError
 from tools.index.load_syntopica_config import load_syntopica_config
 from tools.index.run_syntopica_git import run_syntopica_git
@@ -52,3 +53,26 @@ def test_a_repository_of_another_user_is_not_called_a_missing_worktree(tmp_path:
         pytest.raises(InvalidSyntopicaConfigError, match="belongs to another user"),
     ):
         load_syntopica_config(data, {})
+
+
+@pytest.mark.parametrize("key", ["core.excludesFile", "core.hooksPath", "include.path"])
+def test_a_home_path_in_the_repository_configuration_is_expanded(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, key: str
+) -> None:
+    """Without a home directory Git stops, and the data was called no worktree."""
+    data = make_data_directory(tmp_path)
+    syntopica_git(data, "config", key, "~" + "/absent")
+    monkeypatch.setenv("HOME", str(tmp_path / "someone"))
+    assert load_syntopica_config(data, {}).data_root == data
+
+
+def test_the_global_configuration_stays_unread(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    data = make_data_directory(tmp_path)
+    home = tmp_path / "someone"
+    (home / ".config/git").mkdir(parents=True)
+    for name in (".gitconfig", ".config/git/config"):
+        (home / name).write_text('[remote "leaked"]\n\turl = x\n', encoding="utf-8")
+    monkeypatch.setenv("HOME", str(home))
+    assert run_syntopica_git(data, ("remote",)).stdout == ""

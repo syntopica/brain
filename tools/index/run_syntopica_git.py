@@ -18,6 +18,10 @@ def run_syntopica_git(root: Path, arguments: tuple[str, ...]) -> subprocess.Comp
     git = shutil.which("git") or shutil.which("git", path=os.defpath)
     if git is None:
         raise InvalidSyntopicaConfigError("Cannot find git on PATH")
+    # Without a home directory Git refuses the whole repository when its own
+    # configuration holds a path such as `core.hooksPath` starting with a tilde.
+    # The global configuration in that directory stays unread.
+    home = {"HOME": os.environ["HOME"]} if os.environ.get("HOME") else {}
     try:
         return subprocess.run(
             [git, "-c", "core.fsmonitor=false", "-C", str(root), *arguments],
@@ -25,7 +29,12 @@ def run_syntopica_git(root: Path, arguments: tuple[str, ...]) -> subprocess.Comp
             text=True,
             check=False,
             timeout=5,
-            env={"PATH": os.defpath, "GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": os.devnull},
+            env={
+                **home,
+                "PATH": os.defpath,
+                "GIT_CONFIG_NOSYSTEM": "1",
+                "GIT_CONFIG_GLOBAL": os.devnull,
+            },
         )
     except subprocess.TimeoutExpired:
         raise GitInspectionTimeoutError("Git inspection timed out") from None

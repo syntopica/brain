@@ -143,6 +143,14 @@ def test_versions_must_be_positive_integers(value: object) -> None:
             validate_syntopica_schema(document)
 
 
+def test_a_document_for_another_schema_version_is_refused() -> None:
+    """Read as version 1, a newer file would be obeyed only where the two agree."""
+    document = example_document()
+    document["schemaVersion"] = 2
+    with pytest.raises(InvalidSyntopicaConfigError, match="schemaVersion"):
+        validate_syntopica_schema(document)
+
+
 @pytest.mark.parametrize(
     "runner", [None, "codex", "agy-fine", "agy-bulk", "cursor", "manual", "fallback"]
 )
