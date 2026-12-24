@@ -131,3 +131,11 @@ def test_a_comment_in_a_code_block_is_not_a_section() -> None:
     assert matching_section(text, ["answer"]) == ("# Setup", 8, "run answer")
     assert matching_section(text, ["install"]) == ("# Setup", 7, "# install")
     assert matching_section(text, ["beta"]) == ("# Next", 12, "beta")
+
+
+def test_a_question_of_common_words_only_is_not_an_absent_answer(tmp_path: Path, capsys) -> None:
+    root = make_data_directory(tmp_path, _PAGES)
+    assert _command().main(["--data", str(root), "what", "is", "the"]) == 0
+    printed = capsys.readouterr().out
+    assert "only common words" in printed
+    assert "No page carries" not in printed

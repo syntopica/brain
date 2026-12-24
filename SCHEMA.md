@@ -43,6 +43,9 @@ sources: # provenance, append-only
 ---
 ```
 
+A comment starts at a `#` with a space on both sides, outside quotes, so `#12`
+in a value is text.
+
 `summary:` is required, single-quoted and on one line, because the root index is
 **generated from it**: `brain index` owns the section lists and rewrites them
 from the pages. Editing an index bullet by hand is work the next generation

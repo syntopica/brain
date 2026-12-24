@@ -18,6 +18,7 @@ from tools.index.normalized import normalized
 from tools.index.ordered_page_directories import ordered_page_directories
 from tools.index.read_page_text import read_page_text
 from tools.index.rendered import rendered
+from tools.index.split_frontmatter import split_frontmatter
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -42,10 +43,14 @@ def main(argv: list[str] | None = None) -> int:
     if config.index.is_dir():
         print("the configured index is a directory, not a file", file=sys.stderr)
         return 1
+    existing = read_page_text(config.index)
+    if existing is not None and split_frontmatter(existing)[1] != existing:
+        # The map is generated without frontmatter, so this is somebody's page.
+        print("the configured index is a page with frontmatter; not overwritten", file=sys.stderr)
+        return 1
     text = rendered(config.index.parent, directories, config.inbox, config.index)
     if args.check:
-        current = read_page_text(config.index)
-        if current is not None and normalized(current) == normalized(text):
+        if existing is not None and normalized(existing) == normalized(text):
             return 0
         print("index.md is out of date; run brain index", file=sys.stderr)
         return 1

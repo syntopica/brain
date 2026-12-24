@@ -76,6 +76,9 @@ def main(argv: list[str] | None = None) -> int:
         document = {"schemaVersion": SCHEMA_VERSION, "query": question, "hits": hits}
         print(json.dumps(document, ensure_ascii=False))
         return 0
+    if not terms:
+        print(f"{question!r} holds only common words, which are not searched.")
+        return 0
     if not hits:
         # Silence would read as a failure of the command. Nothing scoring above
         # zero is an answer about the wiki: these words are not in it.

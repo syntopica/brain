@@ -116,3 +116,22 @@ def test_index_says_the_configured_index_is_a_directory(
     _configure(root, ["brain/notes"], "brain/map")
     assert index_main(["--data", str(root)]) == 1
     assert "is a directory, not a file" in capsys.readouterr().err
+
+
+def test_a_directory_configured_twice_is_one_section(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    root = make_data_directory(tmp_path, {"notes/a.md": GOOD})
+    _configure(root, ["brain/notes", "./brain/notes"], "brain/index.md")
+    assert index_main(["--data", str(root)]) == 0
+    assert capsys.readouterr().out == "index.md: 1 pages\n"
+
+
+def test_a_page_configured_as_the_index_is_not_overwritten(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    root = make_data_directory(tmp_path, {"notes/a.md": GOOD})
+    _configure(root, ["brain/notes"], "brain/notes/a.md")
+    assert index_main(["--data", str(root)]) == 1
+    assert "not overwritten" in capsys.readouterr().err
+    assert (root / "brain/notes/a.md").read_text(encoding="utf-8") == GOOD
