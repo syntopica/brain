@@ -1,0 +1,21 @@
+{
+  "tadu": 2,
+  "id": "t-cfa50a3a-841e-4755-86f2-c07cab97bde3",
+  "title": "Search accented and non-Latin words whole in brain find and eval",
+  "state": "in_progress",
+  "category": "general",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
+  "notes": [
+    "query_terms matched ASCII letters only, so a word was cut at every accent: a three-letter word with one accent gave no term at all, and the pieces of a longer one matched unrelated pages. Any wiki not written in plain English is affected."
+  ],
+  "done_when": [
+    "Accented, Cyrillic and CJK words come back whole, composed and decomposed text match each other, and ASCII questions give the same terms as before."
+  ]
+}
