@@ -2,18 +2,27 @@
   "tadu": 2,
   "id": "t-0752b1f1-9669-4a0a-82fb-2dc5babfa6c9",
   "title": "Resolve git on the caller's PATH for inspection and stop validating repository roots twice in doctor",
-  "state": "pending",
+  "state": "done",
   "category": "general",
   "type": "bug",
   "priority": "low",
   "kind": "task",
   "created": "2026-12-08",
   "created_by": "agent:claude",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "notes": [
     "run_syntopica_git.py:22 uses PATH=os.defpath while doctor_executables.py:22 uses the caller's PATH; exit 128 from a dropped safe.directory is reported as not a worktree root; a load spawns 15 to 25 git processes with a hard 5 s limit each, and doctor_repositories.py:13-15 repeats the root validation.",
     "Evidence and smallest fix: docs/audits/review-2026-12-08.md, finding B6. Read-only review on 2026-12-08: nothing was run, so the first step is the test the finding names."
   ],
   "done_when": [
     "Inspection works with git outside /bin:/usr/bin, and doctor spawns no second root validation."
+  ],
+  "closed": "2026-12-24",
+  "result": "Resolve git on the caller's PATH for inspection and stop validating repository roots twice in doctor",
+  "evidence": [
+    "tests/test_git_inspection_environment.py runs a git that exists only on the caller's PATH and names foreign ownership; test_doctor_validates_the_repository_roots_once pins a single validation. The 5 s limit per call stays. ruff, mypy, codeality-py, deptry, pip-audit and the whole suite pass on 3668f2e"
   ]
 }

@@ -2,13 +2,17 @@
   "tadu": 2,
   "id": "t-e60131b7-4131-4d98-a3b1-a899df711660",
   "title": "Say in SCHEMA.md, README.md and the index footer that ingest and the clips runner live in other components",
-  "state": "pending",
+  "state": "in_progress",
   "category": "general",
   "type": "bug",
   "priority": "low",
   "kind": "task",
   "created": "2026-12-08",
   "created_by": "agent:claude",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "notes": [
     "SCHEMA.md:51, tools/index/rendered.py:51 and README.md:29-31 describe ingest, clips and credential checks without saying the code is elsewhere; brain_cli.py:29 dispatches only index, graph, lint, doctor, find and page.",
     "Evidence and smallest fix: docs/audits/review-2026-12-08.md, finding the ingest, query and clips surface section. Read-only review on 2026-12-08: nothing was run, so the first step is the test the finding names."

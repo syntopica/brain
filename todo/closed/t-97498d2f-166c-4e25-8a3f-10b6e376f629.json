@@ -2,18 +2,27 @@
   "tadu": 2,
   "id": "t-97498d2f-166c-4e25-8a3f-10b6e376f629",
   "title": "Run the public-remote refusal on the data repository of a brain-only instance",
-  "state": "pending",
+  "state": "done",
   "category": "general",
   "type": "bug",
   "priority": "normal",
   "kind": "task",
   "created": "2026-12-08",
   "created_by": "agent:claude",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "notes": [
     "doctor_checks.py:48-52 calls doctor_archive only when a clips archive is configured, so a brain-only data repository whose origin is the public engine passes doctor. Design: docs/designs/2026-12-08-doctor-for-a-brain-only-instance.md.",
     "Evidence and smallest fix: docs/audits/review-2026-12-08.md, finding C1. Read-only review on 2026-12-08: nothing was run, so the first step is the test the finding names."
   ],
   "done_when": [
     "A brain-only fixture with a public origin fails the archive check."
+  ],
+  "closed": "2026-12-24",
+  "result": "Run the public-remote refusal on the data repository of a brain-only instance",
+  "evidence": [
+    "tests/test_doctor_data_repository.py: a brain-only fixture with a public origin or pushurl fails archive, and a nested archive does not hide the data repository. ruff, mypy, codeality-py, deptry, pip-audit and the whole suite pass on 3668f2e"
   ]
 }

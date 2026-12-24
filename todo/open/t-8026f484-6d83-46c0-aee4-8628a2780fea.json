@@ -2,13 +2,17 @@
   "tadu": 2,
   "id": "t-8026f484-6d83-46c0-aee4-8628a2780fea",
   "title": "Close four configuration edge cases: symlinked config defaults, empty projects.roots item, empty SYNTOPICA_DATA, empty or tilde browser override",
-  "state": "pending",
+  "state": "in_progress",
   "category": "general",
   "type": "bug",
   "priority": "low",
   "kind": "task",
   "created": "2026-12-08",
   "created_by": "agent:claude",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "notes": [
     "load_syntopica_config.py:31,34; schema projects.roots items lack minLength; find_data_directory.py:14-16; merge_config_overrides.py:26-32 with required_executables.py:27-28. All fail closed or stay inside the selected instance.",
     "Evidence and smallest fix: docs/audits/review-2026-12-08.md, finding B2 to B5. Read-only review on 2026-12-08: nothing was run, so the first step is the test the finding names."

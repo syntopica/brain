@@ -2,18 +2,27 @@
   "tadu": 2,
   "id": "t-1926b5ac-b301-4256-999b-3bf00eee473c",
   "title": "Tighten doctor: more public-remote host forms and engines, skips limited to environment checks, all engine versions, archive errors as JSON",
-  "state": "pending",
+  "state": "done",
   "category": "general",
   "type": "bug",
   "priority": "low",
   "kind": "task",
   "created": "2026-12-08",
   "created_by": "agent:claude",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "notes": [
     "doctor_public_remote.py:9-13 misses ssh.github.com:443, www.github.com and a trailing dot, and lists two of five engines; doctor_document.py:22 lets --skip configuration report ok true; doctor_api.py:8 checks two engine versions; doctor_checks.py:48-52 catches only the timeout error.",
     "Evidence and smallest fix: docs/audits/review-2026-12-08.md, finding C3 to C6. Read-only review on 2026-12-08: nothing was run, so the first step is the test the finding names."
   ],
   "done_when": [
     "One test per case passes."
+  ],
+  "closed": "2026-12-24",
+  "result": "Tighten doctor: more public-remote host forms and engines, skips limited to environment checks, all engine versions, archive errors as JSON",
+  "evidence": [
+    "One test per case: host forms and engines in test_public_remote_url_forms, refused skips in test_doctor_json.py, five engine versions in test_doctor_data_repository.py, archive errors as a code in test_git_inspection_timeout.py. The deployed poller passes only --skip credentials. ruff, mypy, codeality-py, deptry, pip-audit and the whole suite pass on 3668f2e"
   ]
 }

@@ -2,13 +2,17 @@
   "tadu": 2,
   "id": "t-8505152a-110b-40d9-a8d6-83020c9b380a",
   "title": "Require a configured path only when the engine that reads it is declared, and run the README's minimal instance in CI",
-  "state": "pending",
+  "state": "in_progress",
   "category": "general",
   "type": "bug",
   "priority": "low",
   "kind": "task",
   "created": "2026-12-08",
   "created_by": "agent:claude",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "notes": [
     "Three newsletter sender lists and projects.aliases are x-path-kind required with defaults, so a hand-written brain-only instance fails doctor paths on four .config files. The fixture and the CI instance job always create them. Open question: which sibling engine reads them.",
     "Evidence and smallest fix: docs/audits/review-2026-12-08.md, finding C2. Read-only review on 2026-12-08: nothing was run, so the first step is the test the finding names."
