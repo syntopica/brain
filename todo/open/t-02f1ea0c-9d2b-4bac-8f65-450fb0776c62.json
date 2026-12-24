@@ -2,13 +2,17 @@
   "tadu": 2,
   "id": "t-02f1ea0c-9d2b-4bac-8f65-450fb0776c62",
   "title": "Explain a malformed question in the evaluation set instead of a traceback",
-  "state": "pending",
+  "state": "in_progress",
   "category": "general",
   "type": "bug",
   "priority": "low",
   "kind": "task",
   "created": "2026-12-24",
   "created_by": "agent:cloud",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud"
+  ],
   "notes": [
     "tools/eval/run.py indexes question and expected_pages directly, so an entry without one stops the run with KeyError after some output."
   ],

@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-06339c49-4f3f-455c-8e23-b189b6140438",
   "title": "Ignore wikilinks quoted in a code span of several backticks",
-  "state": "in_progress",
+  "state": "done",
   "category": "general",
   "type": "bug",
   "priority": "normal",
@@ -18,5 +18,10 @@
   ],
   "done_when": [
     "A span closes only on a run of the same length, and a stray backtick still hides nothing."
+  ],
+  "closed": "2026-12-24",
+  "result": "Ignore wikilinks quoted in a code span of several backticks",
+  "evidence": [
+    "Fixed in 35d03d7: three rows in tests/test_link_targets.py."
   ]
 }

@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-2735311e-df93-4592-9fbb-6eac9d20dea9",
   "title": "Open a repository whose own Git configuration names a home path",
-  "state": "in_progress",
+  "state": "done",
   "category": "general",
   "type": "bug",
   "priority": "normal",
@@ -18,5 +18,10 @@
   ],
   "done_when": [
     "Such a repository loads, and the global configuration is still not read."
+  ],
+  "closed": "2026-12-24",
+  "result": "Open a repository whose own Git configuration names a home path",
+  "evidence": [
+    "Fixed in 41bc160: tests/test_git_inspection_environment.py, three keys, and the global file stays unread."
   ]
 }

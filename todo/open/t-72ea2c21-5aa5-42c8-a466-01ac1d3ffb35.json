@@ -2,13 +2,17 @@
   "tadu": 2,
   "id": "t-72ea2c21-5aa5-42c8-a466-01ac1d3ffb35",
   "title": "Print the schema version in brain find --json",
-  "state": "pending",
+  "state": "in_progress",
   "category": "general",
   "type": "bug",
   "priority": "low",
   "kind": "task",
   "created": "2026-12-24",
   "created_by": "agent:cloud",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud"
+  ],
   "notes": [
     "README says each machine-readable document carries schemaVersion 1; the find document does not, and README does not list it."
   ],

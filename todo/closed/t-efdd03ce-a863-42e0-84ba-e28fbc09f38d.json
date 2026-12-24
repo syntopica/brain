@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-efdd03ce-a863-42e0-84ba-e28fbc09f38d",
   "title": "Refuse a configuration written for a newer schema version",
-  "state": "in_progress",
+  "state": "done",
   "category": "general",
   "type": "bug",
   "priority": "normal",
@@ -18,5 +18,10 @@
   ],
   "done_when": [
     "Any other version is refused with a message that names the setting."
+  ],
+  "closed": "2026-12-24",
+  "result": "Refuse a configuration written for a newer schema version",
+  "evidence": [
+    "Fixed in 41bc160: schemaVersion is an enum of 1; tests/test_syntopica_config_schema.py."
   ]
 }

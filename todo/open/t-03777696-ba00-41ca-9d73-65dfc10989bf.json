@@ -2,13 +2,17 @@
   "tadu": 2,
   "id": "t-03777696-ba00-41ca-9d73-65dfc10989bf",
   "title": "Label nested pages by name and stop a drag from selecting a node in the graph viewer",
-  "state": "pending",
+  "state": "in_progress",
   "category": "general",
   "type": "bug",
   "priority": "low",
   "kind": "task",
   "created": "2026-12-24",
   "created_by": "agent:cloud",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud"
+  ],
   "notes": [
     "viewer.html takes the second path segment as the label, so every page of a nested directory shows the directory. The drag origin is updated on every move, so the click test always passes and a dragged node opens the side panel."
   ],

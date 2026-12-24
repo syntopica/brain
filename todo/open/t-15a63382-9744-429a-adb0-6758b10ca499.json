@@ -2,13 +2,17 @@
   "tadu": 2,
   "id": "t-15a63382-9744-429a-adb0-6758b10ca499",
   "title": "Do not cite a comment inside a code block as the section heading in find",
-  "state": "pending",
+  "state": "in_progress",
   "category": "general",
   "type": "bug",
   "priority": "low",
   "kind": "task",
   "created": "2026-12-24",
   "created_by": "agent:cloud",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud"
+  ],
   "notes": [
     "matching_section.py takes a shell comment inside a fenced block for a heading, so brain find names it as the section of the match."
   ],

@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-f7df82c7-c5e9-43af-8494-f4b851a1965c",
   "title": "Keep the index out of the pages when it lives in a page directory",
-  "state": "in_progress",
+  "state": "done",
   "category": "index",
   "type": "bug",
   "priority": "normal",
@@ -18,5 +18,10 @@
   ],
   "done_when": [
     "The configured index is never scanned, listed or linted as a page, and both id forms agree."
+  ],
+  "closed": "2026-12-24",
+  "result": "Keep the index out of the pages when it lives in a page directory",
+  "evidence": [
+    "Fixed in 445c612: tests/test_page_directories.py covers both layouts, twice each."
   ]
 }

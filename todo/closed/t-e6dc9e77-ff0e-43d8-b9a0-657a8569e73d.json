@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-e6dc9e77-ff0e-43d8-b9a0-657a8569e73d",
   "title": "Report a configured page directory that is missing instead of counting zero pages",
-  "state": "in_progress",
+  "state": "done",
   "category": "index",
   "type": "bug",
   "priority": "high",
@@ -18,5 +18,10 @@
   ],
   "done_when": [
     "index, graph and find name the directory on stderr, and lint fails on it in both outputs."
+  ],
+  "closed": "2026-12-24",
+  "result": "Report a configured page directory that is missing instead of counting zero pages",
+  "evidence": [
+    "Fixed in 445c612: tests/test_page_directories.py. Choice: brain index refuses instead of warning, because a warning would still drop the pages from the committed map."
   ]
 }

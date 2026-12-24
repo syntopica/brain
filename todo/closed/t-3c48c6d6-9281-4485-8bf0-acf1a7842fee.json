@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-3c48c6d6-9281-4485-8bf0-acf1a7842fee",
   "title": "Make doctor fail a configured path of the wrong kind",
-  "state": "in_progress",
+  "state": "done",
   "category": "general",
   "type": "bug",
   "priority": "normal",
@@ -18,5 +18,10 @@
   ],
   "done_when": [
     "doctor names the path and what it should be, and brain index says so without a traceback."
+  ],
+  "closed": "2026-12-24",
+  "result": "Make doctor fail a configured path of the wrong kind",
+  "evidence": [
+    "Fixed in 445c612: tests/test_page_directories.py, code paths_wrong_kind."
   ]
 }
