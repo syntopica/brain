@@ -2,13 +2,17 @@
   "tadu": 2,
   "id": "t-6b5a1336-55f2-4cec-8a2a-bc91055b5c96",
   "title": "Delete the two local pre-rewrite backup refs and stop relying on a personal global excludes file",
-  "state": "pending",
+  "state": "in_progress",
   "category": "general",
   "type": "bug",
   "priority": "low",
   "kind": "task",
   "created": "2026-12-08",
   "created_by": "agent:claude",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "notes": [
     "refs/backup/pre-author-rewrite and refs/backup/pre-session-trailer-rewrite keep the unrewritten history reachable locally; no remote holds them. .gitignore lacks .DS_Store, .env*, .codegraph/ and .serena/, which are ignored only through a home-directory excludes file.",
     "Evidence and smallest fix: docs/audits/review-2026-12-08.md, finding A4 and A5. Read-only review on 2026-12-08: nothing was run, so the first step is the test the finding names."

@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-e60131b7-4131-4d98-a3b1-a899df711660",
   "title": "Say in SCHEMA.md, README.md and the index footer that ingest and the clips runner live in other components",
-  "state": "in_progress",
+  "state": "done",
   "category": "general",
   "type": "bug",
   "priority": "low",
@@ -19,5 +19,10 @@
   ],
   "done_when": [
     "Each of the three places names where the behaviour lives."
+  ],
+  "closed": "2026-12-24",
+  "result": "Say in SCHEMA.md, README.md and the index footer that ingest and the clips runner live in other components",
+  "evidence": [
+    "c7a8c07: SCHEMA.md, README.md and the index footer name the clips engine as the owner of ingest and its runners. Whole suite, ruff, mypy, deptry, pip-audit and codeality-py check passed on 2026-12-24."
   ]
 }

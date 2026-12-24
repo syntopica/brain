@@ -2,13 +2,17 @@
   "tadu": 2,
   "id": "t-3c0c5139-ec34-4c61-b627-e2bd981927de",
   "title": "Isolate two tests from the developer's environment and delete dead test support",
-  "state": "pending",
+  "state": "in_progress",
   "category": "general",
   "type": "bug",
   "priority": "low",
   "kind": "task",
   "created": "2026-12-08",
   "created_by": "agent:claude",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "notes": [
     "tests/test_doctor_json.py:16-19 reads os.environ with no conftest; test_failure_names_what_was_searched walks real ancestors; tests/load_sql.py and the memstore and signer branches in tests/test_tools_import_safely.py point at paths that do not exist; tools/office holds an unreferenced script.",
     "Evidence and smallest fix: docs/audits/review-2026-12-08.md, finding F1 and F2. Read-only review on 2026-12-08: nothing was run, so the first step is the test the finding names."

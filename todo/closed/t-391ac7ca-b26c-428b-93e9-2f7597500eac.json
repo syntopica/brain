@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-391ac7ca-b26c-428b-93e9-2f7597500eac",
   "title": "Clean up index, lint and launcher messages: missing index under --check, stale-index hint, summary unquoting, stale lint comment, shared root over own pages, missing uv",
-  "state": "in_progress",
+  "state": "done",
   "category": "index",
   "type": "bug",
   "priority": "low",
@@ -19,5 +19,10 @@
   ],
   "done_when": [
     "One test per case passes; tests/test_index_build.py:249-262 no longer records the raise as a defect."
+  ],
+  "closed": "2026-12-24",
+  "result": "Clean up index, lint and launcher messages: missing index under --check, stale-index hint, summary unquoting, stale lint comment, shared root over own pages, missing uv",
+  "evidence": [
+    "c7a8c07: one test per case in tests/test_index_build.py, tests/test_brain_lint.py and tests/test_launcher_without_uv.py; the test that recorded the raise is gone. Whole suite, ruff, mypy, deptry, pip-audit and codeality-py check passed on 2026-12-24."
   ]
 }

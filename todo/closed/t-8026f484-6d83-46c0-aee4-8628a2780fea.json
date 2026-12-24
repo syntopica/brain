@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-8026f484-6d83-46c0-aee4-8628a2780fea",
   "title": "Close four configuration edge cases: symlinked config defaults, empty projects.roots item, empty SYNTOPICA_DATA, empty or tilde browser override",
-  "state": "in_progress",
+  "state": "done",
   "category": "general",
   "type": "bug",
   "priority": "low",
@@ -19,5 +19,10 @@
   ],
   "done_when": [
     "One test per case passes."
+  ],
+  "closed": "2026-12-24",
+  "result": "Close four configuration edge cases: symlinked config defaults, empty projects.roots item, empty SYNTOPICA_DATA, empty or tilde browser override",
+  "evidence": [
+    "c7a8c07: tests/test_symlinked_config.py, tests/test_empty_and_tilde_settings.py and two cases in tests/test_find_data_directory.py. Whole suite, ruff, mypy, deptry, pip-audit and codeality-py check passed on 2026-12-24."
   ]
 }
