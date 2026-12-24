@@ -17,7 +17,7 @@ def brain_lint(config: SyntopicaConfig) -> int:
     """
     root = config.index.parent
     directories = ordered_page_directories(config.pages)
-    pages = scan_pages(root, directories)
+    pages = scan_pages(root, directories, config.index)
     unresolved = [
         (page, target)
         for page in pages.values()
@@ -35,7 +35,7 @@ def brain_lint(config: SyntopicaConfig) -> int:
             for page, target in unresolved
             if not shared_page(root, page, config.shared)
         ]
-        + [message for _, _, message in page_convention_issues(root, directories)]
+        + [message for _, _, message in page_convention_issues(root, directories, config.index)]
     )
     if index_stale(config, directories):
         issues.append("index is out of date; run brain index")

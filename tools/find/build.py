@@ -28,6 +28,7 @@ from tools.index.data_directory_not_found_error import DataDirectoryNotFoundErro
 from tools.index.find_data_directory import find_data_directory
 from tools.index.invalid_syntopica_config_error import InvalidSyntopicaConfigError
 from tools.index.load_syntopica_config import load_syntopica_config
+from tools.index.missing_page_directories import missing_page_directories
 from tools.index.ordered_page_directories import ordered_page_directories
 
 _DEFAULT_LIMIT = 5
@@ -51,7 +52,10 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     base = config.index.parent
     question = " ".join(args.query)
-    pages = load_pages(base, ordered_page_directories(config.pages))
+    directories = ordered_page_directories(config.pages)
+    for section in missing_page_directories(base, directories):
+        print(f"page directory does not exist: {section}", file=sys.stderr)
+    pages = load_pages(base, directories, config.index)
     terms = query_terms(question)
     hits: list[dict[str, str | int]] = []
     for page_id in top_pages(keyword_scores(question, pages), args.limit):

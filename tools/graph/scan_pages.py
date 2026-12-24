@@ -15,17 +15,19 @@ from tools.index.read_page_text import read_page_text
 from tools.index.split_frontmatter import split_frontmatter
 
 
-def scan_pages(root: Path, directories: tuple[Path, ...]) -> dict[str, Page]:
+def scan_pages(
+    root: Path, directories: tuple[Path, ...], index: Path | None = None
+) -> dict[str, Page]:
     """Every page under the configured page directories, keyed by `<dir>/<stem>`.
 
-    index.md and SCHEMA.md are deliberately absent: index links everything, so
-    including it would flatten the orphan signal lint relies on. A page that
+    ``index`` is left out where a page directory holds it: it links everything,
+    so including it would flatten the orphan signal lint relies on. A page that
     cannot be read is absent too, and lint reports it.
     """
     pages: dict[str, Page] = {}
     for directory in directories:
         d = Path(os.path.relpath(directory, root)).as_posix()
-        for f in page_files(directory):
+        for f in page_files(directory, index):
             pid = f"{d}/{f.stem}"
             text = read_page_text(f)
             if text is None:

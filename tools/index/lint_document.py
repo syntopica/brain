@@ -20,7 +20,7 @@ def lint_document(config: SyntopicaConfig) -> dict[str, Any]:
     and a reader that stores or displays findings must not carry content.
     """
     directories = ordered_page_directories(config.pages)
-    pages = scan_pages(config.index.parent, directories)
+    pages = scan_pages(config.index.parent, directories, config.index)
     issues = {
         (
             source,
@@ -29,7 +29,10 @@ def lint_document(config: SyntopicaConfig) -> dict[str, Any]:
             else "dangling_link",
         )
         for source, _ in dangling_links(pages)
-    } | {(page, code) for page, code, _ in page_convention_issues(config.index.parent, directories)}
+    } | {
+        (page, code)
+        for page, code, _ in page_convention_issues(config.index.parent, directories, config.index)
+    }
     return {
         "schemaVersion": SCHEMA_VERSION,
         "pageCount": len(pages),

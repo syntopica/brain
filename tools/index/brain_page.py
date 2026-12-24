@@ -26,10 +26,10 @@ def brain_page(config: SyntopicaConfig, arguments: list[str]) -> int:
     directories = ordered_page_directories(config.pages)
     root = config.index.parent
     path = page_path(args.page_id, root, directories)
-    if path is None:
+    if path is None or path.resolve() == config.index:
         code = "page_not_found" if valid_page_id(args.page_id) else "invalid_page_id"
         print(json.dumps({"schemaVersion": SCHEMA_VERSION, "error": code}))
         return 1
-    document = page_document(args.page_id, path, scan_pages(root, directories))
+    document = page_document(args.page_id, path, scan_pages(root, directories, config.index))
     print(json.dumps(document, ensure_ascii=False))
     return 0

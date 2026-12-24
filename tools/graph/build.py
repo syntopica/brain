@@ -23,6 +23,7 @@ from tools.index.find_data_directory import find_data_directory
 from tools.index.invalid_syntopica_config_error import InvalidSyntopicaConfigError
 from tools.index.link_targets import link_targets
 from tools.index.load_syntopica_config import load_syntopica_config
+from tools.index.missing_page_directories import missing_page_directories
 from tools.index.ordered_page_directories import ordered_page_directories
 from tools.index.read_page_text import read_page_text
 
@@ -46,17 +47,20 @@ def main(argv: list[str] | None = None) -> int:
     except (DataDirectoryNotFoundError, InvalidSyntopicaConfigError) as error:
         print(str(error), file=sys.stderr)
         return 1
+    directories = ordered_page_directories(config.pages)
+    for section in missing_page_directories(config.index.parent, directories):
+        print(f"page directory does not exist: {section}", file=sys.stderr)
     if args.json:
-        found = scan_pages(config.index.parent, ordered_page_directories(config.pages))
+        found = scan_pages(config.index.parent, directories, config.index)
         document = related_document(found, args.limit) if args.related else graph_document(found)
         print(json.dumps(document, ensure_ascii=False))
         return 0
     output = config.index.with_name("graph.html")
-    unsafe = output.is_symlink() or output == config.index
+    unsafe = output.is_symlink() or output.is_dir() or output == config.index
     if not args.no_html and (unsafe or not output.resolve().is_relative_to(root)):
         print("Graph output must be a separate file inside the data directory", file=sys.stderr)
         return 1
-    pages = scan_pages(config.index.parent, ordered_page_directories(config.pages))
+    pages = scan_pages(config.index.parent, directories, config.index)
 
     edges: list[list[str]] = []
     dangling: list[tuple[str, str]] = []

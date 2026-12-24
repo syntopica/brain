@@ -18,7 +18,12 @@ SCHEMA.md in the configured brain engine checkout.
 """
 
 
-def rendered(root: Path, directories: tuple[Path, ...], inbox: Path | None = None) -> str:
+def rendered(
+    root: Path,
+    directories: tuple[Path, ...],
+    inbox: Path | None = None,
+    index: Path | None = None,
+) -> str:
     """The whole of index.md: header, one section per folder, inbox footer.
 
     The footer appears only for an instance that configured an inbox: the
@@ -38,7 +43,7 @@ def rendered(root: Path, directories: tuple[Path, ...], inbox: Path | None = Non
         lines = []
         for name in misnamed_pages(directory):
             print(f"file name is not UTF-8, left out: {name}", file=sys.stderr)
-        for f in page_files(directory):
+        for f in page_files(directory, index):
             page = Path(os.path.relpath(f, root)).with_suffix("").as_posix()
             summary = summary_of(f)
             if summary is None:

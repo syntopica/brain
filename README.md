@@ -14,7 +14,9 @@ against.
 ## What it does
 
 - **`brain index`** rebuilds `index.md` from every page's `summary:` line, so
-  the map is derived from the pages rather than maintained beside them.
+  the map is derived from the pages rather than maintained beside them. It
+  writes nothing while a configured page directory is absent, because the map
+  would lose that directory's pages.
 - **`brain find`** answers where a question is already answered: the ranked
   pages, and on each one the heading and the line that carried the words. The
   same model-free keyword baseline `tools/eval` measures, over the configured

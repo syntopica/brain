@@ -6,6 +6,7 @@ from pathlib import Path
 
 from tools.graph.parse_frontmatter import parse_frontmatter
 from tools.index.misnamed_pages import misnamed_pages
+from tools.index.missing_page_directories import missing_page_directories
 from tools.index.page_files import page_files
 from tools.index.read_page_text import read_page_text
 from tools.index.split_frontmatter import split_frontmatter
@@ -15,7 +16,9 @@ KEBAB_CASE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 REQUIRED_FIELDS = ("title", "type", "updated")
 
 
-def page_convention_issues(root: Path, directories: tuple[Path, ...]) -> list[tuple[str, str, str]]:
+def page_convention_issues(
+    root: Path, directories: tuple[Path, ...], index: Path | None = None
+) -> list[tuple[str, str, str]]:
     """Name every page whose filename or frontmatter the schema rejects.
 
     Each issue is `(page id, fixed code, message)`: the code is what a machine
@@ -26,13 +29,18 @@ def page_convention_issues(root: Path, directories: tuple[Path, ...]) -> list[tu
     summaries were checked; a stranger reading `0 issues` read it as the whole
     schema having passed.
     """
-    issues: list[tuple[str, str, str]] = []
+    issues: list[tuple[str, str, str]] = [
+        (section, "page_directory_missing", f"missing: page directory {section} does not exist")
+        for section in missing_page_directories(root, directories)
+    ]
     for directory in directories:
+        # The id the scan uses, so both name a page of a `.` directory alike.
+        section = Path(os.path.relpath(directory, root)).as_posix()
         for name in misnamed_pages(directory):
-            page = (Path(os.path.relpath(directory, root)) / name).as_posix()
+            page = f"{section}/{name}"
             issues.append((page, "filename_not_utf8", f"filename: {page} is not UTF-8"))
-        for path in page_files(directory):
-            page = Path(os.path.relpath(path, root)).with_suffix("").as_posix()
+        for path in page_files(directory, index):
+            page = f"{section}/{path.stem}"
             if not KEBAB_CASE.match(path.stem):
                 issues.append(
                     (page, "filename_not_kebab_case", f"filename: {page} is not kebab-case")

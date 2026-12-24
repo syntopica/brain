@@ -18,7 +18,9 @@ if TYPE_CHECKING:
 PAGE_DIRS = ["projects", "business", "people", "topics", "personal"]
 
 
-def load_pages(root: Path, directories: tuple[Path, ...] | None = None) -> dict[str, "Page"]:
+def load_pages(
+    root: Path, directories: tuple[Path, ...] | None = None, index: Path | None = None
+) -> dict[str, "Page"]:
     """Read every scored page under `root`, keyed by page id.
 
     ``directories`` are resolved paths, defaulting to this wiki's established
@@ -34,7 +36,7 @@ def load_pages(root: Path, directories: tuple[Path, ...] | None = None) -> dict[
     and `tools/graph/build.py` uses, so a ground-truth entry and a graph finding
     are talking about the same thing.
 
-    `index.md` is deliberately absent, for the graph's reason one step further
+    ``index``, the generated map, is deliberately absent, for the graph's reason one step further
     on: it lists every page by construction, so a retrieval baseline that could
     return it would score a hit on every question ever asked. The reader starts
     there; the measurement is about where they go next.
@@ -50,11 +52,11 @@ def load_pages(root: Path, directories: tuple[Path, ...] | None = None) -> dict[
     """
     if directories is None:
         directories = tuple(root / name for name in PAGE_DIRS)
-    scanned = scan_pages(root, directories)
+    scanned = scan_pages(root, directories, index)
     pages: dict[str, Page] = {}
     for directory in directories:
         section = Path(os.path.relpath(directory, root)).as_posix()
-        for path in page_files(directory):
+        for path in page_files(directory, index):
             page_id = f"{section}/{path.stem}"
             text = read_page_text(path)
             if text is None or page_id not in scanned:

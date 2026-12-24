@@ -81,7 +81,7 @@ def main(argv: list[str] | None = None) -> int:
     if not queries:
         print(f"The question set {source} holds no [[query]]", file=sys.stderr)
         return 1
-    pages = load_pages(config.index.parent, ordered_page_directories(config.pages))
+    pages = load_pages(config.index.parent, ordered_page_directories(config.pages), config.index)
     totals = {"keyword": 0.0, "pagerank": 0.0}
     for query in queries:
         keyword = keyword_scores(query["question"], pages)

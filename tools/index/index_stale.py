@@ -12,5 +12,5 @@ def index_stale(config: SyntopicaConfig, directories: tuple[Path, ...]) -> bool:
     """True when the index is absent, unreadable or differs from a fresh render."""
     current = read_page_text(config.index)
     return current is None or normalized(current) != normalized(
-        rendered(config.index.parent, directories, config.inbox)
+        rendered(config.index.parent, directories, config.inbox, config.index)
     )

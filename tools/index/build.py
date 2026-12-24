@@ -12,6 +12,7 @@ from tools.index.data_directory_not_found_error import DataDirectoryNotFoundErro
 from tools.index.find_data_directory import find_data_directory
 from tools.index.invalid_syntopica_config_error import InvalidSyntopicaConfigError
 from tools.index.load_syntopica_config import load_syntopica_config
+from tools.index.missing_page_directories import missing_page_directories
 from tools.index.normalized import normalized
 from tools.index.ordered_page_directories import ordered_page_directories
 from tools.index.read_page_text import read_page_text
@@ -31,7 +32,16 @@ def main(argv: list[str] | None = None) -> int:
         print(str(error), file=sys.stderr)
         return 1
     directories = ordered_page_directories(config.pages)
-    text = rendered(config.index.parent, directories, config.inbox)
+    missing = missing_page_directories(config.index.parent, directories)
+    if missing:
+        # Rendering without them would drop their pages from the committed map.
+        names = ", ".join(missing)
+        print(f"page directory does not exist: {names}; index not written", file=sys.stderr)
+        return 1
+    if config.index.is_dir():
+        print("the configured index is a directory, not a file", file=sys.stderr)
+        return 1
+    text = rendered(config.index.parent, directories, config.inbox, config.index)
     if args.check:
         current = read_page_text(config.index)
         if current is not None and normalized(current) == normalized(text):
