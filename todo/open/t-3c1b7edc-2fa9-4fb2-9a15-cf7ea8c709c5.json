@@ -1,0 +1,20 @@
+{
+  "tadu": 2,
+  "id": "t-3c1b7edc-2fa9-4fb2-9a15-cf7ea8c709c5",
+  "title": "Ignore headings inside code blocks in brain find",
+  "state": "pending",
+  "category": "index",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:reviewer",
+  "notes": [
+    "Location: tools/find/matching_section.py:37-39. The heading pattern is tried on every body line, so a shell or Python comment in a fenced block becomes the section name.",
+    "Reproduced on 2026-12-24: a page with `## Rollback`, a fenced block that starts with `# restart the worker`, and a matching line after the block. `brain find` prints `# restart the worker` as the section, and `--json` returns the same in `heading`. Runbooks are where this happens most.",
+    "Smallest next step: skip the heading match while a fence is open. tools/index/link_targets.py already follows fences; move that rule to its own file and use it from both."
+  ],
+  "done_when": [
+    "The hit is reported under `## Rollback`, and a match inside the block still gives its own line number."
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "tadu": 2,
+  "id": "t-f420f721-f49f-48a3-9726-191c392f9790",
+  "title": "Check the rows of the question set before scoring",
+  "state": "pending",
+  "category": "index",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:reviewer",
+  "notes": [
+    "Location: tools/eval/run.py:86-108. Only an unreadable file and an empty list are handled; the rows are used as they come.",
+    "Reproduced on 2026-12-24 with a question set given in SYNTOPICA_EVAL_QUERIES. A `[[query]]` without `expected_pages` ends in a KeyError traceback, after part of the report. `expected_pages = \"notes/code\"`, a string where a list is expected, is scored letter by letter: it prints \"missed n, o, t, e, s, ...\" and lowers the mean to 0.00 with exit 0.",
+    "The second case is the worse one, because the command reports a retrieval failure that does not exist.",
+    "Smallest next step: before the loop, require `question` to be a string and `expected_pages` a list of strings, and exit 1 with the number of the row that is wrong. Add both rows to tests/test_eval_question_set.py."
+  ],
+  "done_when": [
+    "Both files exit 1 with the row number, and print no score."
+  ]
+}

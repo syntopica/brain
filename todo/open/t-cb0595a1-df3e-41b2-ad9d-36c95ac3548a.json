@@ -1,0 +1,22 @@
+{
+  "tadu": 2,
+  "id": "t-cb0595a1-df3e-41b2-ad9d-36c95ac3548a",
+  "title": "Match search terms at the start of a word in brain find",
+  "state": "pending",
+  "category": "index",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:reviewer",
+  "notes": [
+    "Location: tools/eval/keyword_scores.py:38, :48 and :50-51, and tools/find/matching_section.py:41. A term matches any substring, so a short one matches inside unrelated words: \"ai\" in email, said and contain; \"api\" in capital and rapid; \"ci\" in decision.",
+    "Reproduced on 2026-12-24 with a synthetic instance: `brain find ai` returns a page titled \"Email rules\" first and the page about AI second, because the title weight counts the \"ai\" in \"Email\". The line printed for the wrong page is any line that holds the two letters. The false matches also raise the number of pages that carry the term, which lowers its weight in the rest of the query.",
+    "The review of 2026-12-08 noted the substring match on this line; the task that came from it closed without changing it.",
+    "A match in the middle of a word is not wanted, but one at its start is: \"invoice\" must still find \"invoices\". Compounds joined by a hyphen or a dot must match at each part.",
+    "Smallest next step: count a term only where the character before it is not a letter or a digit, in one helper used by the three places, and add the \"ai\" and \"invoice\" cases to tests/test_find.py. Check recall with tools/eval before and after."
+  ],
+  "done_when": [
+    "`brain find ai` does not return a page whose only match is inside another word, and `brain find invoice` still finds \"invoices\"."
+  ]
+}

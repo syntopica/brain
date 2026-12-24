@@ -1,0 +1,21 @@
+{
+  "tadu": 2,
+  "id": "t-4e8ae588-1fcf-4ee4-b19c-e4cc1b85387f",
+  "title": "Say that brain find searched no word, instead of claiming that no page has it",
+  "state": "pending",
+  "category": "index",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:reviewer",
+  "notes": [
+    "Location: tools/eval/query_terms.py:30 and tools/find/build.py:72-75. Words of one character and stop words are dropped, and when none is left the command still prints \"No page carries the words of ...\".",
+    "Reproduced on 2026-12-24: `C++` (reduced to `c`), a one-character word in a script without spaces, and a query of stop words only. The first two are in the title and the body of a page of the synthetic instance, so the statement is false. `--json` returns an empty `hits` list, the same as a real miss.",
+    "It matters because the message is meant as an answer about the wiki, as the comment on build.py:73 says, and an agent will repeat it.",
+    "Smallest next step: when `query_terms` returns nothing, print that the query has no word to search and exit 2. Keeping one-character terms that are not ASCII letters is a second step."
+  ],
+  "done_when": [
+    "A query with no searchable word gets its own message and exit code, in text and in JSON."
+  ]
+}

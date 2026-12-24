@@ -1,0 +1,21 @@
+{
+  "tadu": 2,
+  "id": "t-f2c6b701-93ec-4ff3-84fb-70c7b15cf25b",
+  "title": "Do not select on drag or close the sidebar on pan in the graph viewer",
+  "state": "pending",
+  "category": "index",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:reviewer",
+  "notes": [
+    "Location: tools/graph/viewer.html:210-222. `mousemove` updates `drag.px` and `drag.py`, so at `mouseup` the distance to them is always about 0 and the \"less than 3 pixels\" test is always true. Then the `click` handler runs after every drag and pan.",
+    "Reproduced on 2026-12-24 with the script run against a stub canvas: dragging a node 200 pixels selects it and opens the sidebar. Panning from an empty point clears the selection and closes the sidebar the reader had open.",
+    "The touch handlers do it right: `tap` keeps the first point and is dropped after 8 pixels.",
+    "Smallest next step: keep the mousedown point apart, select or clear only in the `click` handler, and only when the pointer moved less than 3 pixels."
+  ],
+  "done_when": [
+    "A drag and a pan leave the selection as it was; a click selects a node and a click on empty space clears it."
+  ]
+}
