@@ -3,7 +3,7 @@
   "id": "t-739db172-fddf-433f-b8b2-742ba7f3aca3",
   "title": "Scan the content of every commit a push publishes, not only the files on disk",
   "state": "pending",
-  "category": "guard",
+  "category": "index",
   "type": "bug",
   "priority": "high",
   "kind": "task",
