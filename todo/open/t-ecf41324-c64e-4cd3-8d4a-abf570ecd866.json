@@ -1,0 +1,22 @@
+{
+  "tadu": 2,
+  "id": "t-ecf41324-c64e-4cd3-8d4a-abf570ecd866",
+  "title": "Say that a question of common words only has nothing to search",
+  "state": "in_progress",
+  "category": "general",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:cloud",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud"
+  ],
+  "notes": [
+    "brain find with stop words alone answers that no page carries them, which is false."
+  ],
+  "done_when": [
+    "The message says the question holds no word to search."
+  ]
+}

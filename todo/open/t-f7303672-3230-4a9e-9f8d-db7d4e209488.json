@@ -1,0 +1,22 @@
+{
+  "tadu": 2,
+  "id": "t-f7303672-3230-4a9e-9f8d-db7d4e209488",
+  "title": "Do not overwrite a page when the configured index names one",
+  "state": "in_progress",
+  "category": "index",
+  "type": "bug",
+  "priority": "high",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:cloud",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud"
+  ],
+  "notes": [
+    "With brain.index set to an existing page, brain index replaces that page with the generated map and exits 0. Reproduced on 2026-12-24."
+  ],
+  "done_when": [
+    "brain index refuses a target that opens with frontmatter, which the map never has, and leaves it untouched."
+  ]
+}

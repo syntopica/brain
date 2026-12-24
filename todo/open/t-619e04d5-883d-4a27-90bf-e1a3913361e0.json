@@ -1,0 +1,22 @@
+{
+  "tadu": 2,
+  "id": "t-619e04d5-883d-4a27-90bf-e1a3913361e0",
+  "title": "Score related pages without visiting every pair",
+  "state": "in_progress",
+  "category": "general",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:cloud",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud"
+  ],
+  "notes": [
+    "related_pairs.py scores all pairs: 0.46 s for 1,000 synthetic pages and 2.13 s for 2,000 on 2026-12-24. Only pairs that share a source or a neighbour can pass the threshold."
+  ],
+  "done_when": [
+    "The result equals the exhaustive one on random graphs and a sparse wiki of 2,000 pages takes a fraction of the time."
+  ]
+}

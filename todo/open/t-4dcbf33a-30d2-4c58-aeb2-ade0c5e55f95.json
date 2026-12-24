@@ -1,0 +1,22 @@
+{
+  "tadu": 2,
+  "id": "t-4dcbf33a-30d2-4c58-aeb2-ade0c5e55f95",
+  "title": "Read a page directory configured twice only once",
+  "state": "in_progress",
+  "category": "index",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:cloud",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud"
+  ],
+  "notes": [
+    "pages and ./pages resolve to one directory, and the index lists each of its pages twice. Reproduced on 2026-12-24."
+  ],
+  "done_when": [
+    "Each directory is read once, at its first position."
+  ]
+}

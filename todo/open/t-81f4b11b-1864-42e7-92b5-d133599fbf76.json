@@ -1,0 +1,22 @@
+{
+  "tadu": 2,
+  "id": "t-81f4b11b-1864-42e7-92b5-d133599fbf76",
+  "title": "Refuse a login inside a remote helper URL",
+  "state": "in_progress",
+  "category": "general",
+  "type": "bug",
+  "priority": "high",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:cloud",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud"
+  ],
+  "notes": [
+    "validate_syntopica_url.py reads the login from the URL Git's helper prefix hides: a remote written as hg::https://user:password@host has no user for urlsplit and is accepted. Reproduced on 2026-12-24 with a synthetic value."
+  ],
+  "done_when": [
+    "A login is refused in any remote or setting whatever stands before the scheme, and the message carries no value."
+  ]
+}
