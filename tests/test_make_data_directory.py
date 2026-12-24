@@ -1,7 +1,6 @@
 """A portable, synthetic instance that never copies private wiki data."""
 
 import json
-import os
 import re
 import subprocess
 from pathlib import Path
@@ -9,6 +8,7 @@ from pathlib import Path
 import pytest
 
 from tests.fixtures.make_data_directory import make_data_directory
+from tests.private_pattern_file import private_pattern_file
 from tests.syntopica_git import syntopica_git
 from tools.index.load_syntopica_config import load_syntopica_config
 from tools.index.syntopica_config_schema import SYNTOPICA_CONFIG_SCHEMA
@@ -52,10 +52,9 @@ def test_fixture_accepts_an_explicitly_empty_wiki(tmp_path: Path) -> None:
 
 def test_fixture_contains_no_personal_data(tmp_path: Path) -> None:
     make_data_directory(tmp_path)
-    configured = os.environ.get("SYNTOPICA_PERSONAL_DATA_PATTERNS")
-    if configured is None:
+    patterns = private_pattern_file()
+    if patterns is None:
         pytest.skip("Set SYNTOPICA_PERSONAL_DATA_PATTERNS to run the private audit scan")
-    patterns = Path(configured)
     result = subprocess.run(
         ["rg", "--hidden", "--no-ignore", "-i", "-l", "-f", str(patterns), str(tmp_path)],
         capture_output=True,

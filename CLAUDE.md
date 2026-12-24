@@ -13,12 +13,19 @@ in `schema/syntopica-config.schema.json` and in the instance's
 `syntopica.config.json`, and the code reads it at call time, never at import.
 
 The engine was split out of a private wiki, and every value now in the schema
-was once a literal in a source file. The guard is
-`tests/test_no_personal_identifier_in_engine.py`: it greps the tracked tree
-against a pattern file supplied through `SYNTOPICA_PERSONAL_DATA_PATTERNS` and
-names every file that matches. It skips silently when the variable is unset,
-which is what lets a contributor run the suite without one while a release still
-checks.
+was once a literal in a source file. Two guards hold the line:
+
+- `tests/test_no_instance_shaped_value_in_engine.py` needs no private input and
+  runs in CI. It fails on a home path, an address, a secret reference or an
+  unlisted GitHub repository in any tracked file or unpublished commit message.
+  An exemption goes in `tests/instance_shape_allowlist.toml` with its reason.
+- `tests/test_no_personal_identifier_in_engine.py` matches the same text against
+  a pattern file supplied through `SYNTOPICA_PERSONAL_DATA_PATTERNS`. It skips
+  when the variable is unset, so the pre-push hook refuses to push without it
+  unless `SYNTOPICA_GUARD_WAIVED=1` says there are no patterns to scan for.
+
+The hooks run only after `lefthook install`. An untracked `lefthook-local.yml`
+can set the variable for the pre-push commands.
 
 Two consequences worth stating, because both were learned the expensive way:
 

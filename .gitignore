@@ -10,3 +10,5 @@ coverage/
 # The instance the engine is being run against, and any local overlay of it.
 ci-instance/
 syntopica.local.json
+# Hook settings of one checkout, such as where its private pattern file is.
+lefthook-local.yml

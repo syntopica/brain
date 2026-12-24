@@ -16,10 +16,17 @@ pre-commit:
       exclude: "{docs/**,todo/**,TODO_HISTORY_INDEX.jsonl}"
       run: uv run codeality-py affected
 
+commit-msg:
+  scripts:
+    "reject-assistant-trailers.sh":
+      runner: bash
+
 pre-push:
   piped: true
   commands:
     1-secrets:
       run: gitleaks git --no-banner --redact --log-opts="HEAD --branches --not --remotes=origin"
-    2-gate:
+    2-private-patterns:
+      run: bash .lefthook/require-private-patterns.sh
+    3-gate:
       run: uv run codeality-py gate

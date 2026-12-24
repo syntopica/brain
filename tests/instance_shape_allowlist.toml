@@ -1,0 +1,39 @@
+# What tests/find_instance_shapes.py may find in the tree or in a commit message.
+# `value` is a case-insensitive glob over the text that was found. `reason` is
+# required: an exemption nobody can justify later is a hole, not a setting.
+
+[[allow]]
+value = "syntopica/*"
+reason = "The engine's own public organisation."
+
+[[allow]]
+value = "gitleaks/gitleaks"
+reason = "Upstream release the security job downloads."
+
+[[allow]]
+value = "*@example.test"
+reason = "Reserved documentation domain, used by the synthetic fixtures."
+
+[[allow]]
+value = "*@example.com"
+reason = "Reserved documentation domain."
+
+[[allow]]
+value = "*@example.org"
+reason = "Reserved documentation domain."
+
+[[allow]]
+value = "git@github.com"
+reason = "The SSH login of every GitHub remote, not a person."
+
+[[allow]]
+value = "git@ssh.github.com"
+reason = "The same login over GitHub's SSH-on-443 host."
+
+[[allow]]
+value = "*noreply@*"
+reason = "Addresses that identify a service, not a mailbox."
+
+[[allow]]
+value = "*@users.noreply.github.com"
+reason = "GitHub's public alias for an account."
