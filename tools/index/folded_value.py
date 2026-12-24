@@ -1,8 +1,6 @@
 """Read one frontmatter scalar, however Prettier decided to wrap it."""
 
-import re
-
-_BLOCK_INDICATOR = re.compile(r"[>|][+-]?")
+from tools.index.joined_scalar import joined_scalar
 
 
 def folded_value(block: str, key: str) -> str:
@@ -16,21 +14,17 @@ def folded_value(block: str, key: str) -> str:
     missing title on three pages that have one.
 
     A line indented under a key can only be that key's continuation in YAML, so
-    every indented line up to the next column-0 key belongs to the value.
-
-    A block scalar (`>`, `|`, with an optional `+` or `-`) is a header, not
-    content: its lines are the value, joined into one line like any other.
+    every indented line up to the next column-0 key belongs to the value. An
+    empty line is a fold in the value, not its end.
     """
     lines = block.split("\n")
     for index, line in enumerate(lines):
         if not line.startswith(f"{key}:"):
             continue
-        parts = [line[len(key) + 1 :].strip()]
+        parts = [line[len(key) + 1 :]]
         for following in lines[index + 1 :]:
-            if not following[:1].isspace():
+            if following and not following[0].isspace():
                 break
-            parts.append(following.strip())
-        if _BLOCK_INDICATOR.fullmatch(parts[0]):
-            parts.pop(0)
-        return " ".join(part for part in parts if part)
+            parts.append(following)
+        return joined_scalar(parts)
     return ""

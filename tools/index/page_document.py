@@ -31,7 +31,7 @@ def page_document(page_id: str, path: Path, pages: dict[str, Page]) -> dict[str,
     frontmatter: dict[str, Any] = dict(parse_frontmatter(text))
     if summary := unquoted(raw_summary(block)):
         frontmatter["summary"] = summary
-    frontmatter["sources"] = sorted(frontmatter_sources(text))
+    frontmatter["sources"] = frontmatter_sources(text)
     targets = dict.fromkeys(pages[page_id]["targets"]) if page_id in pages else {}
     return {
         "schemaVersion": SCHEMA_VERSION,

@@ -37,7 +37,7 @@ def scan_pages(root: Path, directories: tuple[Path, ...]) -> dict[str, Page]:
                 "title": fm.get("title", f.stem),
                 "type": fm.get("type", directory_type(d)),
                 "updated": fm.get("updated", ""),
-                "sources": frontmatter_sources(text),
+                "sources": set(frontmatter_sources(text)),
                 "targets": link_targets(split_frontmatter(text)[1]),
             }
     # Resolution needs every page, so it happens once the scan is complete.

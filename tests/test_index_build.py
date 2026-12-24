@@ -86,15 +86,10 @@ def test_a_block_with_no_summary_key_reads_as_empty(build) -> None:
     assert raw_summary("title: x\ntype: topic") == ""
 
 
-def test_a_blank_line_truncates_a_folded_summary(build) -> None:
-    """Today's behaviour, and a defect: YAML folds across a blank line.
-
-    The reader stops at the first line that is not indented, and an empty line
-    is not indented, so the half below it is dropped without a word. Recorded
-    rather than fixed - summaries are one line by convention, so no page hits
-    this today.
-    """
-    assert raw_summary("summary: 'first half\n\n  second half'") == "'first half"
+def test_a_blank_line_is_a_fold_inside_the_value(build) -> None:
+    assert raw_summary("summary: 'first half\n\n  second half'\ntype: x") == (
+        "'first half second half'"
+    )
 
 
 # --- summary_of: frontmatter framing and YAML quoting ----------------------

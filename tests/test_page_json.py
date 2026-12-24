@@ -125,3 +125,12 @@ def test_page_requires_json_and_id(tmp_path: Path) -> None:
     for argv in (["page", "--id", "notes/example"], ["page", "--json"]):
         with pytest.raises(SystemExit):
             brain_cli(["--data", str(data), *argv])
+
+
+def test_sources_are_printed_in_page_order(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """`[S1]` is the first entry of the page, whatever sorts before it."""
+    text = "---\ntitle: A\nsources:\n  - zeta\n  - alpha\n---\n"
+    _, document = _page(make_data_directory(tmp_path, {"notes/a.md": text}), "notes/a", capsys)
+    assert document["frontmatter"]["sources"] == ["zeta", "alpha"]
