@@ -1,0 +1,21 @@
+{
+  "tadu": 2,
+  "id": "t-ab771af1-b9a9-4c73-9ed4-454a2399b7b6",
+  "title": "Refuse or support a page directory that also holds the index",
+  "state": "pending",
+  "category": "index",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:reviewer",
+  "notes": [
+    "Location: tools/graph/scan_pages.py:27-29, tools/index/rendered.py:39 and tools/index/page_files.py:14. The configuration `\"pages\": [\"brain\"]` with `\"index\": \"brain/index.md\"` loads and passes doctor, and then no command treats index.md as the index.",
+    "Reproduced on 2026-12-24. `brain index` followed at once by `brain index --check` exits 1: \"no summary: index\" and out of date, so it can never be used as a gate. `brain lint` reports index.md as a page without frontmatter. The page `foo` has the id `./foo` in graph and page and `foo` in the index, `brain page --json --id foo` answers `invalid_page_id`, and a `[[foo]]` link works only as a bare name. `brain find` returns index.md as a hit.",
+    "A flat directory of notes is the simplest wiki there is, and neither SCHEMA.md nor README.md says it is not supported.",
+    "Smallest next step: refuse it when the configuration loads, with a message that asks for a subdirectory. Supporting it means leaving the index out of page_files and using one id form."
+  ],
+  "done_when": [
+    "That configuration either fails to load with a message that names the setting, or index, index --check, lint, graph, page and find all work on it."
+  ]
+}

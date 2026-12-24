@@ -1,0 +1,21 @@
+{
+  "tadu": 2,
+  "id": "t-01743caa-085f-4da3-9b7e-69519665d491",
+  "title": "Report a page directory that is missing or is not a directory",
+  "state": "pending",
+  "category": "index",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:reviewer",
+  "notes": [
+    "Location: tools/index/page_files.py:14-18. `glob` on a path that does not exist, or on a file, yields nothing, and no caller checks.",
+    "Reproduced on 2026-12-24 with an instance of two page directories, one of them renamed on disk but not in `brain.pages`. `brain index` exits 0 and rewrites the index without that section; after it, `brain lint` prints 0 issues and `brain index --check` exits 0. Before the rewrite, lint says only \"index is out of date; run brain index\", which is the advice that drops the section. `brain find` answers from the pages left.",
+    "`brain doctor` does report a missing directory. It passes when the configured path is a regular file, because tools/index/doctor_paths.py:14 asks `exists()`.",
+    "Smallest next step: make lint list each configured page directory that is not a directory as an issue, and make `brain index` refuse to write in that case. In doctor, use `is_dir()` for the page directories."
+  ],
+  "done_when": [
+    "With one page directory renamed, index exits 1 and leaves the file as it was, lint exits 1 and names the directory, and doctor fails when the path is a file."
+  ]
+}

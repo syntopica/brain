@@ -5,7 +5,7 @@
   "state": "pending",
   "category": "index",
   "type": "bug",
-  "priority": "high",
+  "priority": "normal",
   "created": "2026-12-24",
   "created_by": "agent:reviewer",
   "notes": [

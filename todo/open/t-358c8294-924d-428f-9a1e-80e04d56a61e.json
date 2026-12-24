@@ -1,0 +1,20 @@
+{
+  "tadu": 2,
+  "id": "t-358c8294-924d-428f-9a1e-80e04d56a61e",
+  "title": "Accept --data after the command, or say in the README that it goes first",
+  "state": "pending",
+  "category": "index",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:reviewer",
+  "notes": [
+    "Location: tools/index/brain_cli.py:30-41 and README.md:135, which says \"Every command takes `--data PATH`\" and does not say where. The parser reads it only before the command.",
+    "Reproduced on 2026-12-24. `brain lint --data PATH` exits 2 with \"lint accepts only --json\", `brain doctor --data PATH` and `brain page ... --data PATH` are refused too. `brain index --data PATH` and `brain find --data PATH` from a directory outside any instance exit 1 with \"No syntopica.config.json found walking upward\", although the path was given; from inside an instance they work, because the build script reads the option again.",
+    "Smallest next step: write `brain --data PATH <command>` in the README. Reading the option in both positions is the fuller fix."
+  ],
+  "done_when": [
+    "The README form works for the six commands, from inside and outside an instance."
+  ]
+}

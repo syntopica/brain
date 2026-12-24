@@ -1,0 +1,21 @@
+{
+  "tadu": 2,
+  "id": "t-7316edab-147f-45b4-8642-aaaa6398f5fe",
+  "title": "Load an instance whose repository config holds a home-relative path",
+  "state": "pending",
+  "category": "index",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:reviewer",
+  "notes": [
+    "Location: tools/index/run_syntopica_git.py:28. The Git environment has only PATH, GIT_CONFIG_NOSYSTEM and GIT_CONFIG_GLOBAL. Without HOME, Git cannot expand a tilde value in the repository's own config and exits with an error.",
+    "Reproduced on 2026-12-24 with a synthetic instance that works until one local setting is added. `include.path` set to a tilde path: every command exits 1 with \"Each configured repository must be a Git worktree root\". `core.hooksPath`, `core.excludesFile` or `core.attributesFile` set to a tilde path: \"Cannot inspect configured Git remotes\". Plain `git status` works in the same repository. The same settings in an engine checkout have the same effect, because each engine is inspected too.",
+    "Both messages send the reader to the wrong place: the directory is a worktree root and its remotes are fine.",
+    "Smallest next step: add HOME to that environment when the caller has it. The global file stays off through GIT_CONFIG_GLOBAL, so nothing else changes. Add a row with a local tilde `core.hooksPath` to tests/test_git_inspection_environment.py."
+  ],
+  "done_when": [
+    "An instance and an engine with a tilde path in their local config load, and the global configuration is still not read."
+  ]
+}
