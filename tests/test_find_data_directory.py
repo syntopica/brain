@@ -49,6 +49,8 @@ def test_the_walk_stops_at_the_git_root(tmp_path: Path) -> None:
 
 
 def test_failure_names_what_was_searched(tmp_path: Path) -> None:
+    # A boundary, so the walk does not reach the real parents of tmp_path.
+    (tmp_path / ".git").mkdir()
     with pytest.raises(DataDirectoryNotFoundError, match=r"syntopica\.config\.json") as error:
         find_data_directory(None, {}, tmp_path)
     assert str(tmp_path) in str(error.value)

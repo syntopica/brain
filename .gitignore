@@ -12,3 +12,9 @@ ci-instance/
 syntopica.local.json
 # Hook settings of one checkout, such as where its private pattern file is.
 lefthook-local.yml
+# Local tool state and secrets, listed here because a contributor does not
+# have the maintainer's global excludes file.
+.DS_Store
+.env*
+.codegraph/
+.serena/
