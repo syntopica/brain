@@ -5,6 +5,9 @@
 # repository root instead, and cannot be told otherwise: two tools are called
 # build.py, so tools/graph cannot join mypy_path without a module collision.
 # Hence the pair - the checked branch and the executed one, same names.
+from collections import defaultdict
+
+from tools.graph.candidate_partners import candidate_partners
 from tools.graph.page import Page
 from tools.graph.pair_score import TYPE_AFFINITY, pair_score
 
@@ -20,13 +23,16 @@ def related_pairs(
     `type` is dropped for the same reason - every pair of topic pages shares
     that, so it is not on its own a reason to link anything.
     """
+    by_source: defaultdict[str, set[str]] = defaultdict(set)
+    for page_id, page in pages.items():
+        for source in page["sources"]:
+            by_source[source].add(page_id)
     scored: list[tuple[float, str, str]] = []
-    ids = sorted(pages)
-    for index, left in enumerate(ids):
-        for right in ids[index + 1 :]:
-            if right in neighbours[left]:
+    for left, page in pages.items():
+        for right in candidate_partners(page, by_source, neighbours):
+            if right <= left:
                 continue
-            score = pair_score(pages[left], pages[right], neighbours)
+            score = pair_score(page, pages[right], neighbours)
             if score > TYPE_AFFINITY:
                 scored.append((score, left, right))
     scored.sort(key=lambda pair: (-pair[0], pair[1], pair[2]))
