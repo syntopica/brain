@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-c3c4c92f-e2ea-4ee7-97ff-8f5fc8b59cd9",
   "title": "Make the instance-data guard fail when it does not run, and add a pattern-free scan CI can always run",
-  "state": "in_progress",
+  "state": "done",
   "category": "general",
   "type": "bug",
   "priority": "high",
@@ -19,5 +19,10 @@
   ],
   "done_when": [
     "A commit adding a home path, an address or an unlisted owner/repository identity fails CI, and a push without the pattern file fails unless explicitly waived."
+  ],
+  "closed": "2026-12-24",
+  "result": "Make the instance-data guard fail when it does not run, and add a pattern-free scan CI can always run",
+  "evidence": [
+    "tests/test_no_instance_shaped_value_in_engine.py scans tree, file names, link targets and the published commit range in CI (SYNTOPICA_COMMIT_RANGE); a real push without the pattern file was refused by the pre-push hook and passes with SYNTOPICA_GUARD_WAIVED=1; codeality-py gate green"
   ]
 }

@@ -10,6 +10,7 @@ from tests.private_matches import private_matches
 from tests.private_pattern_file import private_pattern_file
 from tests.publishable_range import publishable_range
 from tests.tracked_files import tracked_files
+from tests.tracked_text import tracked_text
 from tests.unpublished_commits import unpublished_commits
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -51,11 +52,7 @@ def test_no_personal_identifier_in_engine() -> None:
     assert files, "no tracked files to scan: the guard would pass vacuously"
     assert not private_matches(patterns, "\n".join(files)), "Personal identifiers in file names"
     # The files are named and the match is not: this output is often pasted.
-    matches = [
-        name
-        for name in files
-        if private_matches(patterns, (ROOT / name).read_text(encoding="utf-8", errors="replace"))
-    ]
+    matches = [name for name in files if private_matches(patterns, tracked_text(ROOT / name))]
     assert not matches, f"Personal identifiers in {len(matches)} files:\n" + "\n".join(matches)
 
 

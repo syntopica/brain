@@ -14,6 +14,7 @@ from tests.find_instance_shapes import find_instance_shapes
 from tests.load_shape_allowlist import load_shape_allowlist
 from tests.publishable_range import publishable_range
 from tests.tracked_files import tracked_files
+from tests.tracked_text import tracked_text
 from tests.unpublished_commits import unpublished_commits
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -25,8 +26,8 @@ def test_no_tracked_file_or_name_carries_an_instance_shape() -> None:
     assert names, "no tracked files to scan: the guard would pass vacuously"
     found = [f"file name: {shape}" for shape in find_instance_shapes("\n".join(names), ALLOWED)]
     for name in names:
-        text = (ROOT / name).read_text(encoding="utf-8", errors="replace")
-        found += [f"{name}: {shape}" for shape in find_instance_shapes(text, ALLOWED)]
+        shapes = find_instance_shapes(tracked_text(ROOT / name), ALLOWED)
+        found += [f"{name}: {shape}" for shape in shapes]
     assert not found, "Instance-shaped values:\n" + "\n".join(found)
 
 
@@ -85,6 +86,14 @@ def test_each_shape_is_found(sample: str) -> None:
 )
 def test_public_text_is_not_found(sample: str) -> None:
     assert find_instance_shapes(sample, ALLOWED) == []
+
+
+def test_a_link_target_and_a_utf_16_file_are_read(tmp_path: Path) -> None:
+    home = "/Us" + "ers/someone/notes"
+    (tmp_path / "link").symlink_to(home)
+    (tmp_path / "wide.txt").write_text(home, encoding="utf-16")
+    for name in ("link", "wide.txt"):
+        assert find_instance_shapes(tracked_text(tmp_path / name), ALLOWED), name
 
 
 @pytest.mark.parametrize("entry", ['value = "x"', 'value = "x"\nreason = " "', 'reason = "why"'])
