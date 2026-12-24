@@ -1,6 +1,7 @@
 """Every wiki page as the two things retrieval scores: its text and its links."""
 
 import os
+import unicodedata
 from pathlib import Path
 from typing import TYPE_CHECKING
 
@@ -58,12 +59,16 @@ def load_pages(root: Path, directories: tuple[Path, ...] | None = None) -> dict[
             text = read_page_text(path)
             if text is None or page_id not in scanned:
                 continue
+            # Text pasted from a PDF or a file name can hold decomposed accents,
+            # which look the same and match nothing `query_terms` returns.
+            text = unicodedata.normalize("NFC", text)
             front, body = split_frontmatter(text)
             pages[page_id] = {
                 "id": page_id,
                 "path": path,
                 "text": text,
-                "title": unquoted(folded_value(front, "title")) or path.stem,
+                "title": unquoted(folded_value(front, "title"))
+                or unicodedata.normalize("NFC", path.stem),
                 "summary": unquoted(folded_value(front, "summary")),
                 "body": body,
                 "links": {t for t in scanned[page_id]["targets"] if t in scanned},
