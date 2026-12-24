@@ -32,6 +32,7 @@ known_first_party = [
   "page_text",
   "pagerank_scores",
   "query_terms",
+  "question_set_error",
   "recall_at_k",
   "stop_words",
   "tools",
