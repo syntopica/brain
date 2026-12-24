@@ -1,0 +1,20 @@
+{
+  "tadu": 2,
+  "id": "t-aac8a2b9-73cb-4768-8513-c6cdeeb79da7",
+  "title": "Read every sources entry when the key has a comment, an entry wraps or the list is not indented",
+  "state": "pending",
+  "category": "index",
+  "type": "bug",
+  "priority": "normal",
+  "created": "2026-12-24",
+  "created_by": "agent:reviewer",
+  "notes": [
+    "Location: tools/graph/frontmatter_sources.py:8 and :21-30. The key must be exactly `sources:`, and the first line that is not an indented `- item` ends the list. Nothing is reported when entries are lost.",
+    "Reproduced on 2026-12-24. (1) `sources: # provenance, append-only`, the line SCHEMA.md:41 gives as the template, returns no source at all. (2) An entry wrapped onto a continuation line keeps only its first line and drops every later entry; folded_value.py exists because a formatter wraps values this way. (3) A list whose dashes are at column 0, which is valid YAML, returns nothing. (4) A blank or comment line between entries drops the rest.",
+    "Effect: `brain page --json` answers `\"sources\": []` for a page that has them, and `brain graph --related` misses the pair. Two pages with the same two sources scored 5.0 with a bare key and were not listed with the template key.",
+    "Smallest next step: accept a trailing comment on the key, dashes at any indent, blank and comment lines, and join continuation lines; one row per form in tests/test_graph_frontmatter.py."
+  ],
+  "done_when": [
+    "The four forms return every entry, and a later key still ends the list."
+  ]
+}

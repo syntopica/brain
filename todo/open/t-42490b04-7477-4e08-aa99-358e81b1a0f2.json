@@ -1,0 +1,21 @@
+{
+  "tadu": 2,
+  "id": "t-42490b04-7477-4e08-aa99-358e81b1a0f2",
+  "title": "Keep reading links after a code fence that opens on a list item or quote line",
+  "state": "pending",
+  "category": "index",
+  "type": "bug",
+  "priority": "high",
+  "created": "2026-12-24",
+  "created_by": "agent:reviewer",
+  "notes": [
+    "Location: tools/index/link_targets.py:7 and :24-32. `_FENCE` matches a fence only at the start of a line, after spaces. A fence that opens after a list marker is not seen, so its closing line is taken as an opening one and the rest of the page counts as code.",
+    "Reproduced on 2026-12-24 with a synthetic instance. A page body of `- ```bash`, `  run`, `  ```` and then `See [[notes/absent]] and [[topics/t]].` gives `link_targets(...) == []`: `brain lint` prints 0 issues with exit 0 and `brain graph` prints 0 links, 0 dangling and 2 orphans. With the same fence at column 0, lint reports the dangling link and exits 1. An ordered item (`1. ```sh`) behaves the same.",
+    "The opposite error for a quoted fence: in `> ```` / `> [[x]]` / `> ```` the link inside the code is read and reported as dangling.",
+    "Every reader of links is affected: lint, graph, brain page, find and eval. No row of tests/test_link_targets.py opens a fence after a marker; the indented-fence row starts the fence on its own line.",
+    "Smallest next step: strip leading list and quote markers from the line before matching the opening fence, and add the three rows to tests/test_link_targets.py."
+  ],
+  "done_when": [
+    "link_targets returns the links after a fence opened on a `- `, `1. ` or `> ` line, and none from inside it."
+  ]
+}

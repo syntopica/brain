@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-beacd075-fc6a-47d2-93a0-aaca02fc95a7",
+  "title": "Leave out links quoted with two or more backticks",
+  "state": "pending",
+  "category": "index",
+  "type": "bug",
+  "priority": "low",
+  "created": "2026-12-24",
+  "created_by": "agent:reviewer",
+  "notes": [
+    "Location: tools/index/link_targets.py:8. `_CODE_SPAN` is one backtick, text, one backtick, so in a span written with two backticks it removes the two empty pairs and leaves the text between them.",
+    "Reproduced on 2026-12-24: for the body ``` ``[[x]]`` ``` link_targets returns `[\"x\"]`, and `brain lint` reports a dangling link and exits 1. A single-backtick span is left out correctly.",
+    "Smallest next step: match a run of backticks closed by a run of the same length, and add the row to tests/test_link_targets.py."
+  ],
+  "done_when": [
+    "A link inside a code span of any backtick length is not a target."
+  ]
+}
