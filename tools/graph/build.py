@@ -4,7 +4,6 @@
 import argparse
 import json
 import os
-import re
 import sys
 from pathlib import Path
 
@@ -13,17 +12,19 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from tools.graph.build_nodes import build_nodes
 from tools.graph.graph_document import graph_document
 from tools.graph.link_components import link_components
+from tools.graph.pages_by_basename import pages_by_basename
 from tools.graph.print_related import print_related
 from tools.graph.related_document import related_document
+from tools.graph.resolved_targets import resolved_targets
 from tools.graph.scan_pages import scan_pages
 from tools.graph.undirected_neighbours import undirected_neighbours
 from tools.index.data_directory_not_found_error import DataDirectoryNotFoundError
 from tools.index.find_data_directory import find_data_directory
 from tools.index.invalid_syntopica_config_error import InvalidSyntopicaConfigError
+from tools.index.link_targets import link_targets
 from tools.index.load_syntopica_config import load_syntopica_config
 from tools.index.ordered_page_directories import ordered_page_directories
-
-LINK = re.compile(r"\[\[([^\]|#]+)")
+from tools.index.read_page_text import read_page_text
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -90,11 +91,9 @@ def main(argv: list[str] | None = None) -> int:
         payload = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
         output.parent.mkdir(parents=True, exist_ok=True)
         output.write_text(template.replace("/*__DATA__*/", payload), encoding="utf-8")
-    indexed = {
-        t.strip()
-        for t in LINK.findall(config.index.read_text(encoding="utf-8"))
-        if "/" in t.strip()
-    }
+    # An index that is missing or unreadable lists nothing, and every page says so.
+    listed = link_targets(read_page_text(config.index) or "")
+    indexed = set(resolved_targets(listed, pages_by_basename(pages), config.index.parent))
     unindexed = sorted(set(pages) - indexed)
     print(
         f"pages {len(nodes)}  links {len(edges)}  orphans {len(orphans)}  "

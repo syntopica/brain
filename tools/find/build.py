@@ -41,6 +41,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--limit", type=int, default=_DEFAULT_LIMIT)
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args(argv)
+    if args.limit < 1:
+        parser.error("--limit must be a positive integer")
     try:
         root = find_data_directory(args.data, os.environ, Path.cwd())
         config = load_syntopica_config(root, os.environ)

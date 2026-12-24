@@ -5,9 +5,11 @@ import re
 from pathlib import Path
 
 from tools.graph.parse_frontmatter import parse_frontmatter
+from tools.index.page_files import page_files
+from tools.index.read_page_text import read_page_text
+from tools.index.split_frontmatter import split_frontmatter
 from tools.index.summary_of import summary_of
 
-FENCE = len("---")
 KEBAB_CASE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 REQUIRED_FIELDS = ("title", "type", "updated")
 
@@ -25,14 +27,19 @@ def page_convention_issues(root: Path, directories: tuple[Path, ...]) -> list[tu
     """
     issues: list[tuple[str, str, str]] = []
     for directory in directories:
-        for path in sorted(directory.glob("*.md")):
+        for path in page_files(directory):
             page = Path(os.path.relpath(path, root)).with_suffix("").as_posix()
             if not KEBAB_CASE.match(path.stem):
                 issues.append(
                     (page, "filename_not_kebab_case", f"filename: {page} is not kebab-case")
                 )
-            text = path.read_text(encoding="utf-8")
-            if not text.startswith("---") or text.find("\n---", FENCE) == -1:
+            text = read_page_text(path)
+            if text is None:
+                issues.append(
+                    (page, "page_unreadable", f"unreadable: {page} is not a readable UTF-8 file")
+                )
+                continue
+            if split_frontmatter(text)[1] == text:
                 issues.append(
                     (
                         page,

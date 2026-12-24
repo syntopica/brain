@@ -7,13 +7,14 @@ from tools.graph.frontmatter_sources import frontmatter_sources
 from tools.graph.page import Page
 from tools.graph.parse_frontmatter import parse_frontmatter
 from tools.index.raw_summary import raw_summary
+from tools.index.split_frontmatter import split_frontmatter
+from tools.index.unquoted import unquoted
 
 SCHEMA_VERSION = 1
 BODY_CAP = 1024 * 1024
 # Room for the frontmatter in front of a capped body, so a page at the cap is
 # read once and never whole when it is far larger.
 HEAD_ALLOWANCE = 64 * 1024
-FENCE = len("---")
 
 
 def page_document(page_id: str, path: Path, pages: dict[str, Page]) -> dict[str, Any]:
@@ -21,17 +22,14 @@ def page_document(page_id: str, path: Path, pages: dict[str, Page]) -> dict[str,
     size = path.stat().st_size
     with path.open("rb") as handle:
         head = handle.read(BODY_CAP + HEAD_ALLOWANCE)
-    text = head.decode("utf-8", errors="replace")
-    end = text.find("\n---", FENCE) if text.startswith("---") else -1
-    block = text[FENCE:end] if end != -1 else ""
-    newline = text.find("\n", end + 1 + FENCE) if end != -1 else -1
-    body = text if end == -1 else "" if newline == -1 else text[newline + 1 :]
+    text = head.decode("utf-8-sig", errors="replace")
+    block, body = split_frontmatter(text)
     encoded = body.encode("utf-8")
     truncated = size > len(head) or len(encoded) > BODY_CAP
     if len(encoded) > BODY_CAP:
         body = encoded[:BODY_CAP].decode("utf-8", errors="ignore")
     frontmatter: dict[str, Any] = dict(parse_frontmatter(text))
-    if summary := raw_summary(block).strip("'\""):
+    if summary := unquoted(raw_summary(block)):
         frontmatter["summary"] = summary
     frontmatter["sources"] = sorted(frontmatter_sources(text))
     targets = dict.fromkeys(pages[page_id]["targets"]) if page_id in pages else {}

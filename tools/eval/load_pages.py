@@ -1,17 +1,20 @@
 """Every wiki page as the two things retrieval scores: its text and its links."""
 
 import os
-import re
 from pathlib import Path
 from typing import TYPE_CHECKING
+
+from tools.graph.scan_pages import scan_pages
+from tools.index.folded_value import folded_value
+from tools.index.page_files import page_files
+from tools.index.read_page_text import read_page_text
+from tools.index.split_frontmatter import split_frontmatter
+from tools.index.unquoted import unquoted
 
 if TYPE_CHECKING:
     from tools.eval.page import Page
 
 PAGE_DIRS = ["projects", "business", "people", "topics", "personal"]
-LINK = re.compile(r"\[\[([^\]|#]+)")
-SUMMARY = re.compile(r"^summary:\s*(.+)$", re.M)
-TITLE = re.compile(r"^title:\s*(.+)$", re.M)
 
 
 def load_pages(root: Path, directories: tuple[Path, ...] | None = None) -> dict[str, "Page"]:
@@ -39,31 +42,30 @@ def load_pages(root: Path, directories: tuple[Path, ...] | None = None) -> dict[
     reader sees first under SCHEMA's query discipline - frontmatter and the
     summary paragraph before anything else - and a baseline that ignored that
     ordering would not be scoring the discipline the wiki actually states.
+
+    Links are the graph's own edges rather than a second reading of the body:
+    the two readings disagreed about bare names, so a link lint counted was
+    missing from the PageRank walk.
     """
+    if directories is None:
+        directories = tuple(root / name for name in PAGE_DIRS)
+    scanned = scan_pages(root, directories)
     pages: dict[str, Page] = {}
-    for directory in directories or tuple(root / name for name in PAGE_DIRS):
+    for directory in directories:
         section = Path(os.path.relpath(directory, root)).as_posix()
-        for path in sorted(directory.glob("*.md")):
+        for path in page_files(directory):
             page_id = f"{section}/{path.stem}"
-            text = path.read_text(encoding="utf-8")
-            end = text.find("\n---", 3)
-            front = text[3:end] if text.startswith("---") and end != -1 else ""
-            body = text[end + 4 :] if end != -1 else text
-            title = TITLE.search(front)
-            summary = SUMMARY.search(front)
+            text = read_page_text(path)
+            if text is None or page_id not in scanned:
+                continue
+            front, body = split_frontmatter(text)
             pages[page_id] = {
                 "id": page_id,
                 "path": path,
                 "text": text,
-                "title": title.group(1).strip().strip("'\"") if title else path.stem,
-                "summary": summary.group(1).strip().strip("'\"") if summary else "",
+                "title": unquoted(folded_value(front, "title")) or path.stem,
+                "summary": unquoted(folded_value(front, "summary")),
                 "body": body,
-                "links": {
-                    target.strip()
-                    for target in LINK.findall(re.sub(r"`[^`]*`", "", body))
-                    if "/" in target
-                },
+                "links": {t for t in scanned[page_id]["targets"] if t in scanned},
             }
-    for page in pages.values():
-        page["links"] = {target for target in page["links"] if target in pages}
     return pages

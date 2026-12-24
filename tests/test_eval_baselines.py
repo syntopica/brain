@@ -160,19 +160,10 @@ def test_a_page_with_no_wiki_directories_at_all_loads_nothing(load_pages, tmp_pa
     assert load_pages.load_pages(tmp_path) == {}
 
 
-def test_a_horizontal_rule_in_a_page_without_frontmatter_eats_the_head(
-    load_pages, tmp_path
-) -> None:
-    """Documents today's behaviour, which is a bug - see the pass report.
-
-    The frontmatter terminator is searched for whether or not the page opens
-    with one, so a `---` rule in a page that has no frontmatter truncates the
-    body at that rule instead of leaving it whole.
-    """
+def test_a_horizontal_rule_in_a_page_without_frontmatter_is_body(load_pages, tmp_path) -> None:
     root = _wiki(tmp_path, {"topics/a.md": "opening line\n---\nrest of the page\n"})
     body = load_pages.load_pages(root)["topics/a"]["body"]
-    assert "opening line" not in body
-    assert body == "\nrest of the page\n"
+    assert body == "opening line\n---\nrest of the page\n"
 
 
 # --- page_text ---------------------------------------------------------------
@@ -350,7 +341,7 @@ def test_the_declared_page_shape_matches_what_load_pages_builds(load_pages, tmp_
 
 
 @pytest.fixture
-def harness(tmp_path):
+def harness(tmp_path, monkeypatch):
     """`run.main` pointed at a wiki and a query set built in a tmp dir."""
     module = _load("run", EVAL_ROOT / "run.py")
 
@@ -358,7 +349,7 @@ def harness(tmp_path):
         root = make_data_directory(tmp_path, pages)
         query_file = tmp_path / "queries.toml"
         query_file.write_text(queries, encoding="utf-8")
-        module.QUERIES = query_file
+        monkeypatch.setenv("SYNTOPICA_EVAL_QUERIES", str(query_file))
         return lambda: module.main(["--data", str(root)])
 
     return build
@@ -439,11 +430,12 @@ def test_the_runner_takes_the_instance_root_every_other_command_takes(
     """
     module = _load("run", EVAL_ROOT / "run.py")
     root = make_data_directory(tmp_path, {"topics/acme.md": "---\ntitle: Acme\n---\ninvoicing"})
-    module.QUERIES = tmp_path / "queries.toml"
-    module.QUERIES.write_text(
+    query_file = tmp_path / "queries.toml"
+    query_file.write_text(
         '[[query]]\nquestion = "acme invoicing"\nexpected_pages = ["topics/acme"]\n',
         encoding="utf-8",
     )
+    monkeypatch.setenv("SYNTOPICA_EVAL_QUERIES", str(query_file))
     monkeypatch.setenv("SYNTOPICA_DATA", str(root))
     assert module.main([]) == 0
     assert "keyword: 1.00" in capsys.readouterr().out

@@ -1,8 +1,9 @@
 """Parse frontmatter: extracted from build.py."""
 
 from tools.index.folded_value import folded_value
+from tools.index.split_frontmatter import split_frontmatter
+from tools.index.unquoted import unquoted
 
-FENCE = len("---")
 FIELDS = ("title", "type", "updated")
 
 
@@ -15,15 +16,10 @@ def parse_frontmatter(text: str) -> dict[str, str]:
     mapping rather than an error - a single malformed page must not stop the
     graph being drawn.
     """
-    if not text.startswith("---"):
-        return {}
-    end = text.find("\n---", FENCE)
-    if end == -1:
-        return {}
-    block = text[3:end]
+    block, _ = split_frontmatter(text)
     fields = {}
     for field in FIELDS:
-        value = folded_value(block, field).strip().strip("'\"")
+        value = unquoted(folded_value(block, field))
         if value:
             fields[field] = value
     return fields

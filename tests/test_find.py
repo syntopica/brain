@@ -11,6 +11,8 @@ import sys
 from pathlib import Path
 from types import ModuleType
 
+import pytest
+
 from tests.fixtures.make_data_directory import make_data_directory
 from tests.tool_paths import TOOLS_ROOT
 from tools.find.matching_section import matching_section
@@ -111,3 +113,12 @@ def test_a_heading_and_a_summary_can_themselves_be_the_match() -> None:
         "summary: The collector reads the portal.",
     )
     assert matching_section(text, ["filing"]) == ("## Filing", 6, "## Filing")
+
+
+@pytest.mark.parametrize("limit", ["0", "-1"])
+def test_a_limit_below_one_is_an_error(tmp_path: Path, capsys, limit: str) -> None:
+    root = make_data_directory(tmp_path, _PAGES)
+    with pytest.raises(SystemExit) as stopped:
+        _command().main(["--data", str(root), "--limit", limit, "invoice"])
+    assert stopped.value.code == 2
+    assert "positive integer" in capsys.readouterr().err

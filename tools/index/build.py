@@ -42,7 +42,9 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     config.index.parent.mkdir(parents=True, exist_ok=True)
     config.index.write_text(text, encoding="utf-8")
-    print(f"index.md: {sum(len(list(directory.glob('*.md'))) for directory in directories)} pages")
+    # Counted in the text, so a page left out as unreadable is not claimed.
+    listed = text.count("\n- [[")
+    print(f"index.md: {listed} pages")
     return 0
 
 

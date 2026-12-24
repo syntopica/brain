@@ -4,6 +4,7 @@ import os
 import sys
 from pathlib import Path
 
+from tools.index.page_files import page_files
 from tools.index.summary_of import summary_of
 
 HEADER = """# Brain — index
@@ -25,6 +26,8 @@ def rendered(root: Path, directories: tuple[Path, ...], inbox: Path | None = Non
 
     A page whose `summary:` is missing or empty still gets a bullet, so the map
     never silently loses a page; its id is reported on stderr instead.
+    A page that cannot be read is left out, as the graph leaves it out, and is
+    reported the same way.
     """
     out = [HEADER]
     missing = []
@@ -32,9 +35,12 @@ def rendered(root: Path, directories: tuple[Path, ...], inbox: Path | None = Non
         heading = directory.name.title()
         out.append(f"## {heading}\n")
         lines = []
-        for f in sorted(directory.glob("*.md")):
+        for f in page_files(directory):
             page = Path(os.path.relpath(f, root)).with_suffix("").as_posix()
             summary = summary_of(f)
+            if summary is None:
+                print(f"unreadable, left out: {page}", file=sys.stderr)
+                continue
             if not summary:
                 missing.append(page)
                 lines.append(f"- [[{page}]]")

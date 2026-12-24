@@ -2,9 +2,9 @@
 
 import re
 
+from tools.index.split_frontmatter import split_frontmatter
+
 _HEADING = re.compile(r"^(#{1,6})\s+(.*)$")
-_FENCE = "---"
-_FENCES = 2  # a page's frontmatter opens and closes with one
 
 
 def matching_section(text: str, terms: list[str]) -> tuple[str, int, str]:
@@ -28,12 +28,12 @@ def matching_section(text: str, terms: list[str]) -> tuple[str, int, str]:
     heading = ""
     best = ("", 0, "")
     best_rank = (0, 0, 0)
-    fences = 0
-    for number, line in enumerate(text.splitlines(), start=1):
-        if line.strip() == _FENCE and fences < _FENCES:
-            fences += 1
-            continue
-        in_frontmatter = fences == 1
+    _, body = split_frontmatter(text)
+    body_starts = text[: len(text) - len(body)].count("\n") + 1
+    # Split on newlines alone: `splitlines` also breaks on form feeds and Unicode
+    # separators, which no editor counts as a line.
+    for number, line in enumerate(text.split("\n"), start=1):
+        in_frontmatter = number < body_starts
         found = _HEADING.match(line)
         if found and not in_frontmatter:
             heading = found.group(0).strip()

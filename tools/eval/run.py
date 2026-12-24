@@ -51,9 +51,7 @@ from tools.index.ordered_page_directories import ordered_page_directories
 # the refusal rows (recall@5 0.09, measured 2026-09-25). SYNTOPICA_EVAL_QUERIES
 # names the instance's own ground truth; the bundled `queries.toml` is an
 # example set.
-QUERIES = Path(
-    os.environ.get("SYNTOPICA_EVAL_QUERIES") or Path(__file__).resolve().parent / "queries.toml"
-)
+EXAMPLE_QUERIES = Path(__file__).resolve().parent / "queries.toml"
 K = 5
 
 
@@ -62,7 +60,8 @@ def main(argv: list[str] | None = None) -> int:
 
     Prints a line per question either baseline failed, then the mean per
     baseline. Returns 0 whatever the score: this reports a number, it does not
-    gate. Only a missing or invalid instance returns 1.
+    gate. Only a missing or invalid instance, or a question set that cannot be
+    read or holds no question, returns 1.
     """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", metavar="PATH")
@@ -73,8 +72,16 @@ def main(argv: list[str] | None = None) -> int:
     except (DataDirectoryNotFoundError, InvalidSyntopicaConfigError) as error:
         print(str(error), file=sys.stderr)
         return 1
+    source = Path(os.environ.get("SYNTOPICA_EVAL_QUERIES") or EXAMPLE_QUERIES)
+    try:
+        queries = tomllib.loads(source.read_text(encoding="utf-8")).get("query", [])
+    except (OSError, UnicodeDecodeError, tomllib.TOMLDecodeError) as error:
+        print(f"Cannot read the question set {source}: {error}", file=sys.stderr)
+        return 1
+    if not queries:
+        print(f"The question set {source} holds no [[query]]", file=sys.stderr)
+        return 1
     pages = load_pages(config.index.parent, ordered_page_directories(config.pages))
-    queries = tomllib.loads(QUERIES.read_text(encoding="utf-8"))["query"]
     totals = {"keyword": 0.0, "pagerank": 0.0}
     for query in queries:
         keyword = keyword_scores(query["question"], pages)

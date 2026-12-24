@@ -110,6 +110,10 @@ def test_a_hyphenated_name_survives_as_one_term(query_terms) -> None:
     assert "sample-archive" in query_terms.query_terms("where do sample-archive live")
 
 
+def test_the_punctuation_that_ends_a_word_is_not_part_of_it(query_terms) -> None:
+    assert query_terms.query_terms("the portal. a draft- or v1.2.") == ["portal", "draft", "v1.2"]
+
+
 def test_single_characters_are_not_terms(query_terms) -> None:
     assert query_terms.query_terms("a b c modelo") == ["modelo"]
 

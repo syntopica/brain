@@ -1,0 +1,36 @@
+"""The question set is read when the eval runs, and an unusable one is a message."""
+
+import sys
+from pathlib import Path
+
+import pytest
+
+from tests.fixtures.make_data_directory import make_data_directory
+from tests.tool_paths import TOOLS_ROOT
+
+
+@pytest.mark.parametrize(
+    ("queries", "message"),
+    [
+        (None, "Cannot read"),
+        ("[[query", "Cannot read"),
+        ("", "holds no"),
+        ("query = []", "holds no"),
+    ],
+)
+def test_an_unusable_question_set_is_a_message(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    queries: str | None,
+    message: str,
+) -> None:
+    monkeypatch.setattr(sys, "path", [str(TOOLS_ROOT / "eval"), *sys.path])
+    from tools.eval.run import main
+
+    query_file = tmp_path / "queries.toml"
+    if queries is not None:
+        query_file.write_text(queries, encoding="utf-8")
+    monkeypatch.setenv("SYNTOPICA_EVAL_QUERIES", str(query_file))
+    assert main(["--data", str(make_data_directory(tmp_path))]) == 1
+    assert message in capsys.readouterr().err

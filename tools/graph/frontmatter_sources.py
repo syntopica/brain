@@ -2,6 +2,9 @@
 
 import re
 
+from tools.index.split_frontmatter import split_frontmatter
+from tools.index.unquoted import unquoted
+
 ITEM = re.compile(r"^\s+-\s+(.+)$")
 
 
@@ -13,14 +16,9 @@ def frontmatter_sources(text: str) -> set[str]:
     honest answer rather than a parse error - the graph is a view, and one
     malformed page must not stop it being drawn.
     """
-    if not text.startswith("---"):
-        return set()
-    end = text.find("\n---", 3)
-    if end == -1:
-        return set()
     sources: set[str] = set()
     collecting = False
-    for line in text[3:end].splitlines():
+    for line in split_frontmatter(text)[0].splitlines():
         if line.rstrip() == "sources:":
             collecting = True
             continue
@@ -29,5 +27,5 @@ def frontmatter_sources(text: str) -> set[str]:
         item = ITEM.match(line)
         if item is None:
             break
-        sources.add(item.group(1).strip().strip("'\""))
+        sources.add(unquoted(item.group(1).strip()))
     return sources
