@@ -226,6 +226,7 @@ def test_capture_token_is_never_read_or_returned(
     [
         "https://user:synthetic-secret@example.test/repo",
         "https://synthetic-secret@example.test/repo",
+        "hg::https://user:synthetic-secret@example.test/repo",
         "https://example.test/repo?token=synthetic-secret",
         "https://example.test/repo?X-Amz-Signature=synthetic-secret",
     ],
