@@ -2,13 +2,17 @@
   "tadu": 2,
   "id": "t-06339c49-4f3f-455c-8e23-b189b6140438",
   "title": "Ignore wikilinks quoted in a code span of several backticks",
-  "state": "pending",
+  "state": "in_progress",
   "category": "general",
   "type": "bug",
   "priority": "normal",
   "kind": "task",
   "created": "2026-12-24",
   "created_by": "agent:cloud",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud"
+  ],
   "notes": [
     "link_targets.py matches one backtick on each side, so a link inside a double-backtick span is read as a real link and lint reports it as dangling."
   ],

@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-de4e69e2-6bf7-4916-a975-62c0c53b895e",
   "title": "Read every sources entry, in the order the page lists them",
-  "state": "in_progress",
+  "state": "done",
   "category": "general",
   "type": "bug",
   "priority": "high",
@@ -18,5 +18,10 @@
   ],
   "done_when": [
     "brain page prints the sources in page order, with wrapped and unindented entries read whole."
+  ],
+  "closed": "2026-12-24",
+  "result": "Read every sources entry, in the order the page lists them",
+  "evidence": [
+    "Fixed in 4a99db3: tests/test_graph_frontmatter.py and tests/test_page_json.py."
   ]
 }

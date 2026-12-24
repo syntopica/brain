@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-1a52cc85-ebf8-4785-b49d-f436ed49de34",
   "title": "Read frontmatter comments the way the SCHEMA template writes them",
-  "state": "in_progress",
+  "state": "done",
   "category": "index",
   "type": "bug",
   "priority": "high",
@@ -18,5 +18,10 @@
   ],
   "done_when": [
     "A trailing comment never reaches a value and sources are read below a commented key; a hash without a following space, as in an issue number, stays."
+  ],
+  "closed": "2026-12-24",
+  "result": "Read frontmatter comments the way the SCHEMA template writes them",
+  "evidence": [
+    "Fixed in 4a99db3: tests/test_frontmatter_comments.py, 16 cases."
   ]
 }
