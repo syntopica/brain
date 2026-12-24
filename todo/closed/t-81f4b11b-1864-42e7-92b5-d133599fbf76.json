@@ -14,7 +14,7 @@
     "agent:cloud"
   ],
   "notes": [
-    "validate_syntopica_url.py reads the login from the URL Git's helper prefix hides: a remote written as hg::https://user:password@host has no user for urlsplit and is accepted. Reproduced on 2026-12-24 with a synthetic value."
+    "validate_syntopica_url.py found no login in a remote written with a remote helper prefix, because urlsplit sees no host behind it. Reproduced on 2026-12-24 with a synthetic value."
   ],
   "done_when": [
     "A login is refused in any remote or setting whatever stands before the scheme, and the message carries no value."
