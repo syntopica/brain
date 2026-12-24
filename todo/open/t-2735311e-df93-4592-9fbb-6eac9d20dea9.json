@@ -3,7 +3,7 @@
   "id": "t-2735311e-df93-4592-9fbb-6eac9d20dea9",
   "title": "Open a repository whose own Git configuration names a home path",
   "state": "pending",
-  "category": "config",
+  "category": "general",
   "type": "bug",
   "priority": "normal",
   "kind": "task",

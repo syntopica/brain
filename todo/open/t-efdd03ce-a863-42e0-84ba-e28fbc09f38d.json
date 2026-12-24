@@ -3,7 +3,7 @@
   "id": "t-efdd03ce-a863-42e0-84ba-e28fbc09f38d",
   "title": "Refuse a configuration written for a newer schema version",
   "state": "pending",
-  "category": "config",
+  "category": "general",
   "type": "bug",
   "priority": "normal",
   "kind": "task",

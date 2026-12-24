@@ -2,13 +2,17 @@
   "tadu": 2,
   "id": "t-1a52cc85-ebf8-4785-b49d-f436ed49de34",
   "title": "Read frontmatter comments the way the SCHEMA template writes them",
-  "state": "pending",
+  "state": "in_progress",
   "category": "index",
   "type": "bug",
   "priority": "high",
   "kind": "task",
   "created": "2026-12-24",
   "created_by": "agent:cloud",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud"
+  ],
   "notes": [
     "A page copied from the template in SCHEMA.md keeps the comment in updated, puts quotes and comment in the index bullet, and loses every source because folded_value.py and frontmatter_sources.py compare whole lines. Reproduced on 2026-12-24."
   ],

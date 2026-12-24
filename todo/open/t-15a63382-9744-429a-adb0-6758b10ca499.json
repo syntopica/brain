@@ -3,7 +3,7 @@
   "id": "t-15a63382-9744-429a-adb0-6758b10ca499",
   "title": "Do not cite a comment inside a code block as the section heading in find",
   "state": "pending",
-  "category": "find",
+  "category": "general",
   "type": "bug",
   "priority": "low",
   "kind": "task",

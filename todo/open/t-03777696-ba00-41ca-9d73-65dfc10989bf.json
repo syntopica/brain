@@ -3,7 +3,7 @@
   "id": "t-03777696-ba00-41ca-9d73-65dfc10989bf",
   "title": "Label nested pages by name and stop a drag from selecting a node in the graph viewer",
   "state": "pending",
-  "category": "graph",
+  "category": "general",
   "type": "bug",
   "priority": "low",
   "kind": "task",

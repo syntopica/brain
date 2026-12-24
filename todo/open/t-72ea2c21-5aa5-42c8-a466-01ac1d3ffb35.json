@@ -3,7 +3,7 @@
   "id": "t-72ea2c21-5aa5-42c8-a466-01ac1d3ffb35",
   "title": "Print the schema version in brain find --json",
   "state": "pending",
-  "category": "find",
+  "category": "general",
   "type": "bug",
   "priority": "low",
   "kind": "task",

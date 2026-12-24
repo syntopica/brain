@@ -2,13 +2,17 @@
   "tadu": 2,
   "id": "t-de4e69e2-6bf7-4916-a975-62c0c53b895e",
   "title": "Read every sources entry, in the order the page lists them",
-  "state": "pending",
-  "category": "graph",
+  "state": "in_progress",
+  "category": "general",
   "type": "bug",
   "priority": "high",
   "kind": "task",
   "created": "2026-12-24",
   "created_by": "agent:cloud",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud"
+  ],
   "notes": [
     "frontmatter_sources.py stops at the first wrapped entry, ignores entries at column zero, and page_document.py sorts the rest, although SCHEMA.md makes claim markers positional. A list zeta, alpha is printed as alpha, zeta, so marker S1 points at the wrong source."
   ],

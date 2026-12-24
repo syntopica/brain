@@ -4,7 +4,7 @@
   "title": "Decide whether lint should reject an updated value that is not a date",
   "state": "pending",
   "category": "index",
-  "type": "question",
+  "type": "bug",
   "priority": "normal",
   "kind": "decision",
   "created": "2026-12-24",

@@ -3,7 +3,7 @@
   "id": "t-06339c49-4f3f-455c-8e23-b189b6140438",
   "title": "Ignore wikilinks quoted in a code span of several backticks",
   "state": "pending",
-  "category": "graph",
+  "category": "general",
   "type": "bug",
   "priority": "normal",
   "kind": "task",

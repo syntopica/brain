@@ -2,13 +2,17 @@
   "tadu": 2,
   "id": "t-ad0e899b-3617-4374-a75c-a9427472e8d6",
   "title": "Stop brain index from emptying the index when a page file name is not UTF-8",
-  "state": "pending",
+  "state": "in_progress",
   "category": "index",
   "type": "bug",
   "priority": "high",
   "kind": "task",
   "created": "2026-12-24",
   "created_by": "agent:cloud",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud"
+  ],
   "notes": [
     "tools/index/build.py opens the index for writing before encoding it, so one page file named with a latin-1 byte raises UnicodeEncodeError and leaves the committed index at 0 bytes. Reproduced on 2026-12-24. lint and graph can stop on the same name when they print it."
   ],

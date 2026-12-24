@@ -3,7 +3,7 @@
   "id": "t-02f1ea0c-9d2b-4bac-8f65-450fb0776c62",
   "title": "Explain a malformed question in the evaluation set instead of a traceback",
   "state": "pending",
-  "category": "eval",
+  "category": "general",
   "type": "bug",
   "priority": "low",
   "kind": "task",
