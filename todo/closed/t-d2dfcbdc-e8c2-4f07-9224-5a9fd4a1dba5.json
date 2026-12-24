@@ -1,0 +1,23 @@
+{
+  "tadu": 2,
+  "id": "t-d2dfcbdc-e8c2-4f07-9224-5a9fd4a1dba5",
+  "title": "Keep the graph viewer layout from overflowing to a blank canvas",
+  "state": "done",
+  "category": "general",
+  "type": "bug",
+  "priority": "high",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:cloud",
+  "notes": [
+    "The spring force in viewer.html grows with the square of the distance and nothing bounds a step. With 100 pages and 300 links every run of 20 reached non-finite coordinates, and in Chromium all nodes were lost within 6 seconds. Found on 2026-12-24."
+  ],
+  "done_when": [
+    "The layout stays finite on a dense wiki, tested with the viewer's own code."
+  ],
+  "closed": "2026-12-24",
+  "result": "Keep the graph viewer layout from overflowing to a blank canvas",
+  "evidence": [
+    "Fixed in 8ba4ac4: tests/test_graph_viewer_layout.py fails without the cap; 102 of 102 nodes lost before, none after, in Chromium."
+  ]
+}

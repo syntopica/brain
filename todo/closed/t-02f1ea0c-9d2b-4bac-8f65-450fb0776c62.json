@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-02f1ea0c-9d2b-4bac-8f65-450fb0776c62",
   "title": "Explain a malformed question in the evaluation set instead of a traceback",
-  "state": "in_progress",
+  "state": "done",
   "category": "general",
   "type": "bug",
   "priority": "low",
@@ -18,5 +18,10 @@
   ],
   "done_when": [
     "The run names the entry and the missing field and exits 1."
+  ],
+  "closed": "2026-12-24",
+  "result": "Explain a malformed question in the evaluation set instead of a traceback",
+  "evidence": [
+    "Fixed in 016a1db: tests/test_eval_question_set.py."
   ]
 }

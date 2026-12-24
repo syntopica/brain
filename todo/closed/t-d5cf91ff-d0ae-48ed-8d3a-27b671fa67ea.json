@@ -1,0 +1,23 @@
+{
+  "tadu": 2,
+  "id": "t-d5cf91ff-d0ae-48ed-8d3a-27b671fa67ea",
+  "title": "End quietly when the reader of a command's output leaves",
+  "state": "done",
+  "category": "general",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:cloud",
+  "notes": [
+    "brain graph piped to head prints a BrokenPipeError traceback. Reproduced on 2026-12-24."
+  ],
+  "done_when": [
+    "graph, lint and find print no traceback on a closed pipe."
+  ],
+  "closed": "2026-12-24",
+  "result": "End quietly when the reader of a command's output leaves",
+  "evidence": [
+    "Fixed in 016a1db: tests/test_closed_pipe.py, three commands."
+  ]
+}

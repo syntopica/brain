@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-03777696-ba00-41ca-9d73-65dfc10989bf",
   "title": "Label nested pages by name and stop a drag from selecting a node in the graph viewer",
-  "state": "in_progress",
+  "state": "done",
   "category": "general",
   "type": "bug",
   "priority": "low",
@@ -18,5 +18,10 @@
   ],
   "done_when": [
     "Labels show the page name and only a press without movement selects, checked in a browser."
+  ],
+  "closed": "2026-12-24",
+  "result": "Label nested pages by name and stop a drag from selecting a node in the graph viewer",
+  "evidence": [
+    "Fixed in 8ba4ac4: checked in Chromium; the label has a test."
   ]
 }
