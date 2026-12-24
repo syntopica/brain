@@ -28,7 +28,10 @@ against.
   current. Orphans are `brain graph`'s report, not a lint failure.
 - **`brain doctor`** answers whether this instance is set up: configured paths
   present, repositories where the configuration says, the API versions
-  supported, the executables and credentials the commands need. It also refuses
+  supported, the executables on `PATH`, and a capture token that is not empty.
+  It does not check that a runner is logged in or that the token is accepted:
+  ingest and its runners belong to the
+  [clips engine](https://github.com/syntopica/clips). It also refuses
   a data repository whose remote is one of the public engine repositories; that
   compares names only, so a pass does not mean the remote is private.
 - **Machine-readable output** for a dashboard or a script. Each document carries
@@ -125,9 +128,9 @@ data and engine source apart - engine checkouts go under the data directory's
 ignored `engines/`, while the manual layout below uses sibling checkouts.
 
 Without the hub, write `syntopica.config.json` by hand from
-`schema/syntopica.config.example.json`, keeping only the `brain` and
-`engines.brain` sections, and run `git init` in the data directory. `doctor`
-then names every directory and file it still expects.
+`schema/syntopica.config.example.json`, keeping only `schemaVersion`,
+`instanceId`, `brain` and `engines.brain`, and run `git init` in the data
+directory. `doctor` then names every directory and file it still expects.
 
 Every command takes `--data PATH` to select an instance explicitly. Without it,
 `SYNTOPICA_DATA` is used, and without that the commands walk upwards from the

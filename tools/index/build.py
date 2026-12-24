@@ -14,6 +14,7 @@ from tools.index.invalid_syntopica_config_error import InvalidSyntopicaConfigErr
 from tools.index.load_syntopica_config import load_syntopica_config
 from tools.index.normalized import normalized
 from tools.index.ordered_page_directories import ordered_page_directories
+from tools.index.read_page_text import read_page_text
 from tools.index.rendered import rendered
 
 
@@ -32,13 +33,10 @@ def main(argv: list[str] | None = None) -> int:
     directories = ordered_page_directories(config.pages)
     text = rendered(config.index.parent, directories, config.inbox)
     if args.check:
-        current = config.index.read_text(encoding="utf-8")
-        if normalized(current) == normalized(text):
+        current = read_page_text(config.index)
+        if current is not None and normalized(current) == normalized(text):
             return 0
-        print(
-            "index.md is out of date; run python3 tools/index/build.py --data " + str(root),
-            file=sys.stderr,
-        )
+        print("index.md is out of date; run brain index", file=sys.stderr)
         return 1
     config.index.parent.mkdir(parents=True, exist_ok=True)
     config.index.write_text(text, encoding="utf-8")

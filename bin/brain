@@ -13,4 +13,7 @@ cli = str(root / "tools/index/brain_cli.py")
 python = str(root / ".venv/bin/python")
 if os.path.exists(python):
     os.execv(python, [python, cli] + sys.argv[1:])
-os.execvp("uv", ["uv", "run", "--project", str(root), "python", cli] + sys.argv[1:])
+try:
+    os.execvp("uv", ["uv", "run", "--project", str(root), "python", cli] + sys.argv[1:])
+except OSError as error:
+    sys.exit("brain: cannot run uv ({}); install uv, then run `uv sync` in {}".format(error, root))

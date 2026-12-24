@@ -84,6 +84,43 @@ jobs:
           uv run python tools/graph/build.py --data ci-instance/data
           ./bin/brain --data ci-instance/data doctor
 
+      # What the README tells a reader to write by hand. The fixture above
+      # creates files a hand-written instance does not have, so only this step
+      # notices when doctor starts to require one.
+      - name: Run the engine over a hand-written minimal instance
+        run: |
+          mkdir -p ci-instance/minimal/pages ci-instance/minimal/sources ci-instance/minimal/ledger
+          cd ci-instance/minimal
+          git init --quiet
+          cat > syntopica.config.json <<'JSON'
+          {
+            "schemaVersion": 1,
+            "instanceId": "minimal",
+            "brain": {
+              "pages": ["pages"],
+              "sources": "sources",
+              "index": "index.md",
+              "ledger": "ledger"
+            },
+            "engines": {"brain": {"path": "../..", "apiVersion": 1}}
+          }
+          JSON
+          cat > pages/start.md <<'PAGE'
+          ---
+          title: Start
+          type: concept
+          updated: 2026-01-01
+          summary: 'The only page.'
+          ---
+
+          Nothing else yet.
+          PAGE
+          ../../bin/brain index
+          ../../bin/brain index --check
+          ../../bin/brain graph
+          ../../bin/brain lint
+          ../../bin/brain doctor
+
   security:
     name: secrets + workflow lint
     runs-on: ubuntu-latest

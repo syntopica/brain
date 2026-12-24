@@ -71,6 +71,19 @@ def test_invalid_environment_path_never_falls_through(tmp_path: Path) -> None:
         find_data_directory(None, {"SYNTOPICA_DATA": str(tmp_path / "absent")}, fallback)
 
 
+def test_an_empty_environment_variable_counts_as_unset(tmp_path: Path) -> None:
+    root = _make(tmp_path)
+    deep = root / "notes"
+    deep.mkdir()
+    assert find_data_directory(None, {"SYNTOPICA_DATA": ""}, deep) == root
+
+
+def test_an_empty_explicit_path_never_selects_the_working_directory(tmp_path: Path) -> None:
+    root = _make(tmp_path)
+    with pytest.raises(DataDirectoryNotFoundError, match="empty path"):
+        find_data_directory("", {"SYNTOPICA_DATA": str(root)}, root)
+
+
 def test_git_file_is_a_walk_boundary(tmp_path: Path) -> None:
     outer = _make(tmp_path)
     inner = outer / "worktree"

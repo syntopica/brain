@@ -257,7 +257,10 @@
       "additionalProperties": false,
       "properties": {
         "executable": {
+          "description": "A command name looked up on PATH, or a path. A leading tilde is refused because nothing expands it.",
           "type": ["string", "null"],
+          "minLength": 1,
+          "pattern": "^[^~]",
           "default": null
         }
       }
@@ -309,7 +312,8 @@
           "x-path-kind": "required",
           "type": "array",
           "items": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1
           },
           "default": []
         },

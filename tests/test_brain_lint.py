@@ -91,8 +91,40 @@ def test_lint_lists_a_shared_page_link_apart_without_failing(
     ]
 
 
-def test_a_shared_root_cannot_contain_the_instance_index(tmp_path: Path) -> None:
+@pytest.mark.parametrize(
+    ("shared", "field"),
+    [
+        (".", r"brain\.index"),
+        ("brain/captures", r"brain\.sources"),
+        ("brain/.ingest", r"brain\.ledger"),
+        ("clips", r"clips\.archive"),
+    ],
+)
+def test_a_shared_root_cannot_contain_what_only_the_instance_owns(
+    tmp_path: Path, shared: str, field: str
+) -> None:
     root = make_data_directory(tmp_path, {"notes/a.md": GOOD + "[[absent]]\n"})
-    _declare_shared(root, ".")
-    with pytest.raises(InvalidSyntopicaConfigError, match=r"brain\.shared"):
+    _declare_shared(root, shared)
+    with pytest.raises(InvalidSyntopicaConfigError, match=rf"brain\.shared contains .* {field}"):
         load_syntopica_config(root, {})
+
+
+def test_lint_reports_an_undecodable_index_as_stale(
+    tmp_path: Path, capsys: CaptureFixture[str]
+) -> None:
+    root = make_data_directory(tmp_path, {"notes/a.md": GOOD})
+    (root / "brain/index.md").write_bytes(b"\xff\xfe not UTF-8")
+    assert brain_lint(load_syntopica_config(root, {})) == 1
+    assert "index is out of date; run brain index" in capsys.readouterr().out
+
+
+def test_lint_names_the_absent_fields_and_accepts_a_wrapped_one(
+    tmp_path: Path, capsys: CaptureFixture[str]
+) -> None:
+    wrapped = GOOD.replace("summary: A page.", "summary: 'A page\n  that a formatter wrapped.'")
+    absent = GOOD.replace("title: A\n", "")
+    root = make_data_directory(tmp_path, {"notes/a.md": wrapped, "notes/b.md": absent})
+    brain_lint(load_syntopica_config(root, {}))
+    output = capsys.readouterr().out
+    assert "frontmatter: notes/b has no title\n" in output
+    assert "frontmatter: notes/a" not in output

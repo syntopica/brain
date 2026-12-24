@@ -54,4 +54,7 @@ def rendered(root: Path, directories: tuple[Path, ...], inbox: Path | None = Non
     if inbox is None:
         return body
     name = Path(os.path.relpath(inbox, root)).as_posix()
-    return body + f"---\n\n**Inbox:** `{name}/` receives captured clips; ingest them with clips.\n"
+    return (
+        body
+        + f"---\n\n**Inbox:** `{name}/` receives captured clips; the clips engine ingests them.\n"
+    )

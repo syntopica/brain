@@ -53,13 +53,13 @@ def page_convention_issues(root: Path, directories: tuple[Path, ...]) -> list[tu
             if not summary_of(path):
                 missing.append("summary")
             if missing:
-                # A folded YAML scalar reads as absent here, and that is the
-                # finding: the schema requires each of these on one line.
+                # Absent or empty. A value a formatter wrapped onto indented
+                # lines is joined by the reader, so it is not reported.
                 issues.append(
                     (
                         page,
                         "frontmatter_incomplete",
-                        f"frontmatter: {page} has no single-line {', '.join(sorted(missing))}",
+                        f"frontmatter: {page} has no {', '.join(sorted(missing))}",
                     )
                 )
     return issues

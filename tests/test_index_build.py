@@ -246,21 +246,14 @@ def test_check_accepts_an_index_prettier_has_reflowed(build, wiki) -> None:
         sys.argv = sys_argv
 
 
-def test_check_raises_when_the_index_does_not_exist(build, wiki) -> None:
-    """Today's behaviour, and a defect: a missing index.md is a traceback.
-
-    `--check` reads index.md before comparing, so on a checkout that has none
-    the gate dies with FileNotFoundError instead of the "run
-    python3 tools/index/build.py" line that is the whole point of the mode.
-    Recorded, not fixed: fixing it changes what the gate prints.
-    """
+@pytest.mark.parametrize("content", [None, b"\xff\xfe not UTF-8"])
+def test_check_reports_an_index_it_cannot_read_as_stale(build, wiki, capsys, content) -> None:
     _page(wiki, "alpha", "summary: 'first'")
-    sys_argv, sys.argv = sys.argv, ["build.py", "--check"]
-    try:
-        with pytest.raises(FileNotFoundError):
-            build.main()
-    finally:
-        sys.argv = sys_argv
+    if content is not None:
+        (wiki / "index.md").write_bytes(content)
+    assert build.main(["--check"]) == 1
+    assert "index.md is out of date; run brain index\n" in capsys.readouterr().err
+    assert (wiki / "index.md").exists() == (content is not None)
 
 
 def test_an_unknown_flag_is_rejected_without_writing(build, wiki) -> None:

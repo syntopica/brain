@@ -50,7 +50,8 @@ throws away, so write the summary on the page and let the map follow.
 
 `reviewed: true` marks a page as curated: an ingest refuses any synthesis that
 modifies it, judged on the committed page so that one change cannot delete both
-a page's protection and its content. It is opt-in - inferring the same thing
+a page's protection and its content. The clips engine enforces this, not this
+repository, which has no ingest command. It is opt-in - inferring the same thing
 from Git history fires on nearly every page and carries no information.
 
 `verification: exempt` says **nothing in this repository can check this page**,

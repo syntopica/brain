@@ -31,7 +31,7 @@ def load_syntopica_config(root: Path, environ: Mapping[str, str]) -> SyntopicaCo
         tracked = (root / "syntopica.config.json").resolve()
         local = root / "syntopica.local.json"
         document = syntopica_schema_defaults(SYNTOPICA_CONFIG_SCHEMA)
-        origins = syntopica_value_origins(document, tracked.parent)
+        origins = syntopica_value_origins(document, root)
         for path in (tracked, local):
             if path == local and not path.exists() and not path.is_symlink():
                 continue
@@ -47,10 +47,11 @@ def load_syntopica_config(root: Path, environ: Mapping[str, str]) -> SyntopicaCo
     paths = resolve_syntopica_paths(document, origins, root)
     brain_path = paths[("engines", "brain", "path")][0]
     clips_path = next(iter(paths[("engines", "clips", "path")]), None)
-    # Clips paths describe where captured clips land; without that engine they
-    # describe nothing, and requiring them made a brain-only instance a failure.
+    # Only the clips engine reads these sections; without it they describe
+    # nothing, and requiring them made a brain-only instance a failure.
     if clips_path is None:
-        paths = {field: values for field, values in paths.items() if field[0] != "clips"}
+        clips_sections = {"clips", "newsletter", "projects"}
+        paths = {field: values for field, values in paths.items() if field[0] not in clips_sections}
     path_kinds = classify_syntopica_paths(paths)
     archive = next(iter(paths.get(("clips", "archive"), ())), None)
     atrium_path = next(iter(paths[("engines", "atrium", "path")]), None)
@@ -60,7 +61,7 @@ def load_syntopica_config(root: Path, environ: Mapping[str, str]) -> SyntopicaCo
         if paths[("engines", name, "path")]
     )
     validate_syntopica_git_roots(root, archive, declared)
-    validate_shared_roots(paths[("brain", "shared")], paths[("brain", "index")][0])
+    validate_shared_roots(paths)
     capture = cast(Mapping[str, object], document["capture"])
     browser = cast(Mapping[str, object], document["browser"])
     browser_origin = (
