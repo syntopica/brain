@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-0ae4da7b-9723-4cad-8d28-834ff77fa458",
   "title": "Report an unreadable page as a lint issue instead of a traceback",
-  "state": "in_progress",
+  "state": "done",
   "category": "index",
   "type": "bug",
   "priority": "normal",
@@ -19,5 +19,10 @@
   ],
   "done_when": [
     "A Latin-1 page yields a page_unreadable issue and the other pages are still processed."
+  ],
+  "closed": "2026-12-24",
+  "result": "Report an unreadable page as a lint issue instead of a traceback",
+  "evidence": [
+    "tests/test_unreadable_page.py: a Latin-1 page yields page_unreadable while index, lint and graph process the others; a byte-order mark is dropped. ruff, mypy, codeality-py, deptry, pip-audit and the whole test suite pass on d413800"
   ]
 }
