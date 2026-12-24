@@ -20,10 +20,10 @@ def link_targets(body: str) -> list[str]:
     in between.
     """
     targets: list[str] = []
-    fence = ""
+    fence = None
     for line in body.splitlines():
-        before, fence = fence, next_fence(line, fence)
-        if before or fence:
+        fence, in_code = next_fence(line, fence)
+        if in_code:
             continue
         targets += [target.strip() for target in _LINK.findall(_CODE_SPAN.sub("", line))]
     return targets
