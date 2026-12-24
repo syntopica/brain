@@ -29,6 +29,9 @@ _CASES = {
     "marker with text does not close": ("```\n``` x\n[[notes/a]]\n```\n[[notes/b]]", ["notes/b"]),
     "indented fence": ("- item\n  ```\n  [[notes/a]]\n  ```\n  [[notes/b]]", ["notes/b"]),
     "span on one line is not a fence": ("```x```\n[[notes/a]]", ["notes/a"]),
+    "span of two backticks": ("``[[notes/a]]`` but [[notes/b]]", ["notes/b"]),
+    "span of two quoting one": ("`` a ` [[notes/a]] `` [[notes/b]]", ["notes/b"]),
+    "runs of different lengths": ("`` stray [[notes/a]] ` stray", ["notes/a"]),
     "split across lines": ("[[notes/a\nb]] and [[notes/c]]", ["notes/c"]),
 }
 

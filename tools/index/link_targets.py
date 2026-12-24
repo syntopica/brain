@@ -5,7 +5,9 @@ import re
 # A backtick fence cannot hold a backtick in its info string: "```x```" on one
 # line is a code span, not an opening that hides the rest of the page.
 _FENCE = re.compile(r"\s*(`{3,}(?=[^`]*$)|~{3,})")
-_CODE_SPAN = re.compile(r"`[^`\n]*`")
+# A span ends at a run of as many backticks as opened it, so one written with two
+# can quote a single one. A run with no partner on its line opens nothing.
+_CODE_SPAN = re.compile(r"(?<!`)(`+)(?!`).+?(?<!`)\1(?!`)")
 # The target excludes `[`, so an unclosed `[[` cannot absorb the next link, and
 # the backslash of `[[page\|alias]]`, the form a link takes inside a table.
 _LINK = re.compile(r"\[\[([^\[\]|#\\\n]+)\\?(?:[|#][^\[\]\n]*)?\]\]")
