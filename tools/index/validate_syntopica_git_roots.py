@@ -33,6 +33,12 @@ def validate_syntopica_git_roots(
     identities: set[Path] = set()
     for root in repositories:
         result = run_syntopica_git(root, ("rev-parse", "--show-toplevel", "--git-common-dir"))
+        if result.returncode == 128 and "dubious ownership" in result.stderr:
+            # safe.directory lives in the global configuration, which the
+            # inspection drops on purpose, so the owner is what has to change.
+            raise InvalidSyntopicaConfigError(
+                "A configured repository belongs to another user, so Git refuses to inspect it"
+            )
         lines = result.stdout.splitlines()
         if result.returncode or len(lines) != 2 or Path(lines[0]).resolve() != root:
             raise InvalidSyntopicaConfigError(

@@ -28,14 +28,17 @@ against.
   current. Orphans are `brain graph`'s report, not a lint failure.
 - **`brain doctor`** answers whether this instance is set up: configured paths
   present, repositories where the configuration says, the API versions
-  supported, the executables and credentials the commands need.
+  supported, the executables and credentials the commands need. It also refuses
+  a data repository whose remote is one of the public engine repositories; that
+  compares names only, so a pass does not mean the remote is private.
 - **Machine-readable output** for a dashboard or a script. Each document carries
   `"schemaVersion": 1` and exits 0 once it is printed; findings are fixed codes,
   never messages, so a reader can store them without page content.
   `brain lint --json` gives `issues` (`page`, `code`) and `indexStale`;
   `brain doctor --json` gives `checks` (`name`, `ok`, `code`), and
-  `--skip NAME` (repeatable) reports a check as passing with code `skipped`,
-  for a poller that deliberately runs without credentials;
+  `--skip NAME` (repeatable, `credentials` or `executables`) reports a check as
+  passing with code `skipped` and lists it under `skipped`, for a poller that
+  deliberately runs without credentials;
   `brain graph --json --no-html` gives nodes (`id`, `type`, `degree`), edges,
   orphans and dangling links and writes nothing; `brain graph --json --related
   --limit N` gives the top N related-but-unlinked pairs; `brain page --json --id

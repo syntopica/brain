@@ -62,6 +62,7 @@ def test_no_unpublished_commit_message_carries_an_instance_shape() -> None:
         "http://wiki.corp." + "internal/page",
         "https://github" + ".com/someone/private-notes",
         "git@github" + ".com:someone/private-notes.git",
+        "ssh://git" + "@ssh.github" + ".com:443/someone/private-notes.git",
         "Found mounting Some" + "-Lab/brain-notes today",
     ],
 )
@@ -74,6 +75,7 @@ def test_each_shape_is_found(sample: str) -> None:
     [
         "https://github.com/syntopica/clips.git",
         "git@github.com:Syntopica/Brain.git",
+        "ssh://git@ssh.github.com:443/syntopica/brain.git",
         "me@example.test",
         "123+someone@users.noreply.github.com",
         "/Users/<name>/ and /home/<name>/ and a leading `~/`",

@@ -26,8 +26,7 @@ class SyntopicaConfig:
     capture_mirror: bool
     runners: Mapping[str, str | None]
     browser: str | None
-    brain_api_version: int = 1
-    clips_api_version: int | None = None
+    api_versions: Mapping[str, int]  # One entry per declared engine.
     configured_paths: tuple[Path, ...] = ()  # Paths whose absence is a finding.
     inbox: Path | None = None
     inbox_repository_url: str | None = None

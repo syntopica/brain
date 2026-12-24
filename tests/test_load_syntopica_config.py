@@ -341,7 +341,7 @@ def test_brain_only_instance_loads_without_a_clips_engine(
     monkeypatch.chdir(tmp_path)
     config = load_syntopica_config(root, {})
     assert config.clips_path is None
-    assert config.clips_api_version is None
+    assert config.api_versions == {"brain": 1}
     assert config.brain_path == tmp_path / "engine-brain"
 
 

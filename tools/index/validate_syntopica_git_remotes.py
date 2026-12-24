@@ -6,7 +6,7 @@ from pathlib import Path
 
 from tools.index.invalid_syntopica_config_error import InvalidSyntopicaConfigError
 from tools.index.run_syntopica_git import run_syntopica_git
-from tools.index.validate_syntopica_urls import validate_syntopica_urls
+from tools.index.validate_syntopica_url import validate_syntopica_url
 
 
 def validate_syntopica_git_remotes(root: Path) -> None:
@@ -27,7 +27,7 @@ def validate_syntopica_git_remotes(root: Path) -> None:
     for entry in raw.stdout.split("\0"):
         _key, separator, value = entry.partition("\n")
         if separator:
-            validate_syntopica_urls(value)
+            validate_syntopica_url(value)
     remotes = run_syntopica_git(root, ("remote",))
     if remotes.returncode:
         raise InvalidSyntopicaConfigError("Cannot enumerate configured Git remotes")
@@ -37,4 +37,4 @@ def validate_syntopica_git_remotes(root: Path) -> None:
             if effective.returncode:
                 raise InvalidSyntopicaConfigError("Cannot resolve configured Git remote")
             for url in effective.stdout.splitlines():
-                validate_syntopica_urls(url)
+                validate_syntopica_url(url)

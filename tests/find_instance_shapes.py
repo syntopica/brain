@@ -17,7 +17,7 @@ _SHAPES = {
         r"(?<![\w.-])[\w-]+(?:\.[\w-]+)*\.(?:local|internal)\b(?!\.?\w)"
     ),
     "GitHub repository": re.compile(
-        r"github\.com[:/]([A-Za-z0-9][\w-]*/[A-Za-z0-9][\w.-]*)", re.IGNORECASE
+        r"github\.com(?::\d+(?=/))?[:/]([A-Za-z0-9][\w-]*/[A-Za-z0-9][\w.-]*)", re.IGNORECASE
     ),
     # A repository named in prose has no host. Bare `a/b` is also every page id
     # and path in the tree, so only the unmistakable form counts: an owner in

@@ -4,13 +4,19 @@ from __future__ import annotations
 
 import re
 from typing import cast
-from urllib.parse import urlsplit
 
 from tools.index.invalid_syntopica_config_error import InvalidSyntopicaConfigError
+from tools.index.validate_syntopica_url import validate_syntopica_url
 
 
 def validate_syntopica_urls(value: object) -> None:
-    """Reject URL credentials and signed queries without exposing their values."""
+    """Check every configured string, telling a URL from prose that quotes one.
+
+    A setting such as `newsletter.triageProfile` is free text: a question mark
+    after a link there is punctuation, not a signed query. Text of more than one
+    word is therefore refused only for a login inside a URL, which is a secret
+    wherever it is written.
+    """
     if isinstance(value, dict):
         for child in cast(dict[str, object], value).values():
             validate_syntopica_urls(child)
@@ -18,25 +24,7 @@ def validate_syntopica_urls(value: object) -> None:
         for child in cast(list[object], value):
             validate_syntopica_urls(child)
     elif isinstance(value, str):
-        if "://" in value:
-            try:
-                url = urlsplit(value)
-                unsafe = (
-                    url.password is not None
-                    or (
-                        url.username is not None
-                        and not (url.scheme == "ssh" and url.username == "git")
-                    )
-                    or bool(url.query)
-                    or bool(url.fragment)
-                )
-            except ValueError:
-                raise InvalidSyntopicaConfigError(
-                    "Configuration contains an invalid remote URL"
-                ) from None
-            if unsafe:
-                raise InvalidSyntopicaConfigError(
-                    "Remote URL must not contain credentials or query strings"
-                )
-        elif re.match(r"^[^/@\s]+@[^/\s:]+:", value) and not value.startswith("git@"):
-            raise InvalidSyntopicaConfigError("Remote URL must not contain authentication material")
+        if len(value.split()) == 1:
+            validate_syntopica_url(value.strip())
+        elif re.search(r"://(?!git@)[^\s/?#@]*@", value):
+            raise InvalidSyntopicaConfigError("Configuration text contains a URL with credentials")

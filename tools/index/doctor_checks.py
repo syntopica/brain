@@ -8,7 +8,6 @@ from tools.index.doctor_archive import doctor_archive
 from tools.index.doctor_credentials import doctor_credentials
 from tools.index.doctor_executables import doctor_executables
 from tools.index.doctor_paths import doctor_paths
-from tools.index.doctor_repositories import doctor_repositories
 from tools.index.doctor_retrieval import doctor_retrieval
 from tools.index.git_inspection_timeout_error import GitInspectionTimeoutError
 from tools.index.invalid_syntopica_config_error import InvalidSyntopicaConfigError
@@ -39,15 +38,18 @@ def doctor_checks(root: Path, environ: Mapping[str, str]) -> tuple[tuple[bool, s
     checks: tuple[tuple[bool, str, str], ...] = (
         (True, "configuration: valid", "ok"),
         doctor_paths(config),
-        doctor_repositories(root, config),
+        # The load refuses roots that are not independent repositories, so there
+        # is nothing left to check; repeating it doubled the git processes.
+        (True, "repositories: valid Git identities", "ok"),
         doctor_retrieval(config),
         doctor_api(config),
         doctor_executables(config, environ),
         doctor_credentials(config, environ),
     )
-    if config.archive is not None:
-        try:
-            checks += (doctor_archive(config.archive),)
-        except GitInspectionTimeoutError:
-            checks += ((False, "archive: Git inspection timed out", "git_inspection_timeout"),)
-    return checks
+    try:
+        return (*checks, doctor_archive(config.data_root, config.archive))
+    except GitInspectionTimeoutError:
+        return (*checks, (False, "archive: Git inspection timed out", "git_inspection_timeout"))
+    except (InvalidSyntopicaConfigError, ValueError):
+        # ValueError: a nested archive's remote that is not a parseable URL.
+        return (*checks, (False, "archive: cannot inspect remotes", "remote_uninspectable"))

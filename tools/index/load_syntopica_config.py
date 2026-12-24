@@ -67,12 +67,12 @@ def load_syntopica_config(root: Path, environ: Mapping[str, str]) -> SyntopicaCo
         root if "CLIPS_HEADLESS_BROWSER" in environ else origins[("browser", "executable")]
     )
     engines = cast(Mapping[str, Mapping[str, object]], document["engines"])
-    clips_engine = engines.get("clips")
     return SyntopicaConfig(
         data_root=root,
         atrium_path=atrium_path,
-        brain_api_version=cast(int, engines["brain"]["apiVersion"]),
-        clips_api_version=None if clips_engine is None else cast(int, clips_engine["apiVersion"]),
+        api_versions=MappingProxyType(
+            {name: cast(int, engine["apiVersion"]) for name, engine in engines.items()}
+        ),
         configured_paths=path_kinds["required"],
         state_paths=path_kinds["state"],
         schema_version=int(cast(int, document["schemaVersion"])),

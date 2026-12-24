@@ -16,7 +16,7 @@ from tools.index.load_syntopica_config import load_syntopica_config
 
 def test_healthy_instance(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     root = make_data_directory(tmp_path)
-    with patch("tools.index.doctor_executables.shutil.which", return_value="/synthetic/bin/tool"):
+    with patch("tools.index.doctor_executables.required_executables", return_value=()):
         assert doctor_report(root, {}) == 0
     assert len(capsys.readouterr().out.splitlines()) == 8
 
@@ -56,7 +56,7 @@ def test_capture_token_presence_only(
     tmp_path: Path, capsys: pytest.CaptureFixture[str], token: str
 ) -> None:
     root = make_data_directory(tmp_path)
-    with patch("tools.index.doctor_executables.shutil.which", return_value="/synthetic/bin/tool"):
+    with patch("tools.index.doctor_executables.required_executables", return_value=()):
         assert doctor_report(
             root, {"CAPTURE_SERVICE_ORIGIN": "https://capture.example.test", "CAPTURE_TOKEN": token}
         ) == (0 if token else 1)
@@ -136,6 +136,13 @@ def test_both_engines_sharing_data_are_rejected(
         "ssh://git@github.com/syntopica/brain.git",
         "git://github.com/syntopica/clips",
         "https://github.com/%73yntopica/clips",
+        "https://www.github.com/syntopica/brain",
+        "https://github.com./syntopica/brain.git",
+        "ssh://git@ssh.github.com:443/syntopica/brain.git",
+        "git@ssh.github.com:syntopica/brain.git",
+        "https://github.com/syntopica/atrium",
+        "https://github.com/syntopica/agents",
+        "https://github.com/syntopica/scribe",
     ],
 )
 def test_public_remote_url_forms(
@@ -166,7 +173,7 @@ def test_raw_public_url_cannot_hide_behind_rewrite(
 
 def test_brain_only_instance_is_healthy(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     root = make_data_directory(tmp_path, engines=("brain",))
-    with patch("tools.index.doctor_executables.shutil.which", return_value="/synthetic/bin/tool"):
+    with patch("tools.index.doctor_executables.required_executables", return_value=()):
         assert doctor_report(root, {}) == 0
     output = capsys.readouterr().out
     assert "PASS api: supported" in output
@@ -180,7 +187,7 @@ def test_declared_atrium_checkout_must_exist(
     (root / "syntopica.local.json").write_text(
         json.dumps({"engines": {"atrium": {"path": "../engine-atrium", "apiVersion": 1}}})
     )
-    with patch("tools.index.doctor_executables.shutil.which", return_value="/synthetic/bin/tool"):
+    with patch("tools.index.doctor_executables.required_executables", return_value=()):
         assert doctor_report(root, {}) == 1
     assert "FAIL" in capsys.readouterr().out
 

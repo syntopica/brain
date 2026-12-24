@@ -19,7 +19,7 @@ def test_missing_state_is_named_without_failing(
     (root / "syntopica.local.json").write_text(
         json.dumps({"atrium": {"path": memory_path}}), encoding="utf-8"
     )
-    with patch("tools.index.doctor_executables.shutil.which", return_value="/synthetic/bin/tool"):
+    with patch("tools.index.doctor_executables.required_executables", return_value=()):
         assert doctor_report(root, {}) == 0
     assert f"PASS paths: required paths present; state not created yet ({memory_path})" in (
         capsys.readouterr().out
@@ -37,7 +37,7 @@ def test_missing_pages_still_fail(
     )
     if missing_state:
         (root / "atrium").rmdir()
-    with patch("tools.index.doctor_executables.shutil.which", return_value="/synthetic/bin/tool"):
+    with patch("tools.index.doctor_executables.required_executables", return_value=()):
         assert doctor_report(root, {}) == 1
     output = capsys.readouterr().out
     assert "FAIL paths: 1 missing (brain/absent)" in output
@@ -53,6 +53,6 @@ def test_state_path_does_not_exempt_a_required_path_at_the_same_location(
         json.dumps({"brain": {"pages": ["shared"]}, "atrium": {"path": "shared"}}),
         encoding="utf-8",
     )
-    with patch("tools.index.doctor_executables.shutil.which", return_value="/synthetic/bin/tool"):
+    with patch("tools.index.doctor_executables.required_executables", return_value=()):
         assert doctor_report(root, {}) == 1
     assert "FAIL paths: 1 missing (shared)" in capsys.readouterr().out

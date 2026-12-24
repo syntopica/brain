@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -12,9 +13,14 @@ from tools.index.invalid_syntopica_config_error import InvalidSyntopicaConfigErr
 
 def run_syntopica_git(root: Path, arguments: tuple[str, ...]) -> subprocess.CompletedProcess[str]:
     """Inspect a selected checkout without global configuration or inherited GIT_DIR."""
+    # The caller's git, which `doctor` also reports on; the system directories
+    # only when a narrow environment names none.
+    git = shutil.which("git") or shutil.which("git", path=os.defpath)
+    if git is None:
+        raise InvalidSyntopicaConfigError("Cannot find git on PATH")
     try:
         return subprocess.run(
-            ["git", "-c", "core.fsmonitor=false", "-C", str(root), *arguments],
+            [git, "-c", "core.fsmonitor=false", "-C", str(root), *arguments],
             capture_output=True,
             text=True,
             check=False,
