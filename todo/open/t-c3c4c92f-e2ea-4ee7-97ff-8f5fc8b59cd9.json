@@ -2,13 +2,17 @@
   "tadu": 2,
   "id": "t-c3c4c92f-e2ea-4ee7-97ff-8f5fc8b59cd9",
   "title": "Make the instance-data guard fail when it does not run, and add a pattern-free scan CI can always run",
-  "state": "pending",
+  "state": "in_progress",
   "category": "general",
   "type": "bug",
   "priority": "high",
   "kind": "task",
   "created": "2026-12-08",
   "created_by": "agent:claude",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "notes": [
     "tests/test_no_personal_identifier_in_engine.py:36-38 skips when SYNTOPICA_PERSONAL_DATA_PATTERNS is unset; no CI job or hook sets it, and no release step exists, so the guard ran nowhere when the backlog notes were pushed. Design: docs/designs/2026-12-08-always-on-instance-data-guard.md.",
     "Evidence and smallest fix: docs/audits/review-2026-12-08.md, finding A2. Read-only review on 2026-12-08: nothing was run, so the first step is the test the finding names."

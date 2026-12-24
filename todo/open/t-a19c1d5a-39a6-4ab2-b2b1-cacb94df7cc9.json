@@ -2,13 +2,17 @@
   "tadu": 2,
   "id": "t-a19c1d5a-39a6-4ab2-b2b1-cacb94df7cc9",
   "title": "Escape page-derived text in graph.html so a title cannot run script",
-  "state": "pending",
+  "state": "in_progress",
   "category": "general",
   "type": "bug",
   "priority": "high",
   "kind": "task",
   "created": "2026-12-08",
   "created_by": "agent:claude",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "notes": [
     "tools/graph/build.py:90 injects json.dumps output into a script block without escaping <; tools/graph/viewer.html:268 and :271 put titles and ids into innerHTML and an inline onclick. A crafted title in a mounted shared brain runs when graph.html is opened.",
     "Evidence and smallest fix: docs/audits/review-2026-12-08.md, finding E1. Read-only review on 2026-12-08: nothing was run, so the first step is the test the finding names."
