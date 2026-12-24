@@ -48,7 +48,9 @@ against.
   orphans and dangling links and writes nothing; `brain graph --json --related
   --limit N` gives the top N related-but-unlinked pairs; `brain page --json --id
   <dir>/<page>` gives one page's frontmatter, body (capped at 1 MiB) and links,
-  and refuses any id outside the configured page directories.
+  and refuses any id outside the configured page directories;
+  `brain find --json WORDS` gives the `query` and its `hits` (`page`, `title`,
+  `heading`, `line`, `text`), which do carry page content.
 - **`tools/eval`** measures retrieval over your own wiki: a query set, keyword
   and PageRank scoring, and recall@k, so a change to the page conventions can be
   judged rather than argued about.

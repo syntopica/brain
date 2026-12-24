@@ -47,7 +47,9 @@ def _command() -> ModuleType:
 def test_find_names_the_page_and_the_line_that_carries_the_words(tmp_path: Path, capsys) -> None:
     root = make_data_directory(tmp_path, _PAGES)
     assert _command().main(["--data", str(root), "--json", "collecting", "invoice"]) == 0
-    hits = __import__("json").loads(capsys.readouterr().out)["hits"]
+    document = __import__("json").loads(capsys.readouterr().out)
+    assert document["schemaVersion"] == 1
+    hits = document["hits"]
     assert hits[0]["page"].endswith("notes/invoices.md")
     assert hits[0]["heading"] == "## Collecting"
     assert hits[0]["line"] > 0
@@ -122,3 +124,10 @@ def test_a_limit_below_one_is_an_error(tmp_path: Path, capsys, limit: str) -> No
         _command().main(["--data", str(root), "--limit", limit, "invoice"])
     assert stopped.value.code == 2
     assert "positive integer" in capsys.readouterr().err
+
+
+def test_a_comment_in_a_code_block_is_not_a_section() -> None:
+    text = "---\ntitle: ```\n---\n# Setup\n\n```bash\n# install\nrun answer\n```\n\n# Next\nbeta\n"
+    assert matching_section(text, ["answer"]) == ("# Setup", 8, "run answer")
+    assert matching_section(text, ["install"]) == ("# Setup", 7, "# install")
+    assert matching_section(text, ["beta"]) == ("# Next", 12, "beta")

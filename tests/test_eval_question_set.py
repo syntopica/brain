@@ -16,6 +16,12 @@ from tests.tool_paths import TOOLS_ROOT
         ("[[query", "Cannot read"),
         ("", "holds no"),
         ("query = []", "holds no"),
+        ("query = 1", "[[query]] tables"),
+        ("[[query]]\nexpected_pages = []", "no `question` text in [[query]] number 1"),
+        (
+            '[[query]]\nquestion = "a"\nexpected_pages = []\n[[query]]\nquestion = "b"',
+            "no `expected_pages` list of page ids in [[query]] number 2",
+        ),
     ],
 )
 def test_an_unusable_question_set_is_a_message(

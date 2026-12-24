@@ -16,6 +16,7 @@ from tools.index.data_directory_not_found_error import DataDirectoryNotFoundErro
 from tools.index.doctor_document import doctor_document
 from tools.index.doctor_report import doctor_report
 from tools.index.doctor_skip_arguments import doctor_skip_arguments
+from tools.index.exit_on_closed_pipe import exit_on_closed_pipe
 from tools.index.find_data_directory import find_data_directory
 from tools.index.invalid_syntopica_config_error import InvalidSyntopicaConfigError
 from tools.index.lint_document import lint_document
@@ -71,4 +72,5 @@ def brain_cli(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
+    exit_on_closed_pipe()
     raise SystemExit(brain_cli())

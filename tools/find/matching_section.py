@@ -2,6 +2,7 @@
 
 import re
 
+from tools.index.next_fence import next_fence
 from tools.index.split_frontmatter import split_frontmatter
 
 _HEADING = re.compile(r"^(#{1,6})\s+(.*)$")
@@ -24,8 +25,12 @@ def matching_section(text: str, terms: list[str]) -> tuple[str, int, str]:
     Frontmatter is scored too -- `summary:` is frequently the line that answers
     -- but only wins when nothing in the body matched. It is what the page says
     about itself; a section is what it says.
+
+    A line of a code block is text and never a heading: `# install` there is a
+    shell comment, and it used to be cited as the section.
     """
     heading = ""
+    fence = ""
     best = ("", 0, "")
     best_rank = (0, 0, 0)
     _, body = split_frontmatter(text)
@@ -34,7 +39,8 @@ def matching_section(text: str, terms: list[str]) -> tuple[str, int, str]:
     # separators, which no editor counts as a line.
     for number, line in enumerate(text.split("\n"), start=1):
         in_frontmatter = number < body_starts
-        found = _HEADING.match(line)
+        before, fence = fence, "" if in_frontmatter else next_fence(line, fence)
+        found = None if before or fence else _HEADING.match(line)
         if found and not in_frontmatter:
             heading = found.group(0).strip()
         folded = line.lower()

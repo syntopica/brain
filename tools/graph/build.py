@@ -19,6 +19,7 @@ from tools.graph.resolved_targets import resolved_targets
 from tools.graph.scan_pages import scan_pages
 from tools.graph.undirected_neighbours import undirected_neighbours
 from tools.index.data_directory_not_found_error import DataDirectoryNotFoundError
+from tools.index.exit_on_closed_pipe import exit_on_closed_pipe
 from tools.index.find_data_directory import find_data_directory
 from tools.index.invalid_syntopica_config_error import InvalidSyntopicaConfigError
 from tools.index.link_targets import link_targets
@@ -127,4 +128,5 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
+    exit_on_closed_pipe()
     sys.exit(main())

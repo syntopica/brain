@@ -34,10 +34,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from keyword_scores import keyword_scores
 from load_pages import load_pages
 from pagerank_scores import pagerank_scores
+from question_set_error import question_set_error
 from recall_at_k import recall_at_k
 from top_pages import top_pages
 
 from tools.index.data_directory_not_found_error import DataDirectoryNotFoundError
+from tools.index.exit_on_closed_pipe import exit_on_closed_pipe
 from tools.index.find_data_directory import find_data_directory
 from tools.index.invalid_syntopica_config_error import InvalidSyntopicaConfigError
 from tools.index.load_syntopica_config import load_syntopica_config
@@ -61,7 +63,7 @@ def main(argv: list[str] | None = None) -> int:
     Prints a line per question either baseline failed, then the mean per
     baseline. Returns 0 whatever the score: this reports a number, it does not
     gate. Only a missing or invalid instance, or a question set that cannot be
-    read or holds no question, returns 1.
+    read or holds an unusable question, returns 1.
     """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", metavar="PATH")
@@ -78,8 +80,8 @@ def main(argv: list[str] | None = None) -> int:
     except (OSError, UnicodeDecodeError, tomllib.TOMLDecodeError) as error:
         print(f"Cannot read the question set {source}: {error}", file=sys.stderr)
         return 1
-    if not queries:
-        print(f"The question set {source} holds no [[query]]", file=sys.stderr)
+    if defect := question_set_error(queries):
+        print(f"The question set {source} {defect}", file=sys.stderr)
         return 1
     pages = load_pages(config.index.parent, ordered_page_directories(config.pages), config.index)
     totals = {"keyword": 0.0, "pagerank": 0.0}
@@ -113,4 +115,5 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
+    exit_on_closed_pipe()
     raise SystemExit(main())

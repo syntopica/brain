@@ -25,12 +25,14 @@ from tools.eval.query_terms import query_terms
 from tools.eval.top_pages import top_pages
 from tools.find.matching_section import matching_section
 from tools.index.data_directory_not_found_error import DataDirectoryNotFoundError
+from tools.index.exit_on_closed_pipe import exit_on_closed_pipe
 from tools.index.find_data_directory import find_data_directory
 from tools.index.invalid_syntopica_config_error import InvalidSyntopicaConfigError
 from tools.index.load_syntopica_config import load_syntopica_config
 from tools.index.missing_page_directories import missing_page_directories
 from tools.index.ordered_page_directories import ordered_page_directories
 
+SCHEMA_VERSION = 1
 _DEFAULT_LIMIT = 5
 
 
@@ -71,7 +73,8 @@ def main(argv: list[str] | None = None) -> int:
             }
         )
     if args.json:
-        print(json.dumps({"query": question, "hits": hits}, ensure_ascii=False))
+        document = {"schemaVersion": SCHEMA_VERSION, "query": question, "hits": hits}
+        print(json.dumps(document, ensure_ascii=False))
         return 0
     if not hits:
         # Silence would read as a failure of the command. Nothing scoring above
@@ -90,4 +93,5 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
+    exit_on_closed_pipe()
     raise SystemExit(main())
