@@ -13,7 +13,7 @@ pre-commit:
       run: uv run ruff check {staged_files}
     4-affected:
       glob: "*.{py,toml,lock,cfg,ini,json,yml,yaml}"
-      exclude: "{docs/**,todo/**,TODO_HISTORY_INDEX.jsonl}"
+      exclude: "{docs/**,.tadu/**}"
       run: uv run codeality-py affected
 
 commit-msg:
