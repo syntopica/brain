@@ -19,13 +19,14 @@ def next_fence(line: str, fence: CodeFence | None) -> tuple[CodeFence | None, bo
     after a list marker costs the rest of the page, because the closing line
     then reads as an opening.
     """
-    if fence is None or fence.left_by(line):
-        found = _FENCE.match(line)
-        if found is None:
-            return None, False
-        lead, run = found.groups()
-        indent = len(lead.expandtabs(4)) if lead.strip() else 0
-        return CodeFence(run, ">" in lead, indent), True
-    marker = line.strip().lstrip("> \t") if fence.quoted else line.strip()
-    closes = marker.startswith(fence.run) and not marker.strip(fence.run[0])
-    return None if closes else fence, True
+    if fence is not None:
+        marker = fence.content(line)
+        if marker is not None:
+            closes = marker.startswith(fence.run) and not marker.strip(fence.run[0])
+            return None if closes else fence, True
+
+    found = _FENCE.match(line)
+    if found is None:
+        return None, False
+    lead, run = found.groups()
+    return CodeFence.opened(lead, run), True

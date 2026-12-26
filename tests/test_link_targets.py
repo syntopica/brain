@@ -31,6 +31,26 @@ _CASES = {
     "fence on a list marker": ("1. ```sh\n   [[notes/a]]\n   ```\n[[notes/b]]", ["notes/b"]),
     "fence on a bullet": ("- ~~~\n  [[notes/a]]\n  ~~~\n[[notes/b]]", ["notes/b"]),
     "fence in a quote": ("> ```\n> [[notes/a]]\n> ```\n[[notes/b]]", ["notes/b"]),
+    "ordered item in a quote, longer closer": (
+        "[[before]]\n> 12) ````sh\n>     ```\n>     [[hidden]]\n>     `````\n> [[after]]\n[[end]]",
+        ["before", "after", "end"],
+    ),
+    "inner quote ends before outer quote": (
+        ">> ~~~\n>> [[hidden]]\n> [[outer]]\n[[end]]",
+        ["outer", "end"],
+    ),
+    "bullet ends inside a continuing quote": (
+        "> - ```\n>   [[hidden]]\n> - [[next]]\n[[end]]",
+        ["next", "end"],
+    ),
+    "quote leaves its ordered item": (
+        "1. > ~~~\n   > [[hidden]]\n> [[outside]]",
+        ["outside"],
+    ),
+    "extra quote marker is literal code": (
+        "> ~~~~\n>> ~~~~\n> [[hidden]]\n> ~~~~\n> [[after]]",
+        ["after"],
+    ),
     "quote ends its open fence": ("> ```\n> [[notes/a]]\n\n[[notes/b]]", ["notes/b"]),
     "item ends its open fence": ("- ```\n  [[notes/a]]\n\n[[notes/b]]", ["notes/b"]),
     "quoted marker inside a fence": ("```\n> ```\n[[notes/a]]\n```\n[[notes/b]]", ["notes/b"]),
