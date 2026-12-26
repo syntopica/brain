@@ -76,3 +76,24 @@ def test_the_global_configuration_stays_unread(
         (home / name).write_text('[remote "leaked"]\n\turl = x\n', encoding="utf-8")
     monkeypatch.setenv("HOME", str(home))
     assert run_syntopica_git(data, ("remote",)).stdout == ""
+
+
+@pytest.mark.parametrize("base", ["home", "git"])
+def test_repository_include_with_spaces_resolves_from_its_base(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, base: str
+) -> None:
+    data = make_data_directory(tmp_path / "instance with spaces")
+    home = tmp_path / "fake home"
+    home.mkdir()
+    monkeypatch.setenv("HOME", str(home))
+    monkeypatch.chdir(tmp_path)
+
+    name = "included settings"
+    directory = home if base == "home" else data / ".git"
+    (directory / name).write_text("[fixture]\n\tmarker = loaded\n", encoding="utf-8")
+    syntopica_git(data, "config", "include.path", f"~/{name}" if base == "home" else name)
+
+    assert load_syntopica_config(data, {}).data_root == data
+    # Git silently skips missing includes, so loading alone cannot prove resolution.
+    result = run_syntopica_git(data, ("config", "--includes", "--get", "fixture.marker"))
+    assert result.stdout == "loaded\n"

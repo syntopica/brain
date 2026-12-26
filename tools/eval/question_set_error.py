@@ -7,11 +7,13 @@ def question_set_error(queries: object) -> str | None:
     Checked whole and up front: an entry without a field used to raise in the
     middle of the report, after the scores of the questions before it.
     """
-    if not isinstance(queries, list) or not all(isinstance(query, dict) for query in queries):
+    if not isinstance(queries, list):
         return "must list its questions as [[query]] tables"
     if not queries:
         return "holds no [[query]]"
     for number, query in enumerate(queries, start=1):
+        if not isinstance(query, dict):
+            return f"has an invalid entry: [[query]] number {number} must be a table"
         if not isinstance(query.get("question"), str) or not query["question"].strip():
             return f"has no `question` text in [[query]] number {number}"
         pages = query.get("expected_pages")

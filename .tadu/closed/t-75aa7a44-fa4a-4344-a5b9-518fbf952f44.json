@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-75aa7a44-fa4a-4344-a5b9-518fbf952f44",
   "title": "Remove YAML comments from frontmatter values, and read a block scalar past a blank line",
-  "state": "pending",
+  "state": "done",
   "category": "index",
   "type": "bug",
   "priority": "normal",
   "created": "2026-12-24",
   "created_by": "agent:reviewer",
+  "started": "2026-12-26",
+  "assignees": [
+    "agent:pxpotion"
+  ],
   "notes": [
     "Location: tools/index/folded_value.py:28-35. The text after the key is taken whole, and a blank line ends the value because `\"\"[:1].isspace()` is false.",
     "Reproduced on 2026-12-24. The SCHEMA.md:34 template line `updated: <date> # an absolute date, never \"today\"` is returned with its comment by `brain page --json`. `type: note # one of` becomes a type of its own in the graph, which removes the same-type weight and the colour. `summary: 'Quoted summary' # one line` is written to the index with its quotes and the comment. A `|` summary of two paragraphs keeps only the first.",
@@ -17,5 +21,10 @@
   ],
   "done_when": [
     "Each of the four examples reads as its YAML value, and `title: C# notes` is unchanged."
+  ],
+  "closed": "2026-12-26",
+  "result": "Remove YAML comments from frontmatter values, and read a block scalar past a blank line",
+  "evidence": [
+    "Verified with uv run pytest -q tests/test_eval_question_set.py tests/test_git_inspection_environment.py tests/test_graph_frontmatter.py tests/test_frontmatter_comments.py (65 passed), including synthetic Git include paths, wrapped sources, comment boundaries and invalid query rows. uv run codeality-py gate passed."
   ]
 }

@@ -54,3 +54,37 @@ def test_every_entry_is_read_whole(block: str) -> None:
 
 def test_a_url_fragment_is_not_a_comment() -> None:
     assert frontmatter_sources("---\nsources:\n  - https://one/#a\n---\n") == ["https://one/#a"]
+
+
+@pytest.mark.parametrize("value", ["| # note\n    one\n\n    # two", "'one\n    # two\n    three'"])
+def test_a_hash_line_inside_a_source_is_content(value: str) -> None:
+    text = f"---\nsources:\n  - {value}\n  # between entries\n  - next\n---\n"
+    expected = "one # two" if value.startswith("|") else "one # two three"
+    assert frontmatter_sources(text) == [expected, "next"]
+
+
+@pytest.mark.parametrize(
+    "block",
+    [
+        "sources: # provenance, append-only\n- 'one\n  - two' # note\n- three\n- three",
+        "sources:\n  - >-\n    one\n    - two\n  - three\n  - three",
+    ],
+)
+def test_a_dash_inside_a_wrapped_source_does_not_shift_citations(block: str) -> None:
+    text = f"---\n{block}\ncontradictions:\n- unrelated\n---\n- body\n"
+    assert frontmatter_sources(text) == ["one - two", "three", "three"]
+
+
+@pytest.mark.parametrize(
+    "block",
+    [
+        "sources: [one, two] # inline",
+        "sources: one # scalar",
+        "sources: # empty\ncontradictions:\n- unrelated",
+        "metadata:\n  sources: # nested\n  - unrelated",
+        "# sources:\n- unrelated",
+        "sources: # provenance\n-not-an-item",
+    ],
+)
+def test_only_a_top_level_sources_block_list_counts(block: str) -> None:
+    assert frontmatter_sources(f"---\n{block}\n---\nsources:\n- body\n") == []

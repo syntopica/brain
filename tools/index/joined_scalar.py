@@ -13,8 +13,20 @@ def joined_scalar(lines: list[str]) -> str:
     A block scalar (`>`, `|`, with an optional `+` or `-`) is a header, not
     content: the lines below it are the value, and a `#` in them is text.
     """
-    first, *rest = [line.strip() for line in lines]
-    first = without_comment(first)
+    remaining = iter(lines)
+    for line in remaining:
+        first = without_comment(line.strip())
+        if first:
+            break
+    else:
+        return ""
+
     if _BLOCK_INDICATOR.fullmatch(first):
-        return " ".join(part for part in rest if part)
-    return without_comment(" ".join(part for part in (first, *rest) if part))
+        content = [line for line in remaining if line.strip()]
+        if not content:
+            return ""
+        # A less-indented comment is outside the block.
+        indent = content[0][: len(content[0]) - len(content[0].lstrip())]
+        return " ".join(line.strip() for line in content if line.startswith(indent))
+    rest = [line.strip() for line in remaining if line.strip()]
+    return without_comment(" ".join([first, *rest]))

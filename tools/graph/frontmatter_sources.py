@@ -25,16 +25,21 @@ def frontmatter_sources(text: str) -> list[str]:
     """
     entries: list[list[str]] = []
     collecting = False
+    item_indent: int | None = None
     for line in split_frontmatter(text)[0].split("\n"):
         if not collecting:
             collecting = without_comment(line).rstrip() == "sources:"
             continue
-        if not without_comment(line).strip():
+        indent = len(line) - len(line.lstrip())
+        # Hash lines deeper than the item may be quoted or block content.
+        if (item_indent is None or indent <= item_indent) and not without_comment(line).strip():
             continue
         item = ITEM.fullmatch(line.rstrip())
-        if item:
+        # Only sibling dashes start entries. A deeper dash can be scalar text.
+        if item and (item_indent is None or indent == item_indent):
+            item_indent = indent
             entries.append([item.group(1) or ""])
-        elif entries and line[0].isspace():
+        elif item_indent is not None and indent > item_indent:
             entries[-1].append(line)
         else:
             break

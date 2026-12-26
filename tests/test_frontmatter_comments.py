@@ -20,6 +20,7 @@ from tools.index.without_comment import without_comment
         ("fix for #12", "fix for #12"),
         ("fix for #12 # note", "fix for #12"),
         ("C# and F# notes", "C# and F# notes"),
+        ("'a # b'# kept", "'a # b'# kept"),
         ("https://one/#a", "https://one/#a"),
         ("'never closed # text", "'never closed # text"),
         ("'closed' then text # kept", "'closed' then text # kept"),
@@ -42,3 +43,14 @@ def test_a_block_scalar_keeps_its_hashes_and_loses_its_header_note() -> None:
 def test_the_template_fields_carry_no_comment() -> None:
     text = "---\ntitle: # todo\n  A\ntype: note # one of ours\nupdated: 2026-01-01 # a date\n---\n"
     assert parse_frontmatter(text) == {"title": "A", "type": "note", "updated": "2026-01-01"}
+
+
+def test_a_comment_before_the_indented_value_is_not_part_of_it() -> None:
+    block = "summary:\n  # note\n  'one # two' # trailing"
+    assert folded_value(block, "summary") == "'one # two'"
+
+
+@pytest.mark.parametrize("indicator", ["|", ">-"])
+def test_a_block_below_its_key_keeps_hash_lines_across_blank_lines(indicator: str) -> None:
+    block = f"summary: # note\n  {indicator} # header\n    one\n\n    # two\n  # outside"
+    assert folded_value(block, "summary") == "one # two"

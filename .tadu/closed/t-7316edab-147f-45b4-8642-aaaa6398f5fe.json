@@ -2,13 +2,17 @@
   "tadu": 2,
   "id": "t-7316edab-147f-45b4-8642-aaaa6398f5fe",
   "title": "Load an instance whose repository config holds a home-relative path",
-  "state": "pending",
+  "state": "done",
   "category": "index",
   "type": "bug",
   "priority": "normal",
   "kind": "task",
   "created": "2026-12-24",
   "created_by": "agent:reviewer",
+  "started": "2026-12-26",
+  "assignees": [
+    "agent:pxpotion"
+  ],
   "notes": [
     "Location: tools/index/run_syntopica_git.py:28. The Git environment has only PATH, GIT_CONFIG_NOSYSTEM and GIT_CONFIG_GLOBAL. Without HOME, Git cannot expand a tilde value in the repository's own config and exits with an error.",
     "Reproduced on 2026-12-24 with a synthetic instance that works until one local setting is added. `include.path` set to a tilde path: every command exits 1 with \"Each configured repository must be a Git worktree root\". `core.hooksPath`, `core.excludesFile` or `core.attributesFile` set to a tilde path: \"Cannot inspect configured Git remotes\". Plain `git status` works in the same repository. The same settings in an engine checkout have the same effect, because each engine is inspected too.",
@@ -17,5 +21,10 @@
   ],
   "done_when": [
     "An instance and an engine with a tilde path in their local config load, and the global configuration is still not read."
+  ],
+  "closed": "2026-12-26",
+  "result": "Load an instance whose repository config holds a home-relative path",
+  "evidence": [
+    "Verified with uv run pytest -q tests/test_eval_question_set.py tests/test_git_inspection_environment.py tests/test_graph_frontmatter.py tests/test_frontmatter_comments.py (65 passed), including synthetic Git include paths, wrapped sources, comment boundaries and invalid query rows. uv run codeality-py gate passed."
   ]
 }

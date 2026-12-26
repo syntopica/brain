@@ -17,7 +17,7 @@ def without_comment(value: str) -> str:
     """
     if value[:1] in {"'", '"'}:
         quoted = _QUOTED.match(value)
-        if quoted and _COMMENT.fullmatch(" " + value[quoted.end() :].lstrip()):
+        if quoted and re.fullmatch(r"\s+#(?:\s.*)?", value[quoted.end() :]):
             return quoted.group()
         return value
     return _COMMENT.sub("", value, count=1).rstrip()
