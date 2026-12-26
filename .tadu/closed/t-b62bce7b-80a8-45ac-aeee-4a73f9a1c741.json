@@ -2,11 +2,14 @@
   "tadu": 2,
   "id": "t-b62bce7b-80a8-45ac-aeee-4a73f9a1c741",
   "title": "Label each graph node with its page name",
-  "state": "pending",
+  "state": "done",
   "category": "index",
   "type": "bug",
   "priority": "low",
   "kind": "task",
+  "labels": [
+    "regression-test"
+  ],
   "created": "2026-12-24",
   "created_by": "agent:reviewer",
   "notes": [
@@ -16,5 +19,10 @@
   ],
   "done_when": [
     "The label is the file name for ids of two, three and four segments."
+  ],
+  "closed": "2026-12-26",
+  "result": "Label each graph node with its page name",
+  "evidence": [
+    "tests/test_graph_viewer_layout.py passed. tools/graph/viewer.html:200 now renders the final path segment with split and pop at any depth."
   ]
 }

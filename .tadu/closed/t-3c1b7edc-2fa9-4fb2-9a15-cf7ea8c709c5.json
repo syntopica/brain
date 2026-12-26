@@ -2,11 +2,14 @@
   "tadu": 2,
   "id": "t-3c1b7edc-2fa9-4fb2-9a15-cf7ea8c709c5",
   "title": "Ignore headings inside code blocks in brain find",
-  "state": "pending",
+  "state": "done",
   "category": "index",
   "type": "bug",
   "priority": "low",
   "kind": "task",
+  "labels": [
+    "regression-test"
+  ],
   "created": "2026-12-24",
   "created_by": "agent:reviewer",
   "notes": [
@@ -16,5 +19,10 @@
   ],
   "done_when": [
     "The hit is reported under `## Rollback`, and a match inside the block still gives its own line number."
+  ],
+  "closed": "2026-12-26",
+  "result": "Ignore headings inside code blocks in brain find",
+  "evidence": [
+    "016a1db. tests/test_find.py passed. A direct matching_section check returned ## Rollback and line 4 for an answer inside a fenced shell block containing a heading-like comment."
   ]
 }

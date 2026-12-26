@@ -7,12 +7,16 @@
   "type": "bug",
   "priority": "low",
   "kind": "task",
+  "labels": [
+    "regression-test"
+  ],
   "created": "2026-12-24",
   "created_by": "agent:reviewer",
   "notes": [
     "Location: tools/index/page_files.py:14, `directory.glob(\"*.md\")`. Only the files directly in a configured directory are pages.",
     "Reproduced on 2026-12-24: with `\"pages\": [\"brain/topics\"]` and a page in `brain/topics/sub/`, index, lint, graph and find all leave the page out. Its dangling link is not reported, and lint says 0 issues for it. SCHEMA.md and README.md do not mention the limit, so a person who files a page one level down is told that all is well.",
-    "Smallest next step: one sentence in SCHEMA.md under \"The three layers\", and a lint issue for a `*.md` file below a page directory that no other configured page directory covers."
+    "Smallest next step: one sentence in SCHEMA.md under \"The three layers\", and a lint issue for a `*.md` file below a page directory that no other configured page directory covers.",
+    "2026-12-26: Referenced in this checkout: `tools/index/page_files.py`, `SCHEMA.md`, `README.md`."
   ],
   "done_when": [
     "SCHEMA.md states the rule and lint names a page it does not read."

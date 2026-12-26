@@ -2,10 +2,14 @@
   "tadu": 2,
   "id": "t-beacd075-fc6a-47d2-93a0-aaca02fc95a7",
   "title": "Leave out links quoted with two or more backticks",
-  "state": "pending",
+  "state": "done",
   "category": "index",
   "type": "bug",
   "priority": "low",
+  "kind": "task",
+  "labels": [
+    "regression-test"
+  ],
   "created": "2026-12-24",
   "created_by": "agent:reviewer",
   "notes": [
@@ -15,5 +19,10 @@
   ],
   "done_when": [
     "A link inside a code span of any backtick length is not a target."
+  ],
+  "closed": "2026-12-26",
+  "result": "Leave out links quoted with two or more backticks",
+  "evidence": [
+    "35d03d7. tests/test_link_targets.py passed. Direct checks of link_targets for runs of 1 through 32 backticks ignored the quoted link and retained the adjacent real link."
   ]
 }

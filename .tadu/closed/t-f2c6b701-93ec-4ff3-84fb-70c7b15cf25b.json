@@ -2,11 +2,14 @@
   "tadu": 2,
   "id": "t-f2c6b701-93ec-4ff3-84fb-70c7b15cf25b",
   "title": "Do not select on drag or close the sidebar on pan in the graph viewer",
-  "state": "pending",
+  "state": "done",
   "category": "index",
   "type": "bug",
   "priority": "low",
   "kind": "task",
+  "labels": [
+    "interface-check"
+  ],
   "created": "2026-12-24",
   "created_by": "agent:reviewer",
   "notes": [
@@ -17,5 +20,10 @@
   ],
   "done_when": [
     "A drag and a pan leave the selection as it was; a click selects a node and a click on empty space clears it."
+  ],
+  "closed": "2026-12-26",
+  "result": "Do not select on drag or close the sidebar on pan in the graph viewer",
+  "evidence": [
+    "8ba4ac4. Executed the handlers in tools/graph/viewer.html:217-229 under Node with simulated pointer events. Drag and pan preserved selection, pan kept the sidebar visible, a node click selected it and a background click cleared it."
   ]
 }

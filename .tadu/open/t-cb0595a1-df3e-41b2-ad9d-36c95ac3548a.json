@@ -7,6 +7,9 @@
   "type": "bug",
   "priority": "normal",
   "kind": "task",
+  "labels": [
+    "regression-test"
+  ],
   "created": "2026-12-24",
   "created_by": "agent:reviewer",
   "notes": [
@@ -14,7 +17,8 @@
     "Reproduced on 2026-12-24 with a synthetic instance: `brain find ai` returns a page titled \"Email rules\" first and the page about AI second, because the title weight counts the \"ai\" in \"Email\". The line printed for the wrong page is any line that holds the two letters. The false matches also raise the number of pages that carry the term, which lowers its weight in the rest of the query.",
     "The review of 2026-12-08 noted the substring match on this line; the task that came from it closed without changing it.",
     "A match in the middle of a word is not wanted, but one at its start is: \"invoice\" must still find \"invoices\". Compounds joined by a hyphen or a dot must match at each part.",
-    "Smallest next step: count a term only where the character before it is not a letter or a digit, in one helper used by the three places, and add the \"ai\" and \"invoice\" cases to tests/test_find.py. Check recall with tools/eval before and after."
+    "Smallest next step: count a term only where the character before it is not a letter or a digit, in one helper used by the three places, and add the \"ai\" and \"invoice\" cases to tests/test_find.py. Check recall with tools/eval before and after.",
+    "2026-12-26: Referenced in this checkout: `tools/eval/keyword_scores.py`, `tools/find/matching_section.py`, `tests/test_find.py`."
   ],
   "done_when": [
     "`brain find ai` does not return a page whose only match is inside another word, and `brain find invoice` still finds \"invoices\"."

@@ -7,10 +7,14 @@
   "type": "bug",
   "priority": "normal",
   "kind": "decision",
+  "labels": [
+    "decision-record"
+  ],
   "created": "2026-12-24",
   "created_by": "agent:cloud",
   "notes": [
-    "SCHEMA.md asks for YYYY-MM-DD and never the word today; lint checks only that the field is present. Enforcing it would make existing instances fail lint, so the cloud worker left it to the owner on 2026-12-24. Recommendation: enforce it, after one release that lists the pages without failing."
+    "SCHEMA.md asks for YYYY-MM-DD and never the word today; lint checks only that the field is present. Enforcing it would make existing instances fail lint, so the cloud worker left it to the owner on 2026-12-24. Recommendation: enforce it, after one release that lists the pages without failing.",
+    "2026-12-26: Referenced in this checkout: `SCHEMA.md`."
   ],
   "done_when": [
     "The owner has chosen and the choice is recorded here."

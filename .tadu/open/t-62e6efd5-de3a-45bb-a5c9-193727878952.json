@@ -7,11 +7,15 @@
   "type": "bug",
   "priority": "low",
   "kind": "decision",
+  "labels": [
+    "decision-record"
+  ],
   "created": "2026-12-08",
   "created_by": "agent:claude",
   "notes": [
     "ordered_page_directories.py:8 and tools/graph/directory_type.py:3-8 name five sections; SCHEMA.md:19-20 says nothing in the engine assumes a name. scan_pages.py:27 also passes a relative path where directory_type expects a name.",
-    "Evidence and smallest fix: docs/audits/review-2026-12-08.md, finding D3. Read-only review on 2026-12-08: nothing was run, so the first step is the test the finding names."
+    "Evidence and smallest fix: docs/audits/review-2026-12-08.md, finding D3. Read-only review on 2026-12-08: nothing was run, so the first step is the test the finding names.",
+    "2026-12-26: Referenced in this checkout: `tools/index/ordered_page_directories.py`, `tools/graph/directory_type.py`, `SCHEMA.md`."
   ],
   "done_when": [
     "The literals are gone or declared in the schema, or SCHEMA.md states the ordering preference."

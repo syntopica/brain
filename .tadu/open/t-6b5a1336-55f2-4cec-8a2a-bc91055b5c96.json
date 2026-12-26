@@ -7,13 +7,17 @@
   "type": "bug",
   "priority": "low",
   "kind": "decision",
+  "labels": [
+    "decision-record"
+  ],
   "created": "2026-12-08",
   "created_by": "agent:claude",
   "started": "2026-12-24",
   "notes": [
     "refs/backup/pre-author-rewrite and refs/backup/pre-session-trailer-rewrite keep the unrewritten history reachable locally; no remote holds them. .gitignore lacks .DS_Store, .env*, .codegraph/ and .serena/, which are ignored only through a home-directory excludes file.",
     "Evidence and smallest fix: docs/audits/review-2026-12-08.md, finding A4 and A5. Read-only review on 2026-12-08: nothing was run, so the first step is the test the finding names.",
-    "2026-12-24: the .gitignore half is done in 8abd98c; git check-ignore attributes the four names to the repository file. The checkout worked in holds neither audited ref but one other, refs/backup/pre-rewrite-2026-11-23 (1de2ea8). Its 25 commits outside main are all old ids in docs/history-rewrite-2026-11-23.tsv, and each has a commit with the same subject on main, so it looks safe to delete. It was left alone because no instruction names it, and the audited refs may exist in another checkout. Smallest action: the owner says yes, then run git update-ref -d on each ref in every checkout."
+    "2026-12-24: the .gitignore half is done in 8abd98c; git check-ignore attributes the four names to the repository file. The checkout worked in holds neither audited ref but one other, refs/backup/pre-rewrite-2026-11-23 (1de2ea8). Its 25 commits outside main are all old ids in docs/history-rewrite-2026-11-23.tsv, and each has a commit with the same subject on main, so it looks safe to delete. It was left alone because no instruction names it, and the audited refs may exist in another checkout. Smallest action: the owner says yes, then run git update-ref -d on each ref in every checkout.",
+    "2026-12-26: Referenced changes present in local history: `8abd98c`. Referenced in this checkout: `docs/audits/review-2026-12-08.md`."
   ],
   "done_when": [
     "git for-each-ref refs/backup is empty and git check-ignore -v attributes the four names to the repository .gitignore."

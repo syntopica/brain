@@ -7,13 +7,17 @@
   "type": "bug",
   "priority": "low",
   "kind": "task",
+  "labels": [
+    "regression-test"
+  ],
   "created": "2026-12-24",
   "created_by": "agent:reviewer",
   "notes": [
     "Location: tools/index/validate_syntopica_git_remotes.py:30 and :40, through tools/index/validate_syntopica_url.py:18-20 and :32. Any user name but `git` is refused, in the ssh:// form and in the short form.",
     "Reproduced on 2026-12-24: a data repository with the remote `alice@server:wiki.git`, usual for a self-hosted repository, makes index, lint, graph, find and page exit 1 with \"Remote URL must not contain authentication material\". An SSH login name is not a secret, and the user cannot change it. A user name in an https URL can be a token, so that refusal is right.",
     "For settings the refusal is wanted: tests/test_configured_prose.py holds the short form with another login as a value that must be refused. No test covers the case of a Git remote, which shares the function.",
-    "Smallest next step: decide whether the rule for settings applies to remotes. If it does not, accept an SSH user name without a password in the remote check only and add both rows; if it does, name the remote rule in the README and in the message."
+    "Smallest next step: decide whether the rule for settings applies to remotes. If it does not, accept an SSH user name without a password in the remote check only and add both rows; if it does, name the remote rule in the README and in the message.",
+    "2026-12-26: Referenced in this checkout: `tools/index/validate_syntopica_git_remotes.py`, `tools/index/validate_syntopica_url.py`, `tests/test_configured_prose.py`."
   ],
   "done_when": [
     "A data repository whose remote has another SSH login name loads, and the same value in a setting is still refused."

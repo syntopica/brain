@@ -7,12 +7,16 @@
   "type": "bug",
   "priority": "low",
   "kind": "task",
+  "labels": [
+    "regression-test"
+  ],
   "created": "2026-12-24",
   "created_by": "agent:reviewer",
   "notes": [
     "Location: tools/index/validate_syntopica_git_roots.py:43. `Path(lines[0]).resolve() != root` compares text. Git prints the spelling on disk, and resolve() keeps the spelling it was given.",
     "Reproduced on 2026-12-24 on a case-insensitive volume, the macOS default: `brain --data <root in another letter case> lint` and the same value in SYNTOPICA_DATA exit 1 with \"Each configured repository must be a Git worktree root\", and the exact spelling works. An engine path in the configuration goes through the same comparison.",
-    "Smallest next step: use `Path(lines[0]).samefile(root)` there, keep the distinct-roots check, and add a test that skips on a case-sensitive volume."
+    "Smallest next step: use `Path(lines[0]).samefile(root)` there, keep the distinct-roots check, and add a test that skips on a case-sensitive volume.",
+    "2026-12-26: Referenced in this checkout: `tools/index/validate_syntopica_git_roots.py`."
   ],
   "done_when": [
     "The three ways to give the path load with any spelling the file system accepts."

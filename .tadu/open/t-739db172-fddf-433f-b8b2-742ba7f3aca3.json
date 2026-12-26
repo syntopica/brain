@@ -7,6 +7,9 @@
   "type": "bug",
   "priority": "high",
   "kind": "task",
+  "labels": [
+    "release-check"
+  ],
   "created": "2026-12-24",
   "created_by": "agent:reviewer",
   "notes": [
@@ -14,7 +17,8 @@
     "Reproduced on 2026-12-24 with the test helpers in a synthetic repository. (1) A commit adds a file with a home path and the next one removes it: tree scan and message scan both find nothing, while the push publishes the first commit with the value in it. (2) The value is committed and then removed, or the file deleted, only in the working tree: both scans find nothing, although HEAD still holds it. While the value is committed and also on disk the tree scan does find it, so the usual repair, a second commit, is what hides it.",
     "Nothing else catches it. gitleaks reads the range but has no rule for home paths, addresses or private names, and it reported no leak for case 1. CI sees case 2 only after the push, and never case 1. docs/designs/2026-12-08-always-on-instance-data-guard.md does not consider intermediate commits.",
     "Same cause, read and not run: the range in tests/publishable_range.py:23 ends at HEAD, so pushing another branch from main scans neither its messages nor its files. The gitleaks step does pass --branches.",
-    "Smallest next step: return the added lines and the file names of each commit from unpublished_commits (git log -p over the same range, with merges compared to their first parent) and pass them to both scans. Read added lines only, so a commit that removes an already published value is not refused. The failure message should say that the commits must be rewritten before the push, because another commit does not remove the value."
+    "Smallest next step: return the added lines and the file names of each commit from unpublished_commits (git log -p over the same range, with merges compared to their first parent) and pass them to both scans. Read added lines only, so a commit that removes an already published value is not refused. The failure message should say that the commits must be rewritten before the push, because another commit does not remove the value.",
+    "2026-12-26: Referenced in this checkout: `tests/tracked_files.py`, `tests/tracked_text.py`, `tests/unpublished_commits.py`."
   ],
   "done_when": [
     "A test repository whose first unpublished commit adds a home path and whose second removes it fails the shape scan, naming the first commit, and the same holds for a private pattern."

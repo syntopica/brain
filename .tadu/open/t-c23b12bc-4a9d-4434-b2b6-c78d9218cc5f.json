@@ -7,13 +7,17 @@
   "type": "bug",
   "priority": "low",
   "kind": "task",
+  "labels": [
+    "regression-test"
+  ],
   "created": "2026-12-24",
   "created_by": "agent:reviewer",
   "notes": [
     "Location: SCHEMA.md:146, \"links a page by its path from the data directory\". The code builds the id from the directory of the index: tools/graph/scan_pages.py:27 and tools/index/rendered.py:39.",
     "Reproduced on 2026-12-24 with the layout of schema/syntopica.config.example.json, where the index is `brain/index.md` and the pages are under `brain/topics`. A link written as SCHEMA.md says, `[[brain/topics/b]]`, is reported by lint as dangling and exits 1; `[[topics/b]]` works. The two rules agree only when the index is at the top of the data directory, as in the README quick start.",
     "It matters because SCHEMA.md is the file handed to whoever writes the pages, a person or an agent.",
-    "Smallest next step: change the sentence to \"by its path from the directory that holds the index\", with one example for each layout."
+    "Smallest next step: change the sentence to \"by its path from the directory that holds the index\", with one example for each layout.",
+    "2026-12-26: Referenced in this checkout: `SCHEMA.md`, `tools/graph/scan_pages.py`, `tools/index/rendered.py`."
   ],
   "done_when": [
     "A link written by following SCHEMA.md resolves under the example configuration."

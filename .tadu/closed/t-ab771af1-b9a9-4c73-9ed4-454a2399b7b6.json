@@ -2,11 +2,14 @@
   "tadu": 2,
   "id": "t-ab771af1-b9a9-4c73-9ed4-454a2399b7b6",
   "title": "Refuse or support a page directory that also holds the index",
-  "state": "pending",
+  "state": "done",
   "category": "index",
   "type": "bug",
   "priority": "normal",
   "kind": "task",
+  "labels": [
+    "regression-test"
+  ],
   "created": "2026-12-24",
   "created_by": "agent:reviewer",
   "notes": [
@@ -17,5 +20,10 @@
   ],
   "done_when": [
     "That configuration either fails to load with a message that names the setting, or index, index --check, lint, graph, page and find all work on it."
+  ],
+  "closed": "2026-12-26",
+  "result": "Refuse or support a page directory that also holds the index",
+  "evidence": [
+    "On 43e28b0 a temporary instance with pages=[\"brain\"] and index=\"brain/index.md\" passed index, index --check, lint, graph, page and find. Only ./a appeared in the graph and find located the test text. All 11 cases in tests/test_page_directories.py passed."
   ]
 }
