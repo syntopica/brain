@@ -1,164 +1,146 @@
-# syntopica/brain
+<p align="center"><img src="https://raw.githubusercontent.com/syntopica/brain/main/docs/images/hero.png" width="100%" alt="brain: a white robot takes scattered notes and chat messages and files them as pages of a tidy, linked wiki"></p>
 
-The engine of an **LLM Wiki**: a compounding, git-versioned knowledge base of
-synthesized, cross-linked Markdown pages, written and maintained by a model and
-read by both people and agents. It is not a vector database, and there are no
-embeddings in it. Knowledge is synthesized once into pages and kept current,
-instead of being rediscovered from raw sources on every question.
+# brain
 
-This repository holds the **code**. Your pages, your captures and your own
-scripts live in a data directory you own, and the two find each other through
-one file, `syntopica.config.json`. Nothing here knows whose wiki it is running
-against.
+**Keep your personal wiki in Git as plain Markdown that your AI agent can search and update across sessions.**
 
-## What it does
+[![Quality on main](https://github.com/syntopica/brain/actions/workflows/quality.yml/badge.svg?branch=main)](https://github.com/syntopica/brain/actions/workflows/quality.yml)
+[![MIT license](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/syntopica/brain/blob/main/LICENSE)
+[![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](https://github.com/syntopica/brain/blob/main/pyproject.toml)
 
-- **`brain index`** rebuilds `index.md` from every page's `summary:` line, so
-  the map is derived from the pages rather than maintained beside them. It
-  writes nothing while a configured page directory is absent, because the map
-  would lose that directory's pages.
-- **`brain find`** answers where a question is already answered: the ranked
-  pages, and on each one the heading and the line that carried the words. The
-  same model-free keyword baseline `tools/eval` measures, over the configured
-  page directories only -- so it never walks the captures beside them, which is
-  what makes `grep -r` unusable once a wiki has an archive.
-- **`brain graph`** builds the link graph: orphans, dangling links, clusters
-  reachable from nothing, and related-but-unlinked pairs scored by shared
-  vocabulary. It writes an HTML viewer alongside the report.
-- **`brain lint`** checks the conventions this engine enforces - frontmatter,
-  filenames, summaries that exist, links that resolve, and whether the index is
-  current. Orphans are `brain graph`'s report, not a lint failure.
-- **`brain doctor`** answers whether this instance is set up: configured paths
-  present, repositories where the configuration says, the API versions
-  supported, the executables on `PATH`, and a capture token that is not empty.
-  It does not check that a runner is logged in or that the token is accepted:
-  ingest and its runners belong to the
-  [clips engine](https://github.com/syntopica/clips). It also refuses
-  a data repository whose remote is one of the public engine repositories; that
-  compares names only, so a pass does not mean the remote is private.
-- **Machine-readable output** for a dashboard or a script. Each document carries
-  `"schemaVersion": 1` and exits 0 once it is printed; findings are fixed codes,
-  never messages, so a reader can store them without page content.
-  `brain lint --json` gives `issues` (`page`, `code`) and `indexStale`;
-  `brain doctor --json` gives `checks` (`name`, `ok`, `code`), and
-  `--skip NAME` (repeatable, `credentials` or `executables`) reports a check as
-  passing with code `skipped` and lists it under `skipped`, for a poller that
-  deliberately runs without credentials;
-  `brain graph --json --no-html` gives nodes (`id`, `type`, `degree`), edges,
-  orphans and dangling links and writes nothing; `brain graph --json --related
-  --limit N` gives the top N related-but-unlinked pairs; `brain page --json --id
-  <dir>/<page>` gives one page's frontmatter, body (capped at 1 MiB) and links,
-  and refuses any id outside the configured page directories;
-  `brain find --json WORDS` gives the `query` and its `hits` (`page`, `title`,
-  `heading`, `line`, `text`), which do carry page content.
-- **`tools/eval`** measures retrieval over your own wiki: a query set, keyword
-  and PageRank scoring, and recall@k, so a change to the page conventions can be
-  judged rather than argued about.
+You ask why you keep old builds for seven days. Your agent reads the release notes and digs through a chat about broken pages. Next session, it has to find the same evidence all over again.
 
-## What retrieval you get
+Ask your agent to write the decision once and link it to the reason. Brain builds an index and a link graph from those pages. In the next session, you or your agent can search for the exact line. In this [LLM Wiki](https://github.com/syntopica/brain/blob/main/SCHEMA.md) approach, you choose the agent and review its edits in Git.
 
-There are no embeddings in this engine, so a brain-only instance searches by
-words: `brain find` over the pages' own text, and the link graph for what a page
-connects to. That is the whole retrieval surface, and it is enough for "which
-page says this" -- but it will not find a paraphrase, and it will not answer a
-question asked in another language than the page.
+<p align="center"><img src="https://raw.githubusercontent.com/syntopica/brain/main/docs/images/how-it-works.png" width="100%" alt="How it works in four steps: source, write, link, check"></p>
 
-Semantic search over these same pages comes from
-[atrium](https://github.com/syntopica/atrium), which indexes the wiki beside
-your agent conversations and serves both over one call. Declare it under
-`engines.atrium` in `syntopica.config.json` and `brain doctor` says which of the
-two you have:
+## Install
 
-```
-PASS retrieval: keyword only (`brain find`); add the atrium engine for semantic search
-PASS retrieval: keyword (`brain find`) and semantic (atrium)
+You need Git, Python 3.12 or newer and [uv](https://docs.astral.sh/uv/). Start in an empty directory in a Bash or zsh shell. You run brain from its checkout.
+
+```bash
+git clone https://github.com/syntopica/brain.git
+uv sync --project brain --locked --no-default-groups
 ```
 
-Neither line is a failure. A wiki with no semantic lane is a supported
-instance; a session assuming a paraphrase would have been found is the problem
-this line exists to prevent.
+```text
+Cloning into 'brain'...
+...
+Creating virtual environment at: brain/.venv
+...
+ + syntopica-brain==0.1.0 (from ...)
+```
 
 ## Quick start
 
-The engine never runs inside your data: this repository is one checkout, your
-wiki is a directory of its own, and one file, `syntopica.config.json`, tells
-the engine where the pages are. The quickest route is the
-[Syntopica hub](https://github.com/syntopica/syntopica), which writes that file
-and the directories the schema expects:
+Create a separate Git repository for your wiki. The configuration points back to the engine you installed.
 
 ```bash
-uv tool install git+https://github.com/syntopica/syntopica
-mkdir -p wiki/engines && cd wiki
-git clone https://github.com/syntopica/brain.git engines/brain
-(cd engines/brain && uv sync)
-syntopica init --with brain
-cat > pages/start.md <<'PAGE'
----
-title: Start
-type: concept
-updated: 2026-09-16
-summary: 'The starting point for this wiki.'
-sources: []
----
-
-Decisions live in [[pages/decisions]].
-PAGE
-cat > pages/decisions.md <<'PAGE'
----
-title: Decisions
-type: concept
-updated: 2026-09-16
-summary: 'Decisions recorded as linked pages.'
-sources: []
----
-
-Back to [[pages/start]].
-PAGE
-engines/brain/bin/brain index     # write index.md from your pages
-engines/brain/bin/brain graph     # orphans, dangling links, related pairs; writes graph.html
-engines/brain/bin/brain lint      # frontmatter, filenames, summaries, links, index freshness
-engines/brain/bin/brain doctor    # what is still missing, by name
+mkdir wiki && cd wiki
+git init --quiet
+mkdir pages sources ledger
+cat > syntopica.config.json <<'JSON'
+{
+  "schemaVersion": 1,
+  "instanceId": "demo",
+  "brain": {"pages": ["pages"], "sources": "sources", "index": "index.md", "ledger": "ledger"},
+  "engines": {"brain": {"path": "../brain", "apiVersion": 1}}
+}
+JSON
 ```
 
-Expect `index.md: 2 pages`, `pages 2  links 2  orphans 0  dangling 0`, zero
-lint issues and a passing doctor. Links carry the page directory, as in
-`[[pages/decisions]]`; a bare `[[decisions]]` resolves when exactly one page
-carries that filename.
+Write two pages by hand to try it without an agent. The `summary` goes into the index. Each `[[link]]` points to another page.
 
-A brain-only instance needs no other checkout: the Clips engine belongs to the
-clips component, and building an index, a graph or a lint report never asks for
-it. The hub's brain-only quickstart above is the tested route, and it keeps
-data and engine source apart - engine checkouts go under the data directory's
-ignored `engines/`, while the manual layout below uses sibling checkouts.
+```bash
+cat > pages/releases.md <<'PAGE'
+---
+title: Releases
+type: concept
+updated: 2026-01-15
+summary: 'How long to keep a release.'
+---
 
-Without the hub, write `syntopica.config.json` by hand from
-`schema/syntopica.config.example.json`, keeping only `schemaVersion`,
-`instanceId`, `brain` and `engines.brain`, and run `git init` in the data
-directory. `doctor` then names every directory and file it still expects.
+Keep the last build for seven days. See [[pages/cache]].
+PAGE
+cat > pages/cache.md <<'PAGE'
+---
+title: Browser cache
+type: concept
+updated: 2026-01-15
+summary: 'Why old scripts must stay online.'
+---
 
-Every command takes `--data PATH` to select an instance explicitly. Without it,
-`SYNTOPICA_DATA` is used, and without that the commands walk upwards from the
-working directory to the nearest `syntopica.config.json`, stopping at a
-repository boundary so one instance can never be read while standing in another.
+## Cached files
 
-## The configuration contract
+Browsers can request old scripts for a week. See [[pages/releases]].
+PAGE
+```
 
-`schema/syntopica-config.schema.json` is the authority: a closed schema, so an
-unknown key is an error rather than a setting that silently does nothing.
-`schema/syntopica.config.example.json` is a complete instance to copy from.
-Paths resolve relative to the file that declared them, which is what lets a
-local override sit beside the tracked configuration without either one guessing
-about the other. `syntopica.local.json`, when present, overlays the tracked file
-and belongs in `.gitignore`.
+Build the index and list its page links. Then look up the reason for the seven-day rule.
 
-`SCHEMA.md` is the page format the engine expects. `CLAUDE.md` is what a coding
-agent working on this repository needs to know.
+```console
+$ ../brain/bin/brain --data . index
+index.md: 2 pages
+$ grep -o '\[\[.*\]\]' index.md
+[[pages/cache]]
+[[pages/releases]]
+$ ../brain/bin/brain --data . find browsers
+pages/cache.md:10  Browser cache
+    ## Cached files
+    Browsers can request old scripts for a week. See [[pages/releases]].
+```
 
-## Requirements
+Build the link graph and check the pages.
 
-Python 3.12 or newer with [uv](https://docs.astral.sh/uv/), and Git.
-`brain graph` writes a self-contained HTML file and needs no server.
+```console
+$ ../brain/bin/brain --data . graph
+pages 2  links 2  orphans 0  dangling 0  unindexed 0
+wrote .../wiki/graph.html
+$ ../brain/bin/brain --data . lint
+lint: 2 pages, 0 issues
+```
 
-## Licence
+Open `graph.html` in your browser. It shows the two pages linked to each other. No server is needed. Open `index.md` in your editor to read their summaries. To change one, edit the page and rebuild the index. You choose when to commit the files in `wiki/`.
 
-MIT. See `LICENSE`.
+## What you get
+
+- **A map of your wiki.** The index groups pages by directory. If a page directory disappears, brain refuses to replace the index with a shorter one.
+- **A line you can check.** Search ranks pages by their words and shows the file, line number and section heading when available. It skips captures stored outside your page directories.
+- **Missing connections.** The graph reports broken links, isolated groups and pages with no incoming links. It suggests pairs to connect based on shared sources, neighbors and page types.
+- **Checks before you commit.** Lint flags bad filenames, missing page fields, broken links and an outdated index. A page with no incoming links appears in the graph and can still pass lint.
+- **Results for scripts.** Read one page with its incoming and outgoing links, or get search results, graph data and checks as [JSON](https://github.com/syntopica/brain/blob/main/docs/using-brain.md#json-for-scripts).
+
+## Status and limits
+
+Brain is an early command-line tool ([version 0.1.0](https://github.com/syntopica/brain/blob/main/pyproject.toml)). [CI](https://github.com/syntopica/brain/blob/main/.github/workflows/quality.yml) runs on Ubuntu with Python 3.12 and 3.13. The quick start also ran on macOS. CI does not cover macOS or Windows.
+
+**There are no embeddings in brain.** Search can miss a paraphrase or a question in another language. Use Atrium if you need semantic search. If you only need to search raw files, use your editor's folder search.
+
+You or your agent must write and update the pages. Brain has no built-in writer, chat interface or fact checker.
+
+## Privacy and safety
+
+Installation downloads code. Once installed, brain reads your local configuration, Git metadata and wiki files. Brain writes the index and a self-contained HTML graph. It works offline and calls no model.
+
+Keep the wiki repository private. The graph includes page titles and links. Search results can quote page text. Check what your own agent sends to its provider before giving it access.
+
+## Where it fits in Syntopica
+
+Brain works alone. The [Syntopica hub](https://github.com/syntopica/syntopica) can create the wiki layout, and [Clips](https://github.com/syntopica/clips) can turn saved articles into pages. [Atrium](https://github.com/syntopica/atrium) can index the pages alongside agent conversations and search both.
+
+## Documentation
+
+| Guide | What it covers |
+| --- | --- |
+| [Using brain](https://github.com/syntopica/brain/blob/main/docs/using-brain.md) | Hub setup, selecting a wiki, setup checks and JSON examples |
+| [Page format](https://github.com/syntopica/brain/blob/main/SCHEMA.md) | Summaries, links, citations and how to record a changed decision |
+| [Configuration schema](https://github.com/syntopica/brain/blob/main/schema/syntopica-config.schema.json) and [example](https://github.com/syntopica/brain/blob/main/schema/syntopica.config.example.json) | Allowed settings and a configuration with several engines |
+| [Retrieval evaluation](https://github.com/syntopica/brain/blob/main/docs/using-brain.md#measure-search-quality) | Check whether search finds the pages you expect |
+
+## Contributing
+
+Read the [contribution guide](https://github.com/syntopica/.github/blob/main/CONTRIBUTING.md) and the [engine development notes](https://github.com/syntopica/brain/blob/main/CLAUDE.md). [Report bugs](https://github.com/syntopica/brain/issues) with a small example made from invented data. For security issues, follow the [security policy](https://github.com/syntopica/.github/blob/main/SECURITY.md) and use the [private report form](https://github.com/syntopica/brain/security/advisories/new).
+
+## License
+
+[MIT](https://github.com/syntopica/brain/blob/main/LICENSE)
