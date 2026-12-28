@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-feaa0522-1415-41c5-b2e1-35cc3a318b2e",
   "title": "Fix the eval runner's reference to a rule missing from SCHEMA.md",
-  "state": "pending",
+  "state": "done",
   "category": "general",
   "type": "bug",
   "priority": "low",
@@ -11,5 +11,10 @@
   "notes": [
     "`tools/eval/run.py` cites a rule that SCHEMA.md does not contain.",
     "Found while rewriting the documentation on 2026-12-28. Reproduce it before fixing."
+  ],
+  "closed": "2026-12-28",
+  "result": "Fix the eval runner's reference to a rule missing from SCHEMA.md",
+  "evidence": [
+    "c879fca: removed the eval comments citing a rule SCHEMA.md does not have; SCHEMA.md unchanged; CI run 52257076475 on 925af15 passed"
   ]
 }

@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-5104e2d8-3fda-41c9-9377-7253a23a66d6",
   "title": "Use singular nouns for a count of one in brain output",
-  "state": "pending",
+  "state": "done",
   "category": "general",
   "type": "bug",
   "priority": "low",
@@ -11,5 +11,10 @@
   "notes": [
     "Output prints `1 questions` and `1 pages`.",
     "Found while rewriting the documentation on 2026-12-28. Reproduce it before fixing."
+  ],
+  "closed": "2026-12-28",
+  "result": "Use singular nouns for a count of one in brain output",
+  "evidence": [
+    "5b69e0b: tools/index/counted.py; tests/test_counted.py; CI run 52257076475 on 925af15 passed"
   ]
 }

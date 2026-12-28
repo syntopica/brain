@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-b9c82f5a-138f-48b9-ac65-9b20c3bd9bdd",
   "title": "Run the README quick start in CI",
-  "state": "pending",
+  "state": "done",
   "category": "general",
   "type": "test",
   "priority": "normal",
@@ -11,5 +11,10 @@
   "notes": [
     "The published example has no automated check, so a CLI change can break it unnoticed.",
     "Found while rewriting the documentation on 2026-12-28. Reproduce it before fixing."
+  ],
+  "closed": "2026-12-28",
+  "result": "Run the README quick start in CI",
+  "evidence": [
+    "905a183: tests/test_readme_quick_start.py runs the README quick start in the gate; CI run 52257076475 on 925af15 passed"
   ]
 }
