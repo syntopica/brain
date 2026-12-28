@@ -1,5 +1,6 @@
 # Affected tests run only for code changes; docs and backlog commits skip them.
-# The full gate runs once before a push, and CI keeps it too.
+# The full gate runs once before a push, and CI keeps it too. A push of only this
+# backlog skips it, as CI does.
 pre-commit:
   piped: true
   commands:
@@ -29,4 +30,5 @@ pre-push:
     2-private-patterns:
       run: bash .lefthook/require-private-patterns.sh
     3-gate:
+      exclude: ".tadu/**"
       run: uv run codeality-py gate
