@@ -1,0 +1,14 @@
+{
+  "tadu": 2,
+  "id": "t-c2990146-f959-44a1-a7fd-d5de6c7bcd2c",
+  "title": "Skip the pre-push gate for a push that changes only the backlog",
+  "state": "pending",
+  "category": "general",
+  "type": "chore",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-28",
+  "notes": [
+    "A push of .tadu files alone still runs codeality-py gate (lefthook.yml 3-gate), which queues for minutes on a busy machine; CI already ignores .tadu."
+  ]
+}
