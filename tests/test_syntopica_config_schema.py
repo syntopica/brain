@@ -156,8 +156,18 @@ def test_a_document_for_another_schema_version_is_refused() -> None:
 )
 def test_registered_runners(runner: str | None) -> None:
     document = example_document()
-    document["runners"] = dict.fromkeys(("synthesis", "grade", "triage", "triageRefiner"), runner)
+    document["runners"] = dict.fromkeys(("synthesis", "grade"), runner)
     validate_syntopica_schema(document)
+
+
+@pytest.mark.parametrize(
+    "field,runner", [("triage", "agy-fine"), ("triage", "cursor"), ("triageRefiner", "cursor")]
+)
+def test_triage_runners_the_clips_engine_rejects_are_refused(field: str, runner: str) -> None:
+    document = example_document()
+    document["runners"] = {field: runner}
+    with pytest.raises(InvalidSyntopicaConfigError):
+        validate_syntopica_schema(document)
 
 
 def test_triage_refiner_may_be_turned_off() -> None:

@@ -243,12 +243,12 @@
         },
         "triage": {
           "type": ["string", "null"],
-          "enum": [null, "codex", "agy-fine", "agy-bulk", "cursor", "manual", "fallback", "worker"],
+          "enum": [null, "codex", "agy-bulk", "manual", "fallback", "worker"],
           "default": null
         },
         "triageRefiner": {
           "type": ["string", "null"],
-          "enum": [null, "codex", "agy-fine", "agy-bulk", "cursor", "manual", "fallback", "off", "worker"],
+          "enum": [null, "codex", "agy-fine", "agy-bulk", "manual", "fallback", "off", "worker"],
           "default": null
         }
       }
