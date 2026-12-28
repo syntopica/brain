@@ -19,10 +19,7 @@ def doctor_document(
     A skipped check still appears, passing with code `skipped`, and `skipped`
     lists the names asked for, so a narrowed pass is not read as a clean one.
     """
-    checks = tuple(
-        (True, message, "skipped") if message.partition(":")[0] in skip else (passed, message, code)
-        for passed, message, code in doctor_checks(root, environ)
-    )
+    checks = doctor_checks(root, environ, skip)
     return {
         "schemaVersion": SCHEMA_VERSION,
         "ok": all(passed for passed, _, _ in checks),

@@ -14,12 +14,15 @@ from tools.index.invalid_syntopica_config_error import InvalidSyntopicaConfigErr
 from tools.index.load_syntopica_config import load_syntopica_config
 
 
-def doctor_checks(root: Path, environ: Mapping[str, str]) -> tuple[tuple[bool, str, str], ...]:
+def doctor_checks(
+    root: Path, environ: Mapping[str, str], skip: frozenset[str] = frozenset()
+) -> tuple[tuple[bool, str, str], ...]:
     """Each check as `(passed, credential-free message, fixed code)`.
 
     The check's name is the message up to its first colon. A configuration that
     cannot load ends the run with that one failing check, because every other
-    check reads the configuration.
+    check reads the configuration. A check named in `skip` is not run: it
+    passes with code `skipped`.
     """
     try:
         config = load_syntopica_config(root, environ)
@@ -43,8 +46,12 @@ def doctor_checks(root: Path, environ: Mapping[str, str]) -> tuple[tuple[bool, s
         (True, "repositories: valid Git identities", "ok"),
         doctor_retrieval(config),
         doctor_api(config),
-        doctor_executables(config, environ),
-        doctor_credentials(config, environ),
+        (True, "executables: skipped", "skipped")
+        if "executables" in skip
+        else doctor_executables(config, environ),
+        (True, "credentials: skipped", "skipped")
+        if "credentials" in skip
+        else doctor_credentials(config, environ),
     )
     try:
         return (*checks, doctor_archive(config.data_root, config.archive))

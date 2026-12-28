@@ -82,6 +82,15 @@ def test_skipped_check_reads_ok_with_skipped_code(
     assert document["ok"] is True
 
 
+def test_a_skipped_check_is_not_run(tmp_path: Path) -> None:
+    data = make_data_directory(tmp_path)
+    with (
+        patch("tools.index.doctor_checks.doctor_executables", side_effect=AssertionError),
+        patch("tools.index.doctor_checks.doctor_credentials", side_effect=AssertionError),
+    ):
+        doctor_document(data, {}, frozenset({"executables", "credentials"}))
+
+
 def test_skip_needs_json_and_a_known_check(tmp_path: Path) -> None:
     data = make_data_directory(tmp_path)
     for arguments in (

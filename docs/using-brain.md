@@ -105,7 +105,7 @@ $ ../brain/bin/brain --data . doctor --json --skip credentials --skip executable
 
 Lint gives the page ID and a fixed `code` for each issue. Check `indexStale` separately. An unresolved link from a shared wiki page has code `shared_link_unresolved` and does not fail text lint. Doctor gives each check a `name`, `ok` and `code`. Both omit the human messages and page bodies.
 
-For a monitor that runs without credentials, put `--skip credentials` after `--json`. You can repeat `--skip` for `executables`. These are the only two checks you can mark as skipped. Doctor still runs the checks, then reports them as passing with code `skipped`. Read the `skipped` list before treating a pass as complete.
+For a monitor that runs without credentials, put `--skip credentials` after `--json`. You can repeat `--skip` for `executables`. These are the only two checks you can mark as skipped. Doctor does not run a skipped check; it reports it as passing with code `skipped`. Read the `skipped` list before treating a pass as complete.
 
 ### Graph and link suggestions
 
