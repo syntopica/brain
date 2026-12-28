@@ -21,9 +21,8 @@ def keyword_scores(question: str, pages: dict[str, "Page"]) -> dict[str, float]:
     """Score every page in `pages` for how well its own words match `question`.
 
     Inverse-page-frequency weighting, with title and summary counted above
-    the body, because SCHEMA's query discipline says a reader reads those first
-    and this baseline exists to score that discipline rather than a generic
-    search engine.
+    the body, because a reader reads those first and this baseline exists to
+    score that way of reading rather than a generic search engine.
 
     Body counts saturate. Without it a page that mentions Cloudflare forty times
     outranks the page about Cloudflare, and the long hub pages here would win

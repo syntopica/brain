@@ -14,7 +14,7 @@ def pagerank_scores(seed: dict[str, float], pages: dict[str, "Page"]) -> dict[st
 
     `green-dalii`'s comparison, and the only baseline here that scores the
     graph rather than the prose: the walk starts wherever the question's words
-    landed and follows `[[links]]` the way SCHEMA tells a reader to.
+    landed and follows `[[links]]` the way a reader does.
 
     Links are followed both ways. A page's inbound links are how a reader
     arrives at it from a hub, and the graph build already reports 14 pages that

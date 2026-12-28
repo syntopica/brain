@@ -42,9 +42,9 @@ def load_pages(
     there; the measurement is about where they go next.
 
     Title and summary are kept apart from the body because they are what a
-    reader sees first under SCHEMA's query discipline - frontmatter and the
-    summary paragraph before anything else - and a baseline that ignored that
-    ordering would not be scoring the discipline the wiki actually states.
+    reader sees first - frontmatter and the summary paragraph before anything
+    else - and a baseline that ignored that ordering would not be scoring the
+    way the wiki is read.
 
     Links are the graph's own edges rather than a second reading of the body:
     the two readings disagreed about bare names, so a link lint counted was

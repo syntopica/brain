@@ -8,7 +8,7 @@ class Page(TypedDict):
     """One wiki page reduced to what a retrieval baseline scores.
 
     Title and summary are separate fields rather than part of the body because
-    they are what a reader sees first under SCHEMA's query discipline, and
+    they are what a reader sees first, and
     `keyword_scores` weights them above the prose for exactly that reason.
     `links` holds page ids, already narrowed to targets that resolve. `path` is
     the file this came from and `text` its whole content, frontmatter included:

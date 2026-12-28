@@ -4,8 +4,8 @@
 def recall_at_k(retrieved: list[str], expected: list[str]) -> float:
     """Return the share of `expected` page ids present in `retrieved`.
 
-    Recall, not precision, and k is fixed by the caller at the five pages
-    SCHEMA's query discipline allows. Precision at a budget of five says little
+    Recall, not precision, and k is fixed by the caller at the five pages a
+    reader is expected to open. Precision at a budget of five says little
     here: several pages are a legitimate answer to most questions in this wiki,
     and a reader who opens two useful pages and three others has not failed.
 
