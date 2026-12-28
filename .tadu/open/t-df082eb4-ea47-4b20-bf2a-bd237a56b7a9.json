@@ -1,0 +1,15 @@
+{
+  "tadu": 2,
+  "id": "t-df082eb4-ea47-4b20-bf2a-bd237a56b7a9",
+  "title": "Stop doctor --skip from running the skipped check",
+  "state": "pending",
+  "category": "general",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-28",
+  "notes": [
+    "The skipped check still runs.",
+    "Found while rewriting the documentation on 2026-12-28. Reproduce it before fixing."
+  ]
+}

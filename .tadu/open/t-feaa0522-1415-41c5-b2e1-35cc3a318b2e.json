@@ -1,0 +1,15 @@
+{
+  "tadu": 2,
+  "id": "t-feaa0522-1415-41c5-b2e1-35cc3a318b2e",
+  "title": "Fix the eval runner's reference to a rule missing from SCHEMA.md",
+  "state": "pending",
+  "category": "general",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-28",
+  "notes": [
+    "`tools/eval/run.py` cites a rule that SCHEMA.md does not contain.",
+    "Found while rewriting the documentation on 2026-12-28. Reproduce it before fixing."
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "tadu": 2,
+  "id": "t-5104e2d8-3fda-41c9-9377-7253a23a66d6",
+  "title": "Use singular nouns for a count of one in brain output",
+  "state": "pending",
+  "category": "general",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-28",
+  "notes": [
+    "Output prints `1 questions` and `1 pages`.",
+    "Found while rewriting the documentation on 2026-12-28. Reproduce it before fixing."
+  ]
+}

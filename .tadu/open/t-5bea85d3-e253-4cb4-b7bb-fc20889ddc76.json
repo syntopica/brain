@@ -1,0 +1,15 @@
+{
+  "tadu": 2,
+  "id": "t-5bea85d3-e253-4cb4-b7bb-fc20889ddc76",
+  "title": "Support brain --version and per-command --help",
+  "state": "pending",
+  "category": "general",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-28",
+  "notes": [
+    "`brain --version` is unsupported; `brain lint --help` and `brain doctor --help` exit 2.",
+    "Found while rewriting the documentation on 2026-12-28. Reproduce it before fixing."
+  ]
+}

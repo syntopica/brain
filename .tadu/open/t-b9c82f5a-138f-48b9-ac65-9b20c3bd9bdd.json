@@ -1,0 +1,15 @@
+{
+  "tadu": 2,
+  "id": "t-b9c82f5a-138f-48b9-ac65-9b20c3bd9bdd",
+  "title": "Run the README quick start in CI",
+  "state": "pending",
+  "category": "general",
+  "type": "test",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-28",
+  "notes": [
+    "The published example has no automated check, so a CLI change can break it unnoticed.",
+    "Found while rewriting the documentation on 2026-12-28. Reproduce it before fixing."
+  ]
+}
