@@ -31,7 +31,7 @@ def test_a_name_that_is_not_utf8_is_left_out_of_the_index(
 ) -> None:
     assert index_main(["--data", str(instance)]) == 0
     printed = capsys.readouterr()
-    assert "index.md: 1 pages" in printed.out
+    assert "index.md: 1 page" in printed.out
     assert "not UTF-8, left out: caf\\udce9" in printed.err
     assert "[[notes/good]]" in (instance / "brain/index.md").read_text(encoding="utf-8")
     assert graph_main(["--data", str(instance)]) == 0

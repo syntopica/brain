@@ -5,8 +5,8 @@
 
 Two model-free baselines, both reading only what is on disk: keyword scoring
 over the pages' own words, and Personalized PageRank over the wikilink graph
-seeded from those keyword hits. Recall@5, because five is the number SCHEMA.md's
-query discipline allows a reader to open - which until this ran was a heuristic
+seeded from those keyword hits. Recall@5, because a reader who starts at the
+index opens about five candidate pages - which until this ran was a heuristic
 with nothing behind it.
 
 What it measures is retrieval, not answering. A wrong answer drawn from exactly
@@ -38,6 +38,7 @@ from question_set_error import question_set_error
 from recall_at_k import recall_at_k
 from top_pages import top_pages
 
+from tools.index.counted import counted
 from tools.index.data_directory_not_found_error import DataDirectoryNotFoundError
 from tools.index.exit_on_closed_pipe import exit_on_closed_pipe
 from tools.index.find_data_directory import find_data_directory
@@ -108,7 +109,7 @@ def main(argv: list[str] | None = None) -> int:
             ]
             print(f"{baseline} missed {', '.join(missed)}: {query['question']}")
             print(f"  returned: {', '.join(retrieved) or 'nothing'}")
-    print(f"\n{len(queries)} questions, recall@{K}")
+    print(f"\n{counted(len(queries), 'question')}, recall@{K}")
     for baseline, total in totals.items():
         print(f"  {baseline}: {total / len(queries):.2f}")
     return 0

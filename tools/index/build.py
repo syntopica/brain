@@ -8,6 +8,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
+from tools.index.counted import counted
 from tools.index.data_directory_not_found_error import DataDirectoryNotFoundError
 from tools.index.exit_on_closed_pipe import exit_on_closed_pipe
 from tools.index.find_data_directory import find_data_directory
@@ -23,7 +24,7 @@ from tools.index.split_frontmatter import split_frontmatter
 
 def main(argv: list[str] | None = None) -> int:
     """Write the selected index, or return one if --check finds a stale map."""
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(prog="brain index", description=__doc__)
     parser.add_argument("--data", metavar="PATH")
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args(argv)
@@ -60,7 +61,7 @@ def main(argv: list[str] | None = None) -> int:
     config.index.write_bytes(text.encode("utf-8"))
     # Counted in the text, so a page left out as unreadable is not claimed.
     listed = text.count("\n- [[")
-    print(f"index.md: {listed} pages")
+    print(f"index.md: {counted(listed, 'page')}")
     return 0
 
 

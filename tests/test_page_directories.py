@@ -73,7 +73,7 @@ def test_an_index_inside_a_page_directory_is_not_a_page(
     _configure(root, [directory], index)
     for _ in range(2):
         assert index_main(["--data", str(root)]) == 0
-        assert capsys.readouterr().out == "index.md: 1 pages\n"
+        assert capsys.readouterr().out == "index.md: 1 page\n"
     assert "[[index]]" not in (root / index).read_text(encoding="utf-8")
     assert brain_cli(["--data", str(root), "lint"]) == 0
     capsys.readouterr()
@@ -124,7 +124,7 @@ def test_a_directory_configured_twice_is_one_section(
     root = make_data_directory(tmp_path, {"notes/a.md": GOOD})
     _configure(root, ["brain/notes", "./brain/notes"], "brain/index.md")
     assert index_main(["--data", str(root)]) == 0
-    assert capsys.readouterr().out == "index.md: 1 pages\n"
+    assert capsys.readouterr().out == "index.md: 1 page\n"
 
 
 def test_a_page_configured_as_the_index_is_not_overwritten(

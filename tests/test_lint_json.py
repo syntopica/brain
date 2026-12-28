@@ -59,7 +59,7 @@ def test_text_lint_is_unchanged(tmp_path: Path, capsys: pytest.CaptureFixture[st
     assert brain_cli(["--data", str(data), "lint"]) == 1
     assert capsys.readouterr().out.splitlines() == [
         "dangling: notes/a -> [[notes/absent]]",
-        "lint: 1 pages, 1 issues",
+        "lint: 1 page, 1 issue",
     ]
 
 

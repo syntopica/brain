@@ -362,7 +362,7 @@ def test_the_runner_reports_both_baselines_and_exits_zero(harness, capsys) -> No
     )
     assert module() == 0
     out = capsys.readouterr().out
-    assert "1 questions, recall@5" in out
+    assert "1 question, recall@5" in out
     assert "keyword: 1.00" in out
     assert "pagerank: 1.00" in out
 

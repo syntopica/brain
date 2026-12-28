@@ -1,6 +1,7 @@
 """Check the selected wiki's index and links without writing derived files."""
 
 from tools.graph.scan_pages import scan_pages
+from tools.index.counted import counted
 from tools.index.index_stale import index_stale
 from tools.index.ordered_page_directories import ordered_page_directories
 from tools.index.page_convention_issues import page_convention_issues
@@ -42,5 +43,5 @@ def brain_lint(config: SyntopicaConfig) -> int:
     for line in issues + shared:
         print(line)
     tail = f", {len(shared)} unresolved in shared pages" if shared else ""
-    print(f"lint: {len(pages)} pages, {len(issues)} issues{tail}")
+    print(f"lint: {counted(len(pages), 'page')}, {counted(len(issues), 'issue')}{tail}")
     return int(bool(issues))
