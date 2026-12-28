@@ -38,7 +38,7 @@ _DEFAULT_LIMIT = 5
 
 def main(argv: list[str] | None = None) -> int:
     """Print the ranked pages with the heading and line that matched."""
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(prog="brain find", description=__doc__)
     parser.add_argument("query", nargs="+")
     parser.add_argument("--data", metavar="PATH")
     parser.add_argument("--limit", type=int, default=_DEFAULT_LIMIT)

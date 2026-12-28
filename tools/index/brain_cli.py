@@ -12,6 +12,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from tools.graph.build import main as graph_main
 from tools.index.brain_lint import brain_lint
 from tools.index.brain_page import brain_page
+from tools.index.brain_version import brain_version
+from tools.index.command_help import COMMAND_HELP
 from tools.index.data_directory_not_found_error import DataDirectoryNotFoundError
 from tools.index.doctor_document import doctor_document
 from tools.index.doctor_report import doctor_report
@@ -26,10 +28,23 @@ from tools.index.load_syntopica_config import load_syntopica_config
 def brain_cli(argv: list[str] | None = None) -> int:
     """Resolve instance selection once, preserving subcommand arguments."""
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--version", action="version", version=f"brain {brain_version()}")
     parser.add_argument("--data", metavar="PATH")
     parser.add_argument("command", choices=("index", "graph", "lint", "doctor", "find", "page"))
     parser.add_argument("arguments", nargs=argparse.REMAINDER)
     args = parser.parse_args(argv)
+    options = (
+        args.arguments[: args.arguments.index("--")] if "--" in args.arguments else args.arguments
+    )
+    if {"-h", "--help"} & set(options):
+        # Answered before the instance is resolved: help needs no wiki.
+        if args.command in COMMAND_HELP:
+            print(COMMAND_HELP[args.command])
+            return 0
+        if args.command == "graph":
+            return graph_main(["--help"])
+        script = Path(__file__).resolve().parents[1] / args.command / "build.py"
+        return subprocess.run([sys.executable, str(script), "--help"], check=False).returncode
     try:
         root = find_data_directory(args.data, os.environ, Path.cwd())
         if args.command == "lint" and args.arguments not in ([], ["--json"]):

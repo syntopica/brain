@@ -31,7 +31,7 @@ from tools.index.read_page_text import read_page_text
 
 def main(argv: list[str] | None = None) -> int:
     """Rebuild graph.html and print every graph-quality issue the walk found."""
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(prog="brain graph", description=__doc__)
     parser.add_argument("--data", metavar="PATH")
     parser.add_argument("--json", action="store_true", help="print a document; never writes")
     parser.add_argument("--no-html", action="store_true", help="do not write graph.html")
