@@ -22,11 +22,16 @@ commit-msg:
     "reject-assistant-trailers.sh":
       runner: bash
 
+# The scans are scripts in .lefthook/pre-push: lefthook skips every
+# command on a push that only deletes, renames or moves files.
 pre-push:
   piped: true
+  scripts:
+    secrets.sh:
+      runner: sh
+    private-data.sh:
+      runner: bash
   commands:
-    1-secrets:
-      run: gitleaks git --no-banner --redact --log-opts="HEAD --branches --not --remotes=origin"
     2-private-patterns:
       run: bash .lefthook/require-private-patterns.sh
     3-gate:
